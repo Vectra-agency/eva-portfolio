@@ -551,18 +551,35 @@
     ],
     "items": [
       {
+        "id": "cert-bswanos",
+        "title": {
+          "ru": "Написание новостей: искусство сторителлинга",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": null,
+        "featured": true
+      },
+      {
         "id": "cert-korean-course",
         "title": {
-          "ru": "Курс корейского языка",
-          "en": "Korean Language Course",
-          "ko": "한국어 교육과정"
+          "ru": "Курс корейского языка 1A",
+          "en": "Korean Language Course 1A",
+          "ko": "한국어 과정 1A"
         },
         "issuer": {
           "ru": "King Sejong Institute",
           "en": "King Sejong Institute",
           "ko": "세종학당"
         },
-        "date": "2025-12",
+        "date": "2026-08",
         "theme": "korean",
         "image": "/uploads/examples/certificate-1.svg",
         "featured": true
@@ -587,16 +604,16 @@
       {
         "id": "cert-journalism",
         "title": {
-          "ru": "Основы журналистики",
-          "en": "Foundations of Journalism",
-          "ko": "저널리즘 기초"
+          "ru": "Искусственный интеллект в редакции: этический подход",
+          "en": "AI in the Newsroom: The Ethical Approach",
+          "ko": "뉴스룸의 인공지능: 윤리적 접근"
         },
         "issuer": {
-          "ru": "Онлайн-курс",
-          "en": "Online course",
-          "ko": "온라인 과정"
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
         },
-        "date": "2025-03",
+        "date": "2026-11",
         "theme": "journalism",
         "image": "/uploads/examples/certificate-3.svg",
         "featured": true
@@ -621,16 +638,16 @@
       {
         "id": "cert-intercultural",
         "title": {
-          "ru": "Межкультурная коммуникация",
-          "en": "Intercultural Communication",
-          "ko": "문화 간 커뮤니케이션"
+          "ru": "Основы глобального предпринимательства и инноваций",
+          "en": "Global Entrepreneurship and Innovation Foundations",
+          "ko": "글로벌 기업가정신과 혁신의 기초"
         },
         "issuer": {
-          "ru": "Онлайн-курс",
-          "en": "Online course",
-          "ko": "온라인 과정"
+          "ru": "Arizona State University",
+          "en": "Arizona State University",
+          "ko": "Arizona State University"
         },
-        "date": "2024-09",
+        "date": "2026-11",
         "theme": "relations",
         "image": "/uploads/examples/certificate-5.svg",
         "featured": true
@@ -638,16 +655,16 @@
       {
         "id": "cert-luxury",
         "title": {
-          "ru": "Основы индустрии люкса",
-          "en": "Luxury Industry Fundamentals",
-          "ko": "럭셔리 산업 기초"
+          "ru": "INSIDE LVMH создание и развитие брендов, розничная торговля и клиентский опыт",
+          "en": "INSIDE LVMH Creation & Branding, Retail & Client Experience",
+          "ko": "INSIDE LVMH 인증 과정: 창작 및 브랜딩, 리테일 및 고객 경험"
         },
         "issuer": {
-          "ru": "LVMH",
-          "en": "LVMH",
-          "ko": "LVMH"
+          "ru": "Louis Vuitton VIA Academy",
+          "en": "Louis Vuitton VIA Academy",
+          "ko": "Louis Vuitton VIA Academy"
         },
-        "date": "2024-06",
+        "date": "2026-11",
         "theme": "luxury",
         "image": "/uploads/examples/certificate-6.svg",
         "featured": true
