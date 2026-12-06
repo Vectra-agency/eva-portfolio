@@ -5,7 +5,7 @@ import { formatMonth, t } from "@/lib/i18n";
 import { uid } from "@/lib/content";
 import type { Certificate, Locale } from "@/lib/types";
 import { AddButton, EditableImage, ItemTools, T } from "@/components/edit/Editable";
-import { AwardIcon, CloseIcon, ChevronIcon, PrevIcon } from "./Icons";
+import { ArrowUpRightIcon, AwardIcon, CloseIcon, ChevronIcon, PrevIcon } from "./Icons";
 import { useSite } from "./SiteContext";
 import { certificateSettings } from "./specs";
 
@@ -26,7 +26,7 @@ export function CertCard({
   onOpen: () => void;
   style?: React.CSSProperties;
 }) {
-  const { content, locale, edit } = useSite();
+  const { content, locale, edit, asset } = useSite();
   const { cert, index } = item;
   const base = ["certificates", "items", index];
   const title = t(cert.title, locale);
@@ -37,6 +37,7 @@ export function CertCard({
         <EditableImage
           path={[...base, "image"]}
           kind="certificates"
+          pdfPath={[...base, "file"]}
           alt={title}
           className="cert__thumb"
           removable={false}
@@ -46,10 +47,20 @@ export function CertCard({
             </div>
           }
         />
+      ) : !cert.image && cert.file ? (
+        // A PDF without a picture of it: open the PDF itself.
+        <a className="cert__thumb" href={asset(cert.file)} target="_blank" rel="noopener noreferrer" aria-label={title}>
+          <CertImage cert={cert} />
+        </a>
       ) : (
         <button type="button" className="cert__thumb" onClick={onOpen} aria-label={title}>
           <CertImage cert={cert} />
         </button>
+      )}
+      {cert.file && (
+        <span className="cert__pdf" aria-hidden>
+          PDF
+        </span>
       )}
       <figcaption className="cert__caption">
         <T path={[...base, "title"]} className="cert__title" placeholder="Название сертификата" />
@@ -189,6 +200,11 @@ function Lightbox({
           <span className="lightbox__count">
             {index + 1} / {items.length}
           </span>
+          {cert.file && (
+            <a className="lightbox__pdf" href={asset(cert.file)} target="_blank" rel="noopener noreferrer">
+              PDF <ArrowUpRightIcon />
+            </a>
+          )}
         </figcaption>
       </figure>
     </div>
@@ -211,10 +227,12 @@ export async function downloadCertificatesZip(
   const zip = new JSZip();
   let n = 0;
   for (const cert of certs) {
-    if (!cert.image) continue;
-    const res = await fetch(asset(cert.image));
+    // The original PDF when there is one, else the picture.
+    const src = cert.file || cert.image;
+    if (!src) continue;
+    const res = await fetch(asset(src));
     if (!res.ok) continue;
-    const ext = cert.image.split(".").pop() ?? "jpg";
+    const ext = src.split(".").pop() ?? "jpg";
     n += 1;
     zip.file(`${String(n).padStart(2, "0")} ${safeName(t(cert.title, locale))}.${ext}`, await res.blob());
   }

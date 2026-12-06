@@ -5,7 +5,7 @@ import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
 import type { Locale } from "@/lib/types";
 import { useSite, type FieldSpec, type SettingsSpec } from "@/components/site/SiteContext";
-import { Img } from "@/components/edit/Editable";
+import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, uploadCertificate } from "@/components/edit/Editable";
 
 export function SettingsDialog({ spec, onClose }: { spec: SettingsSpec; onClose: () => void }) {
   const { content } = useSite();
@@ -48,7 +48,7 @@ export function SettingsDialog({ spec, onClose }: { spec: SettingsSpec; onClose:
 }
 
 function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; value: unknown }) {
-  const { edit } = useSite();
+  const { edit, content } = useSite();
   const set = (v: unknown) => edit?.update([...spec.path, field.key], v);
 
   switch (field.type) {
@@ -122,8 +122,29 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
         </fieldset>
       );
     }
-    case "image":
-      return <UploadField label={field.label} value={value as string | null} kind={field.kind} onChange={set} image />;
+    case "image": {
+      if (!field.pdf) {
+        return <UploadField label={field.label} value={value as string | null} kind={field.kind} onChange={set} image />;
+      }
+      // A certificate: a picture, or a PDF whose first page becomes the picture.
+      const pdfPath = [...spec.path, "file"];
+      const pdf = getAt<string | null>(content, pdfPath);
+      return (
+        <UploadField
+          label={field.label}
+          value={value as string | null}
+          kind={field.kind}
+          image
+          accept={CERTIFICATE_ACCEPT}
+          hint={pdf ? `PDF: ${pdf.split("/").pop()} — посетители откроют его из просмотра сертификата` : undefined}
+          onPick={(file) => uploadCertificate(edit!, file, [...spec.path, field.key], pdfPath, !!pdf)}
+          onChange={(v) => {
+            set(v);
+            if (v === null && pdf) edit?.update(pdfPath, null);
+          }}
+        />
+      );
+    }
     case "file":
       return (
         <UploadField label={field.label} value={value as string | null} kind="files" onChange={set} hint={field.hint} />
@@ -154,6 +175,8 @@ function UploadField({
   onChange,
   image,
   hint,
+  accept,
+  onPick,
 }: {
   label: string;
   value: string | null;
@@ -161,6 +184,9 @@ function UploadField({
   onChange: (v: string | null) => void;
   image?: boolean;
   hint?: string;
+  accept?: string;
+  /** Uploads and stores the picked file itself (instead of `onChange` with its path). */
+  onPick?: (file: File) => Promise<void>;
 }) {
   const { edit } = useSite();
   const [busy, setBusy] = useState(false);
@@ -170,7 +196,8 @@ function UploadField({
     if (!file || !edit) return;
     setBusy(true);
     try {
-      onChange(await edit.upload(file, kind));
+      if (onPick) await onPick(file);
+      else onChange(await edit.upload(file, kind));
     } catch (e) {
       edit.notify((e as Error).message, "error");
     } finally {
@@ -203,7 +230,7 @@ function UploadField({
         ref={input}
         type="file"
         hidden
-        accept={image ? "image/jpeg,image/png,image/webp,image/avif" : ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*"}
+        accept={accept ?? (image ? IMAGE_ACCEPT : ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*")}
         onChange={(e) => pick(e.target.files?.[0])}
       />
     </div>

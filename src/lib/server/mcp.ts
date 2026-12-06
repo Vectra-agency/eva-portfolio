@@ -56,7 +56,7 @@ const GUIDE = `Structure of the content (paths start with these top-level keys):
 - experience[]: org, role, period, description.
 - publications.categories[]: id, label (filter tabs). publications.items[]: category (a category id), title, outlet, date, description, cover, links (URL of the article per language).
 - education[]: title, place, period.
-- certificates: title, archiveLink, themes[] (id, label), items[]: title, issuer, date, theme (a theme id), image, featured (also shown on the home page). The certificate archive page lists them by theme.
+- certificates: title, archiveLink, themes[] (id, label), items[]: title, issuer, date, theme (a theme id), image (the picture shown), file (the original PDF, if it was uploaded as one; its first page is the image), featured (also shown on the home page). The certificate archive page lists them by theme.
 - achievements[]: title, description, year.
 - recommendations[]: title, description, file, url.
 - contacts[]: type (email | linkedin | remember | telegram | instagram | website | phone | other), label, value (address, handle or URL).

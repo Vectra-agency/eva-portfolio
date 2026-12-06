@@ -60,7 +60,10 @@ export interface Certificate {
   issuer: L;
   date: string;
   theme: string;
+  /** The picture shown on the site: the certificate itself, or the first page of `file`. */
   image: string | null;
+  /** The original when it was uploaded as a PDF; visitors open it from the viewer. */
+  file?: string | null;
   featured: boolean;
 }
 

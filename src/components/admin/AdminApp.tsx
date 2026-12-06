@@ -5,6 +5,7 @@ import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { designOf, getAt, setAt } from "@/lib/content";
 import { compressImage } from "@/lib/image";
 import { mergeContent } from "@/lib/merge";
+import { isPdf } from "@/lib/pdf";
 import { DESIGNS, type Content, type Design, type Locale, type Path } from "@/lib/types";
 import {
   SiteProvider,
@@ -252,7 +253,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
     async (file: File, kind: UploadKind): Promise<string> => {
       let blob: Blob = file;
       let name = file.name;
-      if (kind !== "files" && file.type !== "image/gif") {
+      if (kind !== "files" && file.type !== "image/gif" && !isPdf(file)) {
         ({ blob, name } = await compressImage(file, kind));
       }
       if (blob.size > 4 * 1024 * 1024) {

@@ -78,7 +78,7 @@ export function extOf(name: string): string {
 export function validateUpload(name: string, kind: string, size: number): string | null {
   if (!(UPLOAD_KINDS as readonly string[]).includes(kind)) return "Неизвестный тип загрузки";
   const ext = extOf(name);
-  const allowed = kind === "files" ? [...DOC_EXT, ...IMAGE_EXT] : IMAGE_EXT;
+  const allowed = kind === "files" ? [...DOC_EXT, ...IMAGE_EXT] : kind === "certificates" ? [...IMAGE_EXT, "pdf"] : IMAGE_EXT;
   if (!allowed.includes(ext)) return `Формат .${ext || "?"} не поддерживается`;
   if (size === 0) return "Пустой файл";
   if (size > MAX_UPLOAD_BYTES) return "Файл больше 4 МБ — загрузите его в облако и вставьте ссылку";

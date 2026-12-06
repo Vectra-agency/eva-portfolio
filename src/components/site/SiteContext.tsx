@@ -12,7 +12,8 @@ export type FieldSpec =
   | { type: "month"; key: string; label: string }
   | { type: "select"; key: string; label: string; options: { value: string; label: string }[] }
   | { type: "checkbox"; key: string; label: string }
-  | { type: "image"; key: string; label: string; kind: UploadKind }
+  /** `pdf`: a certificate, which may also be a PDF (its first page becomes the picture). */
+  | { type: "image"; key: string; label: string; kind: UploadKind; pdf?: boolean }
   | { type: "file"; key: string; label: string; hint?: string }
   | { type: "links"; key: string; label: string }
   | { type: "note"; key: string; label?: string; text: string; code?: string[] };

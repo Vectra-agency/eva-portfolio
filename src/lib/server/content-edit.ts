@@ -63,6 +63,7 @@ const ContentSchema = z.strictObject({
         date,
         theme: z.string(),
         image: fileRef,
+        file: fileRef.optional(),
         featured: z.boolean(),
       }),
     ),

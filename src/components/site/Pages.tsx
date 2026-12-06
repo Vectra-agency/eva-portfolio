@@ -112,7 +112,7 @@ export function CertificatesPage() {
   const root = useReveal();
   const zip = useZipDownload();
   const { themes, items } = content.certificates;
-  const indexed = items.map((cert, index) => ({ cert, index })).filter((x) => edit || x.cert.image);
+  const indexed = items.map((cert, index) => ({ cert, index })).filter((x) => edit || x.cert.image || x.cert.file);
   const known = new Set(themes.map((th) => th.id));
   const orphans = indexed.filter((x) => !known.has(x.cert.theme));
   const groups = themes
@@ -151,7 +151,7 @@ export function CertificatesPage() {
                 </a>
               ))}
             </nav>
-            {indexed.some((x) => x.cert.image) && (
+            {indexed.some((x) => x.cert.image || x.cert.file) && (
               <button type="button" className="btn-outline" onClick={zip.run} disabled={zip.busy}>
                 <DownloadIcon />
                 {zip.busy ? t(content.ui.preparing, locale) : t(content.ui.downloadAll, locale)}

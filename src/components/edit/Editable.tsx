@@ -11,8 +11,9 @@ import {
 } from "react";
 import { fallbackFor, t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
+import { isPdf, pdfFirstPage } from "@/lib/pdf";
 import type { L, Path } from "@/lib/types";
-import { useSite, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
+import { useSite, type EditApi, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
 
 /* ───────────────────────── Text ───────────────────────── */
 
@@ -171,6 +172,25 @@ export function Img({ src, alt, className }: { src: string | null | undefined; a
   );
 }
 
+export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
+export const CERTIFICATE_ACCEPT = `${IMAGE_ACCEPT},application/pdf,.pdf`;
+
+/**
+ * Uploads a certificate: a picture, or a PDF plus a picture of its first page (what the site shows).
+ * The picture goes to `imagePath`, the PDF to `pdfPath`; a picture replacing a PDF clears `pdfPath`.
+ */
+export async function uploadCertificate(edit: EditApi, file: File, imagePath: Path, pdfPath: Path, hadPdf: boolean) {
+  if (isPdf(file)) {
+    const firstPage = await pdfFirstPage(file);
+    const [pdf, image] = await Promise.all([edit.upload(file, "certificates"), edit.upload(firstPage, "certificates")]);
+    edit.update(pdfPath, pdf);
+    edit.update(imagePath, image);
+  } else {
+    edit.update(imagePath, await edit.upload(file, "certificates"));
+    if (hadPdf) edit.update(pdfPath, null);
+  }
+}
+
 /** Image with "upload / replace / remove" controls in the editor. */
 export function EditableImage({
   path,
@@ -180,6 +200,7 @@ export function EditableImage({
   imgClassName,
   empty,
   removable = true,
+  pdfPath,
 }: {
   path: Path;
   kind: UploadKind;
@@ -188,9 +209,12 @@ export function EditableImage({
   imgClassName?: string;
   empty?: ReactNode;
   removable?: boolean;
+  /** A certificate: a PDF can be picked too, and its original is kept here. */
+  pdfPath?: Path;
 }) {
   const { content, edit } = useSite();
   const src = getAt<string | null>(content, path);
+  const pdf = pdfPath ? getAt<string | null>(content, pdfPath) : null;
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
@@ -198,7 +222,8 @@ export function EditableImage({
     if (!file || !edit) return;
     setBusy(true);
     try {
-      edit.update(path, await edit.upload(file, kind));
+      if (pdfPath) await uploadCertificate(edit, file, path, pdfPath, !!pdf);
+      else edit.update(path, await edit.upload(file, kind));
     } catch (e) {
       edit.notify((e as Error).message, "error");
     } finally {
@@ -213,7 +238,7 @@ export function EditableImage({
       {edit && (
         <div className="ed-image__bar" onClick={(e) => e.stopPropagation()}>
           <button type="button" className="ed-btn" onClick={() => input.current?.click()} disabled={busy}>
-            {busy ? "Загрузка…" : src ? "Заменить" : "Загрузить"}
+            {busy ? "Загрузка…" : src ? "Заменить" : pdfPath ? "Загрузить JPG / PDF" : "Загрузить"}
           </button>
           {src && removable && (
             <button type="button" className="ed-btn" onClick={() => edit.update(path, null)}>
@@ -223,7 +248,7 @@ export function EditableImage({
           <input
             ref={input}
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
+            accept={pdfPath ? CERTIFICATE_ACCEPT : IMAGE_ACCEPT}
             hidden
             onChange={(e) => pick(e.target.files?.[0])}
           />

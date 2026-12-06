@@ -35,7 +35,7 @@ export const certificateSettings = (path: Path): SettingsSpec => ({
   title: "Сертификат",
   path,
   fields: (c: Content): FieldSpec[] => [
-    { type: "image", key: "image", label: "Изображение (JPG / PNG)", kind: "certificates" },
+    { type: "image", key: "image", label: "Изображение (JPG / PNG) или PDF", kind: "certificates", pdf: true },
     {
       type: "select",
       key: "theme",

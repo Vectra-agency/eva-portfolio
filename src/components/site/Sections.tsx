@@ -239,7 +239,7 @@ export function Education({ number }: { number: string }) {
   const list = content.education;
   const featured = content.certificates.items
     .map((cert, index) => ({ cert, index }))
-    .filter((x) => x.cert.featured && (edit || x.cert.image));
+    .filter((x) => x.cert.featured && (edit || x.cert.image || x.cert.file));
 
   return (
     <Section id="education" number={number}>
@@ -447,7 +447,7 @@ export function Downloads({ number }: { number: string }) {
   const { content, locale, edit, asset } = useSite();
   const list = content.downloads;
   const zip = useZipDownload();
-  const hasCerts = content.certificates.items.some((x) => x.image);
+  const hasCerts = content.certificates.items.some((x) => x.image || x.file);
 
   return (
     <Section id="downloads" number={number}>
