@@ -749,6 +749,76 @@
         "en": "Learning Korean Made Easy with Word Games\nEolssu! Playing Together through Korean Traditional Performing Arts",
         "ru": "Изучение корейского языка через словесные игры\nКорейское традиционное исполнительское искусство"
       },
+      "year": "2026"
+    },
+    {
+      "id": "ach-ivp64r0",
+      "title": {
+        "ru": "Очные курсы: Традиционная корейская живопись минхва",
+        "en": "In-person Courses: Traditional Korean Folk Painting (Minhwa)",
+        "ko": "대면 문화 강좌: 한국 전통 민화"
+      },
+      "description": {
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Сим Минсу. Традиционные техники корейской народной живописи, символика и создание авторской композиции.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Sim Minsu. Traditional Korean folk painting techniques, symbolism and original artwork creation.",
+        "ko": "상트페테르부르크 세종학당. 강사: 심민수. 한국 전통 민화 기법과 상징의 이해 및 작품 제작."
+      },
+      "year": ""
+    },
+    {
+      "id": "ach-728cuof",
+      "title": {
+        "ru": "Очные курсы: Живопись сумукхва",
+        "en": "In-person Courses: Korean Ink Painting (Sumukhwa)",
+        "ko": "대면 문화 강좌: 수묵화 (초급)"
+      },
+      "description": {
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Татьяна Лужбинина. Основы корейской живописи тушью, техника кисти, растительные композиции.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Tatiana Luzhbinina. Fundamentals of Korean ink painting, brush techniques and botanical compositions.",
+        "ko": "상트페테르부르크 세종학당. 강사: 타티야나 루즈비니나. 한국 수묵화의 기초, 붓 사용법 및 식물 소재의 작품 제작."
+      },
+      "year": ""
+    },
+    {
+      "id": "ach-n7i6x9y",
+      "title": {
+        "ru": "Очные курсы: Каллиграфия панбонче",
+        "en": "In-person Courses: Korean Calligraphy (Panbonche)",
+        "ko": "대면 문화 강좌: 한글 서예 (판본체, 초급)"
+      },
+      "description": {
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Татьяна Лужбинина. Основы традиционной корейской каллиграфии, написание букв и слогов хангыля кистью.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Tatiana Luzhbinina. Fundamentals of traditional Korean calligraphy, brush writing of Hangul letters and syllables.",
+        "ko": "상트페테르부르크 세종학당. 강사: 타티야나 루즈비니나. 전통 한글 서예의 기초, 판본체 자모 및 글자 쓰기."
+      },
+      "year": ""
+    },
+    {
+      "id": "ach-ncyckvp",
+      "title": {
+        "ru": "Очные курсы: K-pop вокал",
+        "en": "In-person Courses: K-pop Singing",
+        "ko": "대면 문화 강좌: K-POP 보컬"
+      },
+      "description": {
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Чжон Сынсу, бывший вокальный тренер HYBE. Корейская вокальная школа, развитие голоса и сценическая подача.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Jung Seung-su, former HYBE vocal coach. Korean vocal techniques, voice development and stage performance.",
+        "ko": "상트페테르부르크 세종학당. 강사: 정승수, 전 HYBE 보컬 트레이너. 한국식 발성법, 보컬 훈련 및 무대 표현."
+      },
+      "year": ""
+    },
+    {
+      "id": "ach-prn3fcs",
+      "title": {
+        "ru": "Очные курсы: Корейский макияж",
+        "en": "In-person Courses: Korean Makeup",
+        "ko": "대면 문화 강좌: 한국 메이크업"
+      },
+      "description": {
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Пён Чхэён, профессор Университета Конкук. Корейские техники ухода за кожей и современные тенденции K-Beauty.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Byeon Chae-young, professor at Konkuk University. Korean skincare techniques and contemporary K-Beauty trends.",
+        "ko": "상트페테르부르크 세종학당. 강사: 변채영, 건국대학교 교수. 한국식 피부 관리 기법 및 최신 K-뷰티 트렌드."
+      },
       "year": ""
     }
   ],
