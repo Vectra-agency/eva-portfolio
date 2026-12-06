@@ -763,7 +763,7 @@
         "en": "King Sejong Institute in Saint Petersburg. Instructor: Sim Minsu. Traditional Korean folk painting techniques, symbolism and original artwork creation.",
         "ko": "상트페테르부르크 세종학당. 강사: 심민수. 한국 전통 민화 기법과 상징의 이해 및 작품 제작."
       },
-      "year": ""
+      "year": "2026"
     },
     {
       "id": "ach-728cuof",
@@ -777,7 +777,7 @@
         "en": "King Sejong Institute in Saint Petersburg. Instructor: Tatiana Luzhbinina. Fundamentals of Korean ink painting, brush techniques and botanical compositions.",
         "ko": "상트페테르부르크 세종학당. 강사: 타티야나 루즈비니나. 한국 수묵화의 기초, 붓 사용법 및 식물 소재의 작품 제작."
       },
-      "year": ""
+      "year": "2026"
     },
     {
       "id": "ach-n7i6x9y",
@@ -791,7 +791,7 @@
         "en": "King Sejong Institute in Saint Petersburg. Instructor: Tatiana Luzhbinina. Fundamentals of traditional Korean calligraphy, brush writing of Hangul letters and syllables.",
         "ko": "상트페테르부르크 세종학당. 강사: 타티야나 루즈비니나. 전통 한글 서예의 기초, 판본체 자모 및 글자 쓰기."
       },
-      "year": ""
+      "year": "2026"
     },
     {
       "id": "ach-ncyckvp",
@@ -805,7 +805,7 @@
         "en": "King Sejong Institute in Saint Petersburg. Instructor: Jung Seung-su, former HYBE vocal coach. Korean vocal techniques, voice development and stage performance.",
         "ko": "상트페테르부르크 세종학당. 강사: 정승수, 전 HYBE 보컬 트레이너. 한국식 발성법, 보컬 훈련 및 무대 표현."
       },
-      "year": ""
+      "year": "2026"
     },
     {
       "id": "ach-prn3fcs",
@@ -819,7 +819,77 @@
         "en": "King Sejong Institute in Saint Petersburg. Instructor: Byeon Chae-young, professor at Konkuk University. Korean skincare techniques and contemporary K-Beauty trends.",
         "ko": "상트페테르부르크 세종학당. 강사: 변채영, 건국대학교 교수. 한국식 피부 관리 기법 및 최신 K-뷰티 트렌드."
       },
-      "year": ""
+      "year": "2026"
+    },
+    {
+      "id": "ach-2co6hdi",
+      "title": {
+        "ru": "Мастер-класс по корейскому макияжу",
+        "ko": "K-뷰티 마스터클래스",
+        "en": "K-Beauty Makeup Workshop"
+      },
+      "description": {
+        "ru": "Приз за лучший макияж на мастер-классе по к-макияжу.",
+        "en": "Best Makeup Award at a K-Beauty Makeup Workshop.",
+        "ko": "K-뷰티 메이크업 특강 최우수 메이크업상 수상."
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-ixwi80a",
+      "title": {
+        "ru": "Мастер-класс по приготовлению кимпаба",
+        "en": "Gimbap Cooking Workshop",
+        "ko": "김밥 만들기 체험"
+      },
+      "description": {
+        "ru": "Организатор: Корейский культурный центр.",
+        "en": "Organizer: Korean Cultural Center.",
+        "ko": "주최: 주러시아 한국문화원."
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-vrr1qoq",
+      "title": {
+        "ko": "제4회 전러시아 K-Film 페스티벌",
+        "ru": "IV Всероссийский K-Film фестиваль",
+        "en": "4th All-Russian K-Film Festival"
+      },
+      "description": {
+        "ru": "Посещение: 14 мая 2026",
+        "en": "Attendance: May 14, 2026",
+        "ko": "참석: 2026년 5월 14일"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-b4c3qef",
+      "title": {
+        "ru": "Всероссийский фестиваль корейской волны",
+        "en": "All-Russian Korean Wave Festival",
+        "ko": "한류 축제"
+      },
+      "description": {
+        "ru": "Посещение: 15 мая 2026",
+        "en": "Attendance: May 15, 2026",
+        "ko": "참석: 2026년 5월 15일"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-v3ldmap",
+      "title": {
+        "ru": "Корейский летний фестиваль K-SUMMER WAVE 2026",
+        "en": "K-SUMMER WAVE 2026",
+        "ko": "K-SUMMER WAVE 한류 문화축제"
+      },
+      "description": {
+        "ko": "참석: 2026년 7월 12일",
+        "en": "Attendance: July 12, 2026",
+        "ru": "Посещение: 12 июля 2026"
+      },
+      "year": "2026"
     }
   ],
   "recommendations": [
