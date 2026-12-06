@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { designOf, getAt, setAt } from "@/lib/content";
 import { compressImage } from "@/lib/image";
+import { mergeContent } from "@/lib/merge";
 import { DESIGNS, type Content, type Design, type Locale, type Path } from "@/lib/types";
 import {
   SiteProvider,
@@ -48,6 +49,16 @@ interface Draft {
   content: Content;
   pending: Pending;
   savedAt: number;
+  /** The published version the draft started from (older drafts lack it). */
+  base?: Content;
+}
+
+/** "в 2 местах", "в 1 месте": where both the editor and the site changed the same text. */
+function conflictNote(conflicts: string[] | undefined): string {
+  const n = conflicts?.length ?? 0;
+  if (!n) return "";
+  const where = n % 10 === 1 && n % 100 !== 11 ? "месте" : "местах";
+  return ` В ${n} ${where} один и тот же текст изменили и вы, и сайт: оставлен ваш вариант.`;
 }
 
 function readDraft(): Draft | null {
@@ -188,9 +199,16 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         setPublished(pub);
         const draft = readDraft();
         if (draft && JSON.stringify(draft.content) !== JSON.stringify(pub)) {
-          setContent(withNewFields(draft.content, pub));
+          // If the site changed since the draft was started (e.g. an AI assistant's edit), keep both.
+          const changed = !!draft.base && JSON.stringify(draft.base) !== JSON.stringify(pub);
+          const merged = draft.base ? mergeContent(draft.base, draft.content, pub) : null;
+          setContent(merged ? merged.content : withNewFields(draft.content, pub));
           setPending(draft.pending ?? {});
-          notify("Восстановлен неопубликованный черновик");
+          notify(
+            changed
+              ? `Восстановлен неопубликованный черновик. Сайт за это время изменился — изменения объединены.${conflictNote(merged?.conflicts)}`
+              : "Восстановлен неопубликованный черновик",
+          );
         } else {
           setContent(pub);
         }
@@ -212,7 +230,10 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
   /* Keep the draft in the browser so a reload or closed tab loses nothing. */
   useEffect(() => {
     if (!content || !published) return;
-    const id = setTimeout(() => writeDraft(dirty ? { content, pending, savedAt: Date.now() } : null), 250);
+    const id = setTimeout(
+      () => writeDraft(dirty ? { content, pending, savedAt: Date.now(), base: published } : null),
+      250,
+    );
     return () => clearTimeout(id);
   }, [content, pending, published, dirty]);
 
@@ -325,7 +346,8 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
       const res = await fetch("/api/admin/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content, pending: Object.values(pending) }),
+        // `base`: what the editor started from, so changes published since are merged, not overwritten.
+        body: JSON.stringify({ content, pending: Object.values(pending), base: published }),
       });
       const data = await res.json();
       if (res.status === 401) {
@@ -334,13 +356,19 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         return;
       }
       if (!res.ok) throw new Error(data.error ?? "Ошибка публикации");
-      setPublished(content);
+      const merged = data.merged as Content | undefined;
+      setPublished(merged ?? content);
+      // Show what was saved, keeping anything typed while publishing.
+      if (merged) setContent((now) => (now === content ? merged : mergeContent(content, now ?? content, merged).content));
       setPending({});
       writeDraft(null);
       notify(
-        data.mode === "github"
+        (data.mode === "github"
           ? "Опубликовано. Сайт обновится примерно через минуту."
-          : "Сохранено в файлы проекта.",
+          : "Сохранено в файлы проекта.") +
+          (data.merged
+            ? ` Пока редактор был открыт, сайт изменили (например, через ИИ-ассистента) — эти изменения тоже сохранены.${conflictNote(data.conflicts)}`
+            : ""),
         "success",
       );
     } catch (e) {

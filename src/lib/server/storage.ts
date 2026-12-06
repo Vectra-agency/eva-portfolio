@@ -1,7 +1,9 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { collectUploads } from "@/lib/content";
+import { mergeContent } from "@/lib/merge";
 import type { Content } from "@/lib/types";
 import { commitChanges, createBlob, getBlob, getRawFile, githubConfig, type TreeChange } from "./github";
 
@@ -124,42 +126,110 @@ export interface PendingFile {
   sha: string;
 }
 
-/** Saves content, attaches files uploaded since the last publish and drops files no longer used. */
-export async function publishContent(content: Content, pending: PendingFile[]): Promise<{ commit?: string }> {
-  const json = JSON.stringify(content, null, 2) + "\n";
-  const used = new Set([...collectUploads(content)].map((p) => `public${p}`));
+export interface PublishResult {
+  commit?: string;
+  /** Set when the site changed since `base` and the edits were merged into it: what was saved. */
+  merged?: Content;
+  /** Places changed both in the editor and meanwhile on the site; the editor's version was kept. */
+  conflicts?: string[];
+}
 
+/**
+ * Saves content, attaches files uploaded since the last publish and drops files no longer used.
+ * `base` is the version the editor started from: if the site changed since (an AI assistant's edit,
+ * another browser), the editor's changes are merged into the current version instead of overwriting it.
+ */
+export async function publishContent(content: Content, pending: PendingFile[], base?: Content): Promise<PublishResult> {
   if (storageMode() === "github") {
     const stamp = new Date().toISOString().replace("T", " ").slice(0, 16);
-    const commit = await commitChanges(`content: update from admin (${stamp} UTC)`, (existing) => {
-      const existingSet = new Set(existing);
-      const changes: TreeChange[] = [{ path: CONTENT_FILE, content: json }];
-      for (const f of pending) {
-        if (used.has(f.repoPath) && SAFE_REPO_PATH.test(f.repoPath) && /^[0-9a-f]{40}$/.test(f.sha)) {
-          changes.push({ path: f.repoPath, sha: f.sha });
-        }
+    let result: PublishResult = {};
+    const commit = await commitChanges(`content: update from admin (${stamp} UTC)`, async (existing, blobSha) => {
+      result = {};
+      const sha = blobSha(CONTENT_FILE);
+      if (base && sha && sha !== gitBlobSha(serialize(base))) {
+        const current = JSON.parse(Buffer.from(await getBlob(sha)).toString("utf8")) as Content;
+        result = mergeInto(current, base, content);
       }
-      for (const p of existing) {
-        if (p.startsWith(`${UPLOADS_DIR}/`) && !used.has(p) && !p.endsWith(".gitkeep")) {
-          changes.push({ path: p, delete: true });
-        }
-      }
-      // Never point the content at a file that will not exist after the commit.
-      const added = new Set(changes.filter((c) => "sha" in c).map((c) => c.path));
-      for (const p of used) {
-        if (!existingSet.has(p) && !added.has(p)) {
-          throw new Error(`Файл ${p} не найден — загрузите его заново`);
-        }
-      }
-      return changes;
+      return contentTreeChanges(result.merged ?? content, pending, existing);
     });
-    return { commit };
+    return { commit, ...result };
   }
-
-  await fs.writeFile(path.join(ROOT, CONTENT_FILE), json, "utf8");
-  await removeUnusedLocal(path.join(/*turbopackIgnore: true*/ ROOT, UPLOADS_DIR), used);
-  return {};
+  const result = base ? mergeInto(await loadContent(), base, content) : {};
+  await writeLocal(result.merged ?? content);
+  return result;
 }
+
+function mergeInto(current: Content, base: Content, content: Content): PublishResult {
+  if (JSON.stringify(current) === JSON.stringify(base)) return {};
+  const { content: merged, conflicts } = mergeContent(base, content, current);
+  return { merged, conflicts };
+}
+
+const serialize = (content: Content) => JSON.stringify(content, null, 2) + "\n";
+
+/** The id git gives a file with this text: equal ids, equal files. */
+const gitBlobSha = (text: string) => {
+  const bytes = Buffer.from(text, "utf8");
+  return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+};
+
+/**
+ * Applies `change` to the content as it is at the moment of saving (not to a copy read earlier),
+ * so edits published in between are kept. If `change` throws, nothing is saved.
+ */
+export async function updateContent(
+  change: (current: Content) => Content,
+  message: string,
+): Promise<{ commit?: string; before: Content; after: Content }> {
+  if (storageMode() === "github") {
+    let before!: Content;
+    let after!: Content;
+    const commit = await commitChanges(message, async (existing, blobSha) => {
+      const sha = blobSha(CONTENT_FILE);
+      if (!sha) throw new Error(`${CONTENT_FILE} не найден в репозитории`);
+      before = JSON.parse(Buffer.from(await getBlob(sha)).toString("utf8")) as Content;
+      after = change(before);
+      return contentTreeChanges(after, [], existing);
+    });
+    return { commit, before, after };
+  }
+  const before = await loadContent();
+  const after = change(before);
+  await writeLocal(after);
+  return { before, after };
+}
+
+function contentTreeChanges(content: Content, pending: PendingFile[], existing: string[]): TreeChange[] {
+  const json = serialize(content);
+  const used = usedRepoPaths(content);
+  const existingSet = new Set(existing);
+  const changes: TreeChange[] = [{ path: CONTENT_FILE, content: json }];
+  for (const f of pending) {
+    if (used.has(f.repoPath) && SAFE_REPO_PATH.test(f.repoPath) && /^[0-9a-f]{40}$/.test(f.sha)) {
+      changes.push({ path: f.repoPath, sha: f.sha });
+    }
+  }
+  for (const p of existing) {
+    if (p.startsWith(`${UPLOADS_DIR}/`) && !used.has(p) && !p.endsWith(".gitkeep")) {
+      changes.push({ path: p, delete: true });
+    }
+  }
+  // Never point the content at a file that will not exist after the commit.
+  const added = new Set(changes.filter((c) => "sha" in c).map((c) => c.path));
+  for (const p of used) {
+    if (!existingSet.has(p) && !added.has(p)) {
+      throw new Error(`Файл ${p} не найден — загрузите его заново`);
+    }
+  }
+  return changes;
+}
+
+async function writeLocal(content: Content) {
+  await fs.writeFile(path.join(ROOT, CONTENT_FILE), serialize(content), "utf8");
+  await removeUnusedLocal(path.join(/*turbopackIgnore: true*/ ROOT, UPLOADS_DIR), usedRepoPaths(content));
+}
+
+const usedRepoPaths = (content: Content) => new Set([...collectUploads(content)].map((p) => `public${p}`));
 
 async function removeUnusedLocal(dir: string, used: Set<string>) {
   let entries: import("node:fs").Dirent[];

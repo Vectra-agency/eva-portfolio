@@ -82,11 +82,12 @@ export type TreeChange =
 
 /**
  * One commit on top of the branch tip: writes, adds already-uploaded blobs and
- * deletes files. `plan` sees the current file list so it can decide what to delete.
+ * deletes files. `plan` sees the current file list so it can decide what to delete,
+ * and the blob sha of each file so it can read what is there at that very commit.
  */
 export async function commitChanges(
   message: string,
-  plan: (existingPaths: string[]) => TreeChange[],
+  plan: (existingPaths: string[], blobSha: (path: string) => string | undefined) => TreeChange[] | Promise<TreeChange[]>,
 ): Promise<string> {
   const { branch } = githubConfig();
   const refPath = `/git/ref/heads/${encodeURIComponent(branch)}`;
@@ -95,12 +96,12 @@ export async function commitChanges(
     const ref = await ghJson<{ object: { sha: string } }>(refPath);
     const head = ref.object.sha;
     const commit = await ghJson<{ tree: { sha: string } }>(`/git/commits/${head}`);
-    const tree = await ghJson<{ tree: { path: string; type: string }[] }>(
+    const tree = await ghJson<{ tree: { path: string; type: string; sha: string }[] }>(
       `/git/trees/${commit.tree.sha}?recursive=1`,
     );
-    const existing = tree.tree.filter((e) => e.type === "blob").map((e) => e.path);
+    const blobs = new Map(tree.tree.filter((e) => e.type === "blob").map((e) => [e.path, e.sha]));
 
-    const entries = plan(existing).map((c) => {
+    const entries = (await plan([...blobs.keys()], (p) => blobs.get(p))).map((c) => {
       if ("content" in c) return { path: c.path, mode: "100644", type: "blob", content: c.content };
       if ("sha" in c) return { path: c.path, mode: "100644", type: "blob", sha: c.sha };
       return { path: c.path, mode: "100644", type: "blob", sha: null };

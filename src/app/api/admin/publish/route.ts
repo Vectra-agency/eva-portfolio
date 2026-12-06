@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   if (storageMode() === "unconfigured") {
     return Response.json({ error: "Не настроено хранилище: задайте GITHUB_TOKEN и GITHUB_REPO." }, { status: 500 });
   }
-  let body: { content?: unknown; pending?: unknown };
+  let body: { content?: unknown; pending?: unknown; base?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -27,7 +27,9 @@ export async function POST(req: NextRequest) {
     : [];
 
   try {
-    const result = await publishContent(body.content, pending);
+    // The version the editor started from: changes published since then are merged, not overwritten.
+    const base = looksLikeContent(body.base) ? body.base : undefined;
+    const result = await publishContent(body.content, pending, base);
     // Local files changed: the next visit re-reads them. (With GitHub the redeploy does this.)
     if (storageMode() === "local") revalidateTag(CONTENT_TAG, { expire: 0 });
     return Response.json({ ok: true, mode: storageMode(), ...result });
