@@ -409,7 +409,7 @@
         "en": "King Sejong Institute, K-MOOC",
         "ko": "King Sejong Institute, K-MOOC"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-journalism",
@@ -423,7 +423,7 @@
         "en": "Thomson Foundation, K-MOOC",
         "ko": "Thomson Foundation, K-MOOC"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-art",
@@ -437,7 +437,7 @@
         "en": "K-MOOC",
         "ko": "K-MOOC"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-relations",
@@ -451,7 +451,7 @@
         "en": "UNESCO",
         "ko": "UNESCO"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-luxury",
@@ -465,7 +465,7 @@
         "en": "LVMH, Arizona State University, Global Textile Academy",
         "ko": "LVMH, Arizona State University, Global Textile Academy"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-in1olau",
@@ -479,7 +479,7 @@
         "en": "K-MOOC",
         "ko": "K-MOOC"
       },
-      "period": ""
+      "period": "2026"
     },
     {
       "id": "edu-core",
@@ -493,7 +493,7 @@
         "en": "Vocational Education in Printing Technology",
         "ko": "인쇄 분야 직업교육"
       },
-      "period": ""
+      "period": "2013-2019"
     }
   ],
   "certificates": {
@@ -551,23 +551,6 @@
     ],
     "items": [
       {
-        "id": "cert-bswanos",
-        "title": {
-          "ru": "Написание новостей: искусство сторителлинга",
-          "en": "News Writing: The Art of Storytelling",
-          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": null,
-        "featured": true
-      },
-      {
         "id": "cert-korean-course",
         "title": {
           "ru": "Курс корейского языка 1A",
@@ -581,32 +564,52 @@
         },
         "date": "2026-08",
         "theme": "korean",
-        "image": "/uploads/examples/certificate-1.svg",
-        "featured": true
+        "image": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-1sflkh.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-wm0hi7.pdf"
       },
       {
         "id": "cert-korean-society",
         "title": {
-          "ru": "Корейская культура и общество",
-          "en": "Korean Culture and Society",
-          "ko": "한국 문화와 사회"
+          "ru": "Продвинутая журналистика: искусство повествования",
+          "en": "Advanced Writing: The Art of Storytelling",
+          "ko": "심화 기사 작성: 스토리텔링의 기술"
         },
         "issuer": {
-          "ru": "Корейский университет",
-          "en": "Korean university",
-          "ko": "한국 대학교"
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
         },
-        "date": "2025-07",
-        "theme": "korean",
-        "image": "/uploads/examples/certificate-2.svg",
-        "featured": true
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/certificate-advanced-writing-the-art-of-storytel-yjj85l.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/certificate-advanced-writing-the-art-of-storytel-ibs3to.pdf"
+      },
+      {
+        "id": "cert-bswanos",
+        "title": {
+          "ru": "Новостная журналистика: искусство повествования",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
       },
       {
         "id": "cert-journalism",
         "title": {
-          "ru": "Искусственный интеллект в редакции: этический подход",
+          "ru": "Искусственный интеллект в журналистике: этический подход",
           "en": "AI in the Newsroom: The Ethical Approach",
-          "ko": "뉴스룸의 인공지능: 윤리적 접근"
+          "ko": "저널리즘에서의 인공지능: 윤리적 접근"
         },
         "issuer": {
           "ru": "Thomson Foundation",
@@ -615,32 +618,16 @@
         },
         "date": "2026-11",
         "theme": "journalism",
-        "image": "/uploads/examples/certificate-3.svg",
-        "featured": true
-      },
-      {
-        "id": "cert-art-history",
-        "title": {
-          "ru": "История искусства",
-          "en": "History of Art",
-          "ko": "미술사"
-        },
-        "issuer": {
-          "ru": "Онлайн-курс",
-          "en": "Online course",
-          "ko": "온라인 과정"
-        },
-        "date": "2024-11",
-        "theme": "art",
-        "image": "/uploads/examples/certificate-4.svg",
-        "featured": true
+        "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
       },
       {
         "id": "cert-intercultural",
         "title": {
-          "ru": "Основы глобального предпринимательства и инноваций",
-          "en": "Global Entrepreneurship and Innovation Foundations",
-          "ko": "글로벌 기업가정신과 혁신의 기초"
+          "ru": "Глобальное предпринимательство и инновации: интенсив",
+          "en": "Global Entrepreneurship & Innovation Bootcamp",
+          "ko": "글로벌 기업가정신 및 혁신 부트캠프"
         },
         "issuer": {
           "ru": "Arizona State University",
@@ -649,8 +636,9 @@
         },
         "date": "2026-11",
         "theme": "relations",
-        "image": "/uploads/examples/certificate-5.svg",
-        "featured": true
+        "image": "/uploads/certificates/arizona-state-university-global-entrepreneurship-4thug8.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/arizona-state-university-global-entrepreneurship-jozc3d.pdf"
       },
       {
         "id": "cert-luxury",
@@ -660,14 +648,15 @@
           "ko": "INSIDE LVMH 인증 과정: 창작 및 브랜딩, 리테일 및 고객 경험"
         },
         "issuer": {
-          "ru": "Louis Vuitton VIA Academy",
-          "en": "Louis Vuitton VIA Academy",
-          "ko": "Louis Vuitton VIA Academy"
+          "ru": "LVMH",
+          "en": "LVMH",
+          "ko": "LVMH"
         },
         "date": "2026-11",
         "theme": "luxury",
-        "image": "/uploads/examples/certificate-6.svg",
-        "featured": true
+        "image": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-m7v7j1.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
       },
       {
         "id": "cert-media",
