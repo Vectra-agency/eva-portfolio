@@ -70,9 +70,13 @@
   position: relative;
 }
 
+/*
+ * Centred on the item's top edge (it is 34px tall), in the space between items: further in,
+ * it covered the years, periods and titles at the item's top right.
+ */
 .ed-tools {
   position: absolute;
-  top: 8px;
+  top: -17px;
   right: 0;
   z-index: 6;
   display: flex;
@@ -82,6 +86,8 @@
   border-radius: 9px;
   box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5);
   opacity: 0;
+  /* Hidden, it must not catch clicks meant for the item above. */
+  pointer-events: none;
   transform: translateY(-4px);
   transition:
     opacity 0.2s,
@@ -91,14 +97,29 @@
 .ed-item:hover > .ed-tools,
 .ed-item:focus-within > .ed-tools {
   opacity: 1;
+  pointer-events: auto;
   transform: none;
 }
 
 @media (hover: none) {
   .ed-tools {
     opacity: 1;
+    pointer-events: auto;
     transform: none;
   }
+}
+
+/* Lists whose items have no room above their text for the toolbar get some while editing. */
+html[data-design="minimal"] :is(.xp, .rows, .contacts, .downloads) > .ed-item {
+  padding-top: 24px;
+}
+
+html[data-design="minimal"] :is(.xp, .rows, .contacts, .downloads) > .ed-item > .ed-tools {
+  top: -11px;
+}
+
+html[data-design="editorial"] .xp__item.ed-item:first-child {
+  padding-top: 22px;
 }
 
 .ed-tools button {
@@ -123,6 +144,7 @@
   background: #b5402c !important;
 }
 
+/* Cards: on the picture, which has no text to edit. */
 .cert .ed-tools,
 .pub .ed-tools {
   top: 8px;

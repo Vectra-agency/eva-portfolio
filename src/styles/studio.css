@@ -437,6 +437,8 @@ html[data-design="studio"] .section--experience,
 html[data-design="studio"] .section--education,
 html[data-design="studio"] .section--recommendations,
 html[data-design="studio"] .section--downloads {
+  /* Paper too, or light-on-dark things here (selection, the editor's buttons) turn dark on dark. */
+  --paper: #fff;
   --ink: #0c0c0c;
   --ink-2: #2a2a2a;
   --muted: #6c6c6c;
