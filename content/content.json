@@ -698,31 +698,57 @@
     {
       "id": "ach-awards",
       "title": {
-        "ru": "Международные конкурсы и награды",
-        "en": "International competitions and awards",
-        "ko": "국제 공모전 및 수상"
+        "ru": "Международный литературный конкурс Университета Ёнсе",
+        "en": "Yonsei International Writing Contest",
+        "ko": "연세국제창작공모전"
       },
-      "description": {},
-      "year": ""
+      "description": {
+        "ru": "Награда международного литературного конкурса Университета Ёнсе.\nThe 2nd Yonsei International Writing Contest, международная категория литературных рецензий. Рецензия на роман Хан Ган «Уроки греческого».",
+        "en": "Award at Yonsei University’s International Writing Contest\nThe 2nd Yonsei International Writing Contest, International Book Review Category. Review of Han Kang’s novel Greek Lessons.",
+        "ko": "연세대학교 국제 창작 공모전 수상\n제2회 연세 국제 창작 공모전 서평 부문(국외). 한강 작가의 소설 『희랍어 시간』에 대한 서평."
+      },
+      "year": "2026"
     },
     {
       "id": "ach-trip",
       "title": {
-        "ru": "Выигранная образовательная поездка в Корею",
-        "en": "Awarded an educational trip to Korea",
-        "ko": "한국 교육 연수 선발"
+        "ru": "Talk Talk Korea",
+        "en": "Talk Talk Korea",
+        "ko": "토크토크 코리아"
       },
-      "description": {},
-      "year": ""
+      "description": {
+        "ru": "Награда международного конкурса Talk Talk Korea\nКонкурс Министерства культуры, спорта и туризма Республики Корея, 124 награждённые работы из 55 250 заявок из 75 стран.",
+        "en": "Award at the Talk Talk Korea International Contest\nInternational contest organized by the Ministry of Culture, Sports and Tourism of the Republic of Korea. A total of 124 winning entries selected from 55,250 submissions across 75 countries.",
+        "ko": "국제 콘텐츠 공모전 ‘토크토크 코리아’ 수상\n대한민국 문화체육관광부 주최 국제 공모전. 전 세계 75개국에서 접수된 55,250편의 작품 중 124편이 수상작으로 선정됨."
+      },
+      "year": "2026"
     },
     {
       "id": "ach-projects",
       "title": {
-        "ru": "Творческие и культурные проекты",
-        "en": "Creative and cultural projects",
-        "ko": "창작 및 문화 프로젝트"
+        "ru": "Фестиваль азиатской культуры «КОИ Азия»",
+        "en": "KOI Asia Festival",
+        "ko": "코이 아시아 페스티벌"
       },
-      "description": {},
+      "description": {
+        "ru": "Обладатель главного приза KOI Asia Festival",
+        "en": "Grand Prize Winner at KOI Asia Festival",
+        "ko": "KOI Asia Festival 대상 수상"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-ei882zh",
+      "title": {
+        "ru": "Online King Sejong Institute",
+        "en": "Online King Sejong Institute",
+        "ko": "온라인 세종학당"
+      },
+      "description": {
+        "ko": "다양한 (말)놀이로 쉽게 배우는 한국어\n얼쑤! 함께 노는 한국 전통연희",
+        "en": "Learning Korean Made Easy with Word Games\nEolssu! Playing Together through Korean Traditional Performing Arts",
+        "ru": "Изучение корейского языка через словесные игры\nКорейское традиционное исполнительское искусство"
+      },
       "year": ""
     }
   ],
