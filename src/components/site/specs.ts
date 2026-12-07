@@ -1,5 +1,6 @@
 import { t } from "@/lib/i18n";
-import { CONTACT_TYPES, DESIGNS, type Content, type Design, type Path } from "@/lib/types";
+import { getAt } from "@/lib/content";
+import { CONTACT_TYPES, DESIGNS, type Content, type Design, type DownloadItem, type Path } from "@/lib/types";
 import type { FieldSpec, SettingsSpec } from "./SiteContext";
 
 const CONTACT_LABELS: Record<string, string> = {
@@ -35,7 +36,21 @@ export const certificateSettings = (path: Path): SettingsSpec => ({
   title: "Сертификат",
   path,
   fields: (c: Content): FieldSpec[] => [
-    { type: "image", key: "image", label: "Изображение (JPG / PNG) или PDF", kind: "certificates", pdf: true },
+    {
+      type: "image",
+      key: "image",
+      label: "Основная версия: JPG / PNG или PDF",
+      kind: "certificates",
+      pdf: true,
+      hint: "Её видят на всех языках, у которых нет своей версии.",
+    },
+    {
+      type: "versions",
+      key: "versions",
+      of: "certificate",
+      label: "Своя версия для языка",
+      hint: "Необязательно. Например, перевод сертификата: посетители на этом языке увидят его вместо основной версии.",
+    },
     {
       type: "select",
       key: "theme",
@@ -69,25 +84,39 @@ export const contactSettings = (path: Path): SettingsSpec => ({
 export const downloadSettings = (path: Path): SettingsSpec => ({
   title: "Файл для скачивания",
   path,
-  fields: (): FieldSpec[] => [
-    {
-      type: "select",
-      key: "kind",
-      label: "Что скачивается",
-      options: [
-        { value: "file", label: "Загруженный файл или ссылка" },
-        { value: "certificates-zip", label: "Все сертификаты одним ZIP (собирается автоматически)" },
-      ],
-    },
-    { type: "text", key: "format", label: "Подпись формата", placeholder: "PDF" },
-    {
-      type: "file",
-      key: "file",
-      label: "Файл (до 4 МБ)",
-      hint: "Если файл больше — загрузите его в Google Drive / Dropbox и вставьте ссылку ниже.",
-    },
-    { type: "text", key: "url", label: "…или внешняя ссылка", placeholder: "https://…" },
-  ],
+  fields: (c: Content): FieldSpec[] => {
+    const common: FieldSpec[] = [
+      {
+        type: "select",
+        key: "kind",
+        label: "Что скачивается",
+        options: [
+          { value: "file", label: "Загруженный файл или ссылка" },
+          { value: "certificates-zip", label: "Все сертификаты одним ZIP (собирается автоматически)" },
+        ],
+      },
+      { type: "text", key: "format", label: "Подпись формата", placeholder: "PDF" },
+    ];
+    // The ZIP is built from the certificates, in the visitor's language: nothing to upload.
+    if (getAt<DownloadItem | undefined>(c, path)?.kind === "certificates-zip") return common;
+    return [
+      ...common,
+      {
+        type: "file",
+        key: "file",
+        label: "Основной файл (до 4 МБ)",
+        hint: "Его скачивают на всех языках, у которых нет своего файла. Файл больше 4 МБ загрузите в Google Drive / Dropbox и вставьте ссылку ниже.",
+      },
+      { type: "text", key: "url", label: "…или внешняя ссылка", placeholder: "https://…" },
+      {
+        type: "versions",
+        key: "versions",
+        of: "download",
+        label: "Свой файл для языка",
+        hint: "Необязательно. Например, портфолио на английском для EN: посетители на этом языке скачают его вместо основного файла.",
+      },
+    ];
+  },
 });
 
 export const recommendationSettings = (path: Path): SettingsSpec => ({

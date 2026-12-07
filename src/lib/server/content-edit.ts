@@ -26,6 +26,10 @@ const fileRef = z
   .regex(/^\/uploads\//, "must be null or the path of a file already uploaded to the site (/uploads/...)")
   .nullable();
 const category = z.strictObject({ id, label: L });
+/** Own versions of a file for some languages: `{ "en": {...} }`. */
+const versions = <S extends z.ZodType>(version: S) => keyed(LOCALES, version.optional()).optional();
+const certificateVersion = z.strictObject({ image: fileRef, file: fileRef.optional() });
+const downloadVersion = z.strictObject({ file: fileRef, url });
 
 const ContentSchema = z.strictObject({
   design: z.enum(DESIGNS).optional(),
@@ -64,11 +68,14 @@ const ContentSchema = z.strictObject({
         theme: z.string(),
         image: fileRef,
         file: fileRef.optional(),
+        versions: versions(certificateVersion),
         featured: z.boolean(),
       }),
     ),
   }),
-  achievements: z.array(z.strictObject({ id, title: L, description: L, year: z.string() })),
+  achievements: z.array(
+    z.strictObject({ id, title: L, description: L, year: z.string(), featured: z.boolean().optional() }),
+  ),
   recommendations: z.array(z.strictObject({ id, title: L, description: L, file: fileRef, url })),
   contacts: z.array(z.strictObject({ id, type: z.enum(CONTACT_TYPES), label: L, value: z.string() })),
   downloads: z.array(
@@ -79,6 +86,7 @@ const ContentSchema = z.strictObject({
       kind: z.enum(["file", "certificates-zip"]),
       file: fileRef,
       url,
+      versions: versions(downloadVersion),
     }),
   ),
   footer: z.strictObject({ text: L }),
@@ -131,7 +139,7 @@ const NEW_ITEM: Record<string, (c: Content) => Obj> = {
     image: null,
     featured: false,
   }),
-  achievements: () => ({ id: uid("ach"), title: {}, description: {}, year: "" }),
+  achievements: () => ({ id: uid("ach"), title: {}, description: {}, year: "", featured: true }),
   recommendations: () => ({ id: uid("rec"), title: {}, description: {}, file: null, url: "" }),
   contacts: () => ({ id: uid("contact"), type: "website", label: {}, value: "" }),
   downloads: () => ({ id: uid("dl"), title: {}, format: "PDF", kind: "file", file: null, url: "" }),

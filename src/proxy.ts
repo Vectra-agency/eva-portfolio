@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LANG_COOKIE, detectLocale, isLocale } from "@/lib/i18n";
-import { DEFAULT_DESIGN_SEGMENT, isDesign } from "@/lib/content";
+import { DEFAULT_DESIGN_SEGMENT, SITE_PAGES, isDesign } from "@/lib/content";
 
 /**
  * - "/", "/certificates", "/studio", "/studio/certificates" → the visitor's language: /ko, /ru or /en (+ the rest).
+ *   The same for the other archive pages (/achievements).
  * - "/ru", "/ru/certificates" → served by /ru/_ (the design chosen in the editor), the address stays the same.
  * - "/ru/_…" is the internal address of the above, so it redirects back to the public one.
  * - anything else that looks like a page → the 404 page.
@@ -11,7 +12,8 @@ import { DEFAULT_DESIGN_SEGMENT, isDesign } from "@/lib/content";
 export function proxy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
   const url = req.nextUrl.clone();
-  const isPage = (rest: string[]) => rest.length === 0 || (rest.length === 1 && rest[0] === "certificates");
+  const isPage = (rest: string[]) =>
+    rest.length === 0 || (rest.length === 1 && rest[0] !== "home" && (SITE_PAGES as readonly string[]).includes(rest[0]));
 
   if (isLocale(parts[0])) {
     const [locale, ...rest] = parts;

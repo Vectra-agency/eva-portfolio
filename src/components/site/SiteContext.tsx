@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { designOf, sitePath } from "@/lib/content";
+import { designOf, sitePath, type SitePage } from "@/lib/content";
 import type { Content, Design, Locale, Path } from "@/lib/types";
 
-export type Page = "home" | "certificates";
+export type Page = SitePage;
 export type UploadKind = "photo" | "covers" | "certificates" | "files";
 
 export type FieldSpec =
@@ -13,8 +13,10 @@ export type FieldSpec =
   | { type: "select"; key: string; label: string; options: { value: string; label: string }[] }
   | { type: "checkbox"; key: string; label: string }
   /** `pdf`: a certificate, which may also be a PDF (its first page becomes the picture). */
-  | { type: "image"; key: string; label: string; kind: UploadKind; pdf?: boolean }
+  | { type: "image"; key: string; label: string; kind: UploadKind; pdf?: boolean; hint?: string }
   | { type: "file"; key: string; label: string; hint?: string }
+  /** Own versions per language (`versions` of a certificate or a download). */
+  | { type: "versions"; key: string; label: string; of: "certificate" | "download"; hint?: string }
   | { type: "links"; key: string; label: string }
   | { type: "note"; key: string; label?: string; text: string; code?: string[] };
 
@@ -31,7 +33,8 @@ export interface EditApi {
   setText(path: Path, value: string): void;
   listAdd(path: Path, item: unknown, index?: number): void;
   listRemove(path: Path, index: number, confirmText?: string): void;
-  listMove(path: Path, index: number, dir: -1 | 1): void;
+  /** Moves the item at `from` to position `to` (the others keep their order). */
+  listMove(path: Path, from: number, to: number): void;
   upload(file: File, kind: UploadKind): Promise<string>;
   openSettings(spec: SettingsSpec): void;
   setLocale(locale: Locale): void;

@@ -815,6 +815,12 @@ html[data-design="minimal"] .page--archive {
   padding-bottom: 20px;
 }
 
+html[data-design="minimal"] .archive-list {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
 html[data-design="minimal"] .page--archive > .ed-add {
   margin: 14px 0 0;
 }

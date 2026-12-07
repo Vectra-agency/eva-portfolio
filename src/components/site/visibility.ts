@@ -1,4 +1,5 @@
 import { t } from "@/lib/i18n";
+import { certificateFor, downloadFor, hasCertificateFile, hasDownloadFile } from "@/lib/content";
 import type { Content, Locale, SectionId } from "@/lib/types";
 
 /** Whether a section has anything to show to visitors (empty sections are hidden automatically). */
@@ -9,7 +10,10 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
     case "publications":
       return c.publications.items.some((p) => t(p.title, locale));
     case "education":
-      return c.education.some((e) => t(e.title, locale)) || c.certificates.items.some((x) => x.featured && x.image);
+      return (
+        c.education.some((e) => t(e.title, locale)) ||
+        c.certificates.items.some((x) => x.featured && hasCertificateFile(certificateFor(x, locale)))
+      );
     case "achievements":
       return c.achievements.some((a) => t(a.title, locale));
     case "recommendations":
@@ -17,8 +21,10 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
     case "contacts":
       return c.contacts.some((x) => x.value.trim());
     case "downloads":
-      return c.downloads.some(
-        (d) => d.file || d.url.trim() || (d.kind === "certificates-zip" && c.certificates.items.some((x) => x.image)),
+      return c.downloads.some((d) =>
+        d.kind === "certificates-zip"
+          ? c.certificates.items.some((x) => hasCertificateFile(certificateFor(x, locale)))
+          : hasDownloadFile(downloadFor(d, locale)),
       );
   }
 }

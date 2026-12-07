@@ -54,16 +54,22 @@ export interface EducationItem {
   period: string;
 }
 
-export interface Certificate {
+/** A certificate's picture, plus the original when it was uploaded as a PDF. */
+export interface CertificateVersion {
+  /** The picture shown on the site: the certificate itself, or the first page of `file`. */
+  image: string | null;
+  /** The original when it was uploaded as a PDF; visitors open it from the viewer. */
+  file?: string | null;
+}
+
+export interface Certificate extends CertificateVersion {
   id: string;
   title: L;
   issuer: L;
   date: string;
   theme: string;
-  /** The picture shown on the site: the certificate itself, or the first page of `file`. */
-  image: string | null;
-  /** The original when it was uploaded as a PDF; visitors open it from the viewer. */
-  file?: string | null;
+  /** Its own version for some languages, shown to their visitors instead of the main one. */
+  versions?: Partial<Record<Locale, CertificateVersion>>;
   featured: boolean;
 }
 
@@ -72,6 +78,8 @@ export interface Achievement {
   title: L;
   description: L;
   year: string;
+  /** false: only on the "all achievements" page, not on the home page. */
+  featured?: boolean;
 }
 
 export interface Recommendation {
@@ -101,13 +109,19 @@ export interface Contact {
   value: string;
 }
 
-export interface DownloadItem {
+/** An uploaded file, or an external link when `file` is null. */
+export interface DownloadVersion {
+  file: string | null;
+  url: string;
+}
+
+export interface DownloadItem extends DownloadVersion {
   id: string;
   title: L;
   format: string;
   kind: "file" | "certificates-zip";
-  file: string | null;
-  url: string;
+  /** Its own file for some languages, downloaded by their visitors instead of the main one. */
+  versions?: Partial<Record<Locale, DownloadVersion>>;
 }
 
 export const DESIGNS = ["minimal", "editorial", "studio"] as const;
@@ -121,6 +135,9 @@ export const UI_KEYS = [
   "backHome",
   "archiveTitle",
   "archiveIntro",
+  "achievementsLink",
+  "achievementsTitle",
+  "achievementsIntro",
   "downloadAll",
   "preparing",
   "empty",

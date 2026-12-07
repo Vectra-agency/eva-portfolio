@@ -8,10 +8,20 @@ import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { ArrowLeftIcon, ArrowUpIcon, DownloadIcon } from "./Icons";
-import { Achievements, Contacts, Downloads, Education, Experience, Publications, Recommendations } from "./Sections";
+import {
+  AchievementList,
+  Achievements,
+  Contacts,
+  Downloads,
+  Education,
+  Experience,
+  Publications,
+  Recommendations,
+  newAchievement,
+} from "./Sections";
 import { useSite } from "./SiteContext";
 import { isSectionVisible } from "./visibility";
-import { uid } from "@/lib/content";
+import { certificateFor, hasCertificateFile, uid } from "@/lib/content";
 import { Marquee, StudioHero } from "./Studio";
 
 /** Fades blocks in as they scroll into view (including ones added later, e.g. after filtering). */
@@ -107,12 +117,27 @@ export function HomePage() {
   );
 }
 
-export function CertificatesPage() {
+/** "Back to home" at the top of an archive page. */
+function BackLink() {
   const { content, locale, edit, href } = useSite();
+  return edit ? (
+    <button type="button" className="back-link" onClick={() => edit.goto("home")}>
+      <ArrowLeftIcon /> <T path={["ui", "backHome"]} />
+    </button>
+  ) : (
+    <a href={href("home")} className="back-link">
+      <ArrowLeftIcon /> {t(content.ui.backHome, locale)}
+    </a>
+  );
+}
+
+export function CertificatesPage() {
+  const { content, locale, edit } = useSite();
   const root = useReveal();
   const zip = useZipDownload();
   const { themes, items } = content.certificates;
-  const indexed = items.map((cert, index) => ({ cert, index })).filter((x) => edit || x.cert.image || x.cert.file);
+  const hasFile = (x: { cert: (typeof items)[number] }) => hasCertificateFile(certificateFor(x.cert, locale));
+  const indexed = items.map((cert, index) => ({ cert, index })).filter((x) => edit || hasFile(x));
   const known = new Set(themes.map((th) => th.id));
   const orphans = indexed.filter((x) => !known.has(x.cert.theme));
   const groups = themes
@@ -132,15 +157,7 @@ export function CertificatesPage() {
       <Header />
       <main className="page page--archive" key={locale}>
         <div className="archive-head">
-          {edit ? (
-            <button type="button" className="back-link" onClick={() => edit.goto("home")}>
-              <ArrowLeftIcon /> <T path={["ui", "backHome"]} />
-            </button>
-          ) : (
-            <a href={href("home")} className="back-link">
-              <ArrowLeftIcon /> {t(content.ui.backHome, locale)}
-            </a>
-          )}
+          <BackLink />
           <T path={["ui", "archiveTitle"]} as="h1" className="archive-head__title" />
           <T path={["ui", "archiveIntro"]} as="p" className="archive-head__intro" multiline />
           <div className="archive-head__bar">
@@ -151,7 +168,7 @@ export function CertificatesPage() {
                 </a>
               ))}
             </nav>
-            {indexed.some((x) => x.cert.image || x.cert.file) && (
+            {indexed.some(hasFile) && (
               <button type="button" className="btn-outline" onClick={zip.run} disabled={zip.busy}>
                 <DownloadIcon />
                 {zip.busy ? t(content.ui.preparing, locale) : t(content.ui.downloadAll, locale)}
@@ -198,6 +215,40 @@ export function CertificatesPage() {
           label="Тема"
           onClick={() => edit?.listAdd(["certificates", "themes"], { id: uid("theme"), label: {} })}
         />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+/** Every achievement, including the ones taken off the home page. */
+export function AchievementsPage() {
+  const { content, locale, edit } = useSite();
+  const root = useReveal();
+  const items = content.achievements
+    .map((a, index) => ({ a, index }))
+    .filter((x) => edit || t(x.a.title, locale));
+
+  return (
+    <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
+      <Header />
+      <main className="page page--archive page--achievements" key={locale}>
+        <div className="archive-head">
+          <BackLink />
+          <T path={["ui", "achievementsTitle"]} as="h1" className="archive-head__title" placeholder="Все достижения" />
+          <T
+            path={["ui", "achievementsIntro"]}
+            as="p"
+            className="archive-head__intro"
+            multiline
+            placeholder="Вступление (необязательно)"
+          />
+        </div>
+        <div className="archive-list">
+          <AchievementList items={items} />
+          {!edit && items.length === 0 && <T path={["ui", "empty"]} as="p" className="muted" />}
+          <AddButton label="Достижение" onClick={() => edit?.listAdd(["achievements"], newAchievement(false))} />
+        </div>
       </main>
       <Footer />
     </div>

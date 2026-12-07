@@ -56,11 +56,11 @@ const GUIDE = `Structure of the content (paths start with these top-level keys):
 - experience[]: org, role, period, description.
 - publications.categories[]: id, label (filter tabs). publications.items[]: category (a category id), title, outlet, date, description, cover, links (URL of the article per language).
 - education[]: title, place, period.
-- certificates: title, archiveLink, themes[] (id, label), items[]: title, issuer, date, theme (a theme id), image (the picture shown), file (the original PDF, if it was uploaded as one; its first page is the image), featured (also shown on the home page). The certificate archive page lists them by theme.
-- achievements[]: title, description, year.
+- certificates: title, archiveLink, themes[] (id, label), items[]: title, issuer, date, theme (a theme id), image (the picture shown), file (the original PDF, if it was uploaded as one; its first page is the image), versions (optional: the certificate's own version for some languages, e.g. {"en": {"image": ..., "file": ...}}, shown to visitors in that language instead of the main image/file), featured (also shown on the home page). The certificate archive page lists them by theme.
+- achievements[]: title, description, year, featured (false: taken off the home page; it is still listed on the "all achievements" page /{lang}/achievements; missing means true).
 - recommendations[]: title, description, file, url.
 - contacts[]: type (email | linkedin | remember | telegram | instagram | website | phone | other), label, value (address, handle or URL).
-- downloads[]: title, format (e.g. "PDF"), kind ("file", or "certificates-zip" — a zip built automatically from all certificates), file, url.
+- downloads[]: title, format (e.g. "PDF"), kind ("file", or "certificates-zip" — a zip built automatically from all certificates), file, url (the main file, or a link instead of it), versions (optional: the file's own version for some languages, e.g. {"en": {"file": null, "url": "https://..."}}, downloaded by visitors in that language instead of the main one).
 - footer.text; ui: short interface strings (buttons, labels).
 Empty texts and empty lists are simply not shown on the site.`;
 

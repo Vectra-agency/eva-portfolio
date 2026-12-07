@@ -1053,6 +1053,21 @@
       "en": "All certificates, grouped by topic.",
       "ko": "주제별로 정리한 전체 수료증입니다."
     },
+    "achievementsLink": {
+      "ru": "Все достижения",
+      "en": "All achievements",
+      "ko": "수상 및 성과 전체 보기"
+    },
+    "achievementsTitle": {
+      "ru": "Все достижения",
+      "en": "All achievements",
+      "ko": "수상 및 성과 전체"
+    },
+    "achievementsIntro": {
+      "ru": "Награды, конкурсы и курсы — полный список.",
+      "en": "Awards, contests and courses: the full list.",
+      "ko": "수상, 공모전, 강좌의 전체 목록입니다."
+    },
     "downloadAll": {
       "ru": "Скачать все (ZIP)",
       "en": "Download all (ZIP)",

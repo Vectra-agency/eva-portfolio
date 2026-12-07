@@ -66,6 +66,11 @@ export const FolderIcon = (p: P) => (
     <path d="M3 7V5h6l2 2h10v3M3 7h8l2 3h9l-3 10H3z" />
   </Svg>
 );
+export const HomeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="m3 11 9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5" />
+  </Svg>
+);
 export const ChevronIcon = (p: P) => (
   <Svg {...p}>
     <path d="m9 6 6 6-6 6" />

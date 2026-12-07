@@ -1307,6 +1307,19 @@ button.dl[aria-busy="true"] .dl__action .icon {
   padding-bottom: clamp(40px, 6vw, 80px);
 }
 
+/* A plain list on an archive page (all achievements). */
+.archive-list {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(24px, 4vw, 48px);
+}
+
+/* Under a list that ends with its own line, the link needs no second one. */
+.section--achievements .archive-link {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* ───────────────────────── Lightbox ───────────────────────── */
 
 .lightbox {
@@ -1663,11 +1676,19 @@ button.dl[aria-busy="true"] .dl__action .icon {
 
 /* ───────────────────────── Certificates uploaded as PDF ───────────────────────── */
 
-.cert__pdf {
+/* Top left of the picture: "PDF", and in the editor the language of the version shown. */
+.cert__badges {
   position: absolute;
   top: 8px;
   left: 8px;
   z-index: 1;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.cert__pdf,
+.cert__lang {
   padding: 3px 7px;
   border-radius: 6px;
   background: #b5402c;
@@ -1676,7 +1697,10 @@ button.dl[aria-busy="true"] .dl__action .icon {
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
-  pointer-events: none;
+}
+
+.cert__lang {
+  background: #2f5f8f;
 }
 
 .lightbox__pdf {

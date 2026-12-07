@@ -2,8 +2,18 @@
 
 import { useState } from "react";
 import { LOCALES, LOCALE_LABELS, formatMonth, t } from "@/lib/i18n";
-import { contactHref, prettyValue, uid } from "@/lib/content";
-import type { Publication } from "@/lib/types";
+import {
+  certificateFor,
+  contactHref,
+  downloadFor,
+  getAt,
+  hasCertificateFile,
+  hasDownloadFile,
+  prettyValue,
+  uid,
+  type SitePage,
+} from "@/lib/content";
+import type { Achievement, Path, Publication } from "@/lib/types";
 import { AddButton, EditableImage, ItemTools, Raw, T } from "@/components/edit/Editable";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import {
@@ -23,6 +33,27 @@ import { useSite } from "./SiteContext";
 import { contactSettings, downloadSettings, publicationSettings, recommendationSettings } from "./specs";
 
 const style = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+/** "Full archive" link under a block of the home page: a folder, a label and an arrow. */
+function ArchiveLink({ page, label }: { page: Exclude<SitePage, "home">; label: Path }) {
+  const { content, locale, edit, href } = useSite();
+  if (edit) {
+    return (
+      <button type="button" className="archive-link" onClick={() => edit.goto(page)}>
+        <FolderIcon />
+        <T path={label} className="archive-link__label" />
+        <ChevronIcon />
+      </button>
+    );
+  }
+  return (
+    <a href={href(page)} className="archive-link">
+      <FolderIcon />
+      <span className="archive-link__label">{t(getAt(content, label), locale)}</span>
+      <ChevronIcon />
+    </a>
+  );
+}
 
 /* ───────────────────────── 02 Experience ───────────────────────── */
 
@@ -235,11 +266,11 @@ export function Publications({ number }: { number: string }) {
 /* ───────────────────────── 04 Education + certificates ───────────────────────── */
 
 export function Education({ number }: { number: string }) {
-  const { content, locale, edit, href } = useSite();
+  const { content, locale, edit } = useSite();
   const list = content.education;
   const featured = content.certificates.items
     .map((cert, index) => ({ cert, index }))
-    .filter((x) => x.cert.featured && (edit || x.cert.image || x.cert.file));
+    .filter((x) => x.cert.featured && (edit || hasCertificateFile(certificateFor(x.cert, locale))));
 
   return (
     <Section id="education" number={number}>
@@ -279,19 +310,7 @@ export function Education({ number }: { number: string }) {
               )
             }
           />
-          {edit ? (
-            <button type="button" className="archive-link" onClick={() => edit.goto("certificates")}>
-              <FolderIcon />
-              <T path={["certificates", "archiveLink"]} className="archive-link__label" />
-              <ChevronIcon />
-            </button>
-          ) : (
-            <a href={href("certificates")} className="archive-link">
-              <FolderIcon />
-              <span className="archive-link__label">{t(content.certificates.archiveLink, locale)}</span>
-              <ChevronIcon />
-            </a>
-          )}
+          <ArchiveLink page="certificates" label={["certificates", "archiveLink"]} />
         </div>
       )}
     </Section>
@@ -300,36 +319,62 @@ export function Education({ number }: { number: string }) {
 
 /* ───────────────────────── 05 Achievements ───────────────────────── */
 
-export function Achievements({ number }: { number: string }) {
+export function newAchievement(featured: boolean): Achievement {
+  return { id: uid("ach"), title: {}, description: {}, year: "", featured };
+}
+
+/**
+ * Achievements as rows. The home page shows the featured ones, the "all achievements" page
+ * all of them; in the editor a button moves one between the two.
+ */
+export function AchievementList({ items }: { items: { a: Achievement; index: number }[] }) {
   const { content, edit } = useSite();
-  const list = content.achievements;
+  const order = items.map((x) => x.index);
+  const page = t(content.ui.achievementsTitle, "ru") || "Все достижения";
+  return (
+    <ul className="rows rows--large">
+      {items.map(({ a, index }, i) => (
+        <li key={a.id} className={`row${edit ? " ed-item" : ""}`} data-reveal style={style(i)}>
+          <span className="row__icon">
+            <TrophyIcon />
+          </span>
+          <div className="row__main">
+            <T path={["achievements", index, "title"]} as="h3" className="row__title" placeholder="Достижение" />
+            <T
+              path={["achievements", index, "description"]}
+              as="p"
+              className="row__sub"
+              multiline
+              placeholder="Подробности (необязательно)"
+            />
+            {edit && a.featured === false && <span className="ed-badge">не на главной</span>}
+          </div>
+          <Raw path={["achievements", index, "year"]} className="row__aside" placeholder="Год" />
+          <ItemTools
+            listPath={["achievements"]}
+            index={index}
+            length={content.achievements.length}
+            order={order}
+            archive={{ featured: a.featured !== false, page }}
+            what="достижение"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Achievements({ number }: { number: string }) {
+  const { content, locale, edit } = useSite();
+  const all = content.achievements.map((a, index) => ({ a, index }));
+  const featured = all.filter((x) => x.a.featured !== false);
+  // The link is there when the full list has more than the home page.
+  const archived = all.some((x) => x.a.featured === false && (edit || t(x.a.title, locale)));
   return (
     <Section id="achievements" number={number}>
-      <ul className="rows rows--large">
-        {list.map((a, i) => (
-          <li key={a.id} className={`row${edit ? " ed-item" : ""}`} data-reveal style={style(i)}>
-            <span className="row__icon">
-              <TrophyIcon />
-            </span>
-            <div className="row__main">
-              <T path={["achievements", i, "title"]} as="h3" className="row__title" placeholder="Достижение" />
-              <T
-                path={["achievements", i, "description"]}
-                as="p"
-                className="row__sub"
-                multiline
-                placeholder="Подробности (необязательно)"
-              />
-            </div>
-            <Raw path={["achievements", i, "year"]} className="row__aside" placeholder="Год" />
-            <ItemTools listPath={["achievements"]} index={i} length={list.length} what="достижение" />
-          </li>
-        ))}
-      </ul>
-      <AddButton
-        label="Достижение"
-        onClick={() => edit?.listAdd(["achievements"], { id: uid("ach"), title: {}, description: {}, year: "" })}
-      />
+      <AchievementList items={featured} />
+      <AddButton label="Достижение" onClick={() => edit?.listAdd(["achievements"], newAchievement(true))} />
+      {(edit || archived) && <ArchiveLink page="achievements" label={["ui", "achievementsLink"]} />}
     </Section>
   );
 }
@@ -447,16 +492,19 @@ export function Downloads({ number }: { number: string }) {
   const { content, locale, edit, asset } = useSite();
   const list = content.downloads;
   const zip = useZipDownload();
-  const hasCerts = content.certificates.items.some((x) => x.image || x.file);
+  const hasCerts = content.certificates.items.some((x) => hasCertificateFile(certificateFor(x, locale)));
 
   return (
     <Section id="downloads" number={number}>
       <ul className="downloads">
         {list.map((d, i) => {
           const isZip = d.kind === "certificates-zip";
-          const link = d.file ? asset(d.file) : d.url.trim();
+          // The file in this language, or the main one.
+          const shown = downloadFor(d, locale);
+          const link = shown.file ? asset(shown.file) : shown.url;
           if (!edit && (isZip ? !hasCerts : !link)) return null;
-          const ext = (d.file ?? d.url).split("?")[0].split(".").pop();
+          const ext = (shown.file ?? shown.url).split("?")[0].split(".").pop();
+          const own = edit && !isZip ? LOCALES.filter((l) => hasDownloadFile(d.versions?.[l])) : [];
           const inner = (
             <>
               <span className="dl__icon">
@@ -479,6 +527,11 @@ export function Downloads({ number }: { number: string }) {
               <div className="dl">
                 {inner}
                 {!isZip && !link && <span className="ed-badge">нет файла — скрыто на сайте</span>}
+                {own.length > 0 && (
+                  <span className="ed-badge" title="У этих языков свой файл">
+                    свои файлы: {own.map((l) => l.toUpperCase()).join(" · ")}
+                  </span>
+                )}
               </div>
             );
           } else if (isZip) {
@@ -487,7 +540,7 @@ export function Downloads({ number }: { number: string }) {
                 {inner}
               </button>
             );
-          } else if (d.file) {
+          } else if (shown.file) {
             node = (
               <a className="dl" href={link} download={`${t(d.title, locale) || "file"}.${ext}`}>
                 {inner}

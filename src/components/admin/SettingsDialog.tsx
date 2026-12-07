@@ -1,23 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
-import { getAt } from "@/lib/content";
-import type { Locale } from "@/lib/types";
+import { getAt, hasCertificateFile, hasDownloadFile } from "@/lib/content";
+import type { CertificateVersion, DownloadVersion, Locale, Path } from "@/lib/types";
 import { useSite, type FieldSpec, type SettingsSpec } from "@/components/site/SiteContext";
-import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, uploadCertificate } from "@/components/edit/Editable";
+import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, removeVersion, uploadCertificate } from "@/components/edit/Editable";
+
+const FILE_ACCEPT = ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*";
+
+type Versions = Partial<Record<Locale, CertificateVersion | DownloadVersion>>;
 
 export function SettingsDialog({ spec, onClose }: { spec: SettingsSpec; onClose: () => void }) {
   const { content } = useSite();
   const item = getAt<Record<string, unknown> | undefined>(content, spec.path);
   const ref = useRef<HTMLDivElement>(null);
+  const close = useEffectEvent(() => onClose());
 
+  // Once, on opening: `onClose` is a new function on every edit, and focusing the first field
+  // again after each keystroke would pull the caret out of the field being typed in.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     ref.current?.querySelector<HTMLElement>("input, select, button")?.focus();
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   // The item was deleted or moved away.
   if (!item) return null;
@@ -124,7 +131,16 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
     }
     case "image": {
       if (!field.pdf) {
-        return <UploadField label={field.label} value={value as string | null} kind={field.kind} onChange={set} image />;
+        return (
+          <UploadField
+            label={field.label}
+            value={value as string | null}
+            kind={field.kind}
+            onChange={set}
+            image
+            hint={field.hint}
+          />
+        );
       }
       // A certificate: a picture, or a PDF whose first page becomes the picture.
       const pdfPath = [...spec.path, "file"];
@@ -136,7 +152,9 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
           kind={field.kind}
           image
           accept={CERTIFICATE_ACCEPT}
-          hint={pdf ? `PDF: ${pdf.split("/").pop()} — посетители откроют его из просмотра сертификата` : undefined}
+          hint={[pdf && `PDF: ${pdf.split("/").pop()} — посетители откроют его из просмотра сертификата.`, field.hint]
+            .filter(Boolean)
+            .join(" ")}
           onPick={(file) => uploadCertificate(edit!, file, [...spec.path, field.key], pdfPath, !!pdf)}
           onChange={(v) => {
             set(v);
@@ -148,6 +166,24 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
     case "file":
       return (
         <UploadField label={field.label} value={value as string | null} kind="files" onChange={set} hint={field.hint} />
+      );
+    case "versions":
+      return (
+        <fieldset className="field">
+          <legend className="field__label">{field.label}</legend>
+          <div className="versions">
+            {LOCALES.map((l) => (
+              <VersionRow
+                key={l}
+                locale={l}
+                of={field.of}
+                versionsPath={[...spec.path, field.key]}
+                versions={value as Versions | undefined}
+              />
+            ))}
+          </div>
+          {field.hint && <span className="field__hint">{field.hint}</span>}
+        </fieldset>
       );
     case "note":
       return (
@@ -230,7 +266,96 @@ function UploadField({
         ref={input}
         type="file"
         hidden
-        accept={accept ?? (image ? IMAGE_ACCEPT : ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*")}
+        accept={accept ?? (image ? IMAGE_ACCEPT : FILE_ACCEPT)}
+        onChange={(e) => pick(e.target.files?.[0])}
+      />
+    </div>
+  );
+}
+
+/** One language's own version of a certificate (a picture or a PDF) or of a download (a file or a link). */
+function VersionRow({
+  locale: l,
+  of,
+  versionsPath,
+  versions,
+}: {
+  locale: Locale;
+  of: "certificate" | "download";
+  versionsPath: Path;
+  versions: Versions | undefined;
+}) {
+  const { edit, locale: editing } = useSite();
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  if (!edit) return null;
+
+  const path = [...versionsPath, l];
+  const cert = of === "certificate";
+  const v = versions?.[l];
+  const image = cert ? ((v as CertificateVersion | undefined)?.image ?? null) : null;
+  const file = v?.file ?? null;
+  const url = cert ? "" : ((v as DownloadVersion | undefined)?.url ?? "");
+  const has = cert ? hasCertificateFile(v as CertificateVersion | undefined) : hasDownloadFile(v as DownloadVersion);
+  const remove = () => removeVersion(edit, versionsPath, versions, l);
+
+  const pick = async (picked?: File) => {
+    if (!picked) return;
+    setBusy(true);
+    try {
+      if (cert) await uploadCertificate(edit, picked, [...path, "image"], [...path, "file"], !!file);
+      else edit.update(path, { file: await edit.upload(picked, "files"), url });
+    } catch (e) {
+      edit.notify((e as Error).message, "error");
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+  // A download keeps its link when the file is removed, and goes away when both are empty.
+  const setUrl = (next: string) => (next || file ? edit.update(path, { file, url: next }) : remove());
+  const removeFile = () => (cert || !url.trim() ? remove() : edit.update(path, { file: null, url }));
+
+  return (
+    <div className={`version${l === editing ? " is-current" : ""}`}>
+      <div className="version__head">
+        <span className="field__tag">{l.toUpperCase()}</span>
+        <span className="version__lang">{LOCALE_NAMES[l]}</span>
+        {l === editing && <span className="version__now">сейчас редактируете</span>}
+      </div>
+      {image && (
+        <span className="version__thumb">
+          <Img src={image} alt="" />
+        </span>
+      )}
+      {file && <span className="field__file">{file.split("/").pop()}</span>}
+      {!has && (
+        <span className="version__empty">{cert ? "Нет — показывается основная версия" : "Нет — скачивается основной файл"}</span>
+      )}
+      <div className="field__actions">
+        <button type="button" className="admin-btn" onClick={() => input.current?.click()} disabled={busy}>
+          {busy ? "Загрузка…" : (cert ? has : file) ? "Заменить" : cert ? "Выбрать JPG / PDF" : "Выбрать файл"}
+        </button>
+        {(cert ? has : file) && (
+          <button type="button" className="admin-btn" onClick={cert ? remove : removeFile}>
+            Убрать
+          </button>
+        )}
+      </div>
+      {!cert && !file && (
+        <input
+          className="field__input"
+          type="url"
+          placeholder="…или ссылка https://…"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+        />
+      )}
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept={cert ? CERTIFICATE_ACCEPT : FILE_ACCEPT}
         onChange={(e) => pick(e.target.files?.[0])}
       />
     </div>

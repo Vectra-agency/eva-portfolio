@@ -1,4 +1,16 @@
-import { DEFAULT_DESIGN, DESIGNS, type Content, type Design, type Locale, type Path } from "./types";
+import { fallbackOrder } from "./i18n";
+import {
+  DEFAULT_DESIGN,
+  DESIGNS,
+  type Certificate,
+  type CertificateVersion,
+  type Content,
+  type Design,
+  type DownloadItem,
+  type DownloadVersion,
+  type Locale,
+  type Path,
+} from "./types";
 
 export function isDesign(value: unknown): value is Design {
   return (DESIGNS as readonly unknown[]).includes(value);
@@ -26,9 +38,56 @@ export function designFromSegment(segment: string): Design | null | undefined {
   return isDesign(segment) ? segment : undefined;
 }
 
+/** Pages of the site: the home page and the archives it links to. */
+export const SITE_PAGES = ["home", "certificates", "achievements"] as const;
+export type SitePage = (typeof SITE_PAGES)[number];
+
 /** Public URL of a page; `design` null means "whatever design the editor picked". */
-export function sitePath(page: "home" | "certificates", locale: Locale, design: Design | null = null): string {
-  return `/${locale}${design ? `/${design}` : ""}${page === "certificates" ? "/certificates" : ""}`;
+export function sitePath(page: SitePage, locale: Locale, design: Design | null = null): string {
+  return `/${locale}${design ? `/${design}` : ""}${page === "home" ? "" : `/${page}`}`;
+}
+
+/* ─────────── Files with a version per language (certificates, downloads) ─────────── */
+
+/**
+ * What a visitor in `locale` gets: the version in their language, else the main one,
+ * else the version in the nearest other language. `lang` is the language of the version
+ * used, null for the main one.
+ */
+function pickVersion<V>(
+  main: V,
+  versions: Partial<Record<Locale, V>> | undefined,
+  locale: Locale,
+  has: (v: V) => boolean,
+): V & { lang: Locale | null } {
+  const own = versions?.[locale];
+  if (own && has(own)) return { ...own, lang: locale };
+  if (has(main) || !versions) return { ...main, lang: null };
+  for (const l of fallbackOrder(locale).slice(1)) {
+    const v = versions[l];
+    if (v && has(v)) return { ...v, lang: l };
+  }
+  return { ...main, lang: null };
+}
+
+export const hasCertificateFile = (v: CertificateVersion | undefined) => !!(v && (v.image || v.file));
+export const hasDownloadFile = (v: DownloadVersion | undefined) => !!(v && (v.file || v.url.trim()));
+
+/** The picture (and PDF) of a certificate a visitor in `locale` sees. */
+export function certificateFor(cert: Certificate, locale: Locale) {
+  const v = pickVersion<CertificateVersion>(
+    { image: cert.image, file: cert.file ?? null },
+    cert.versions,
+    locale,
+    hasCertificateFile,
+  );
+  return { image: v.image, file: v.file ?? null, lang: v.lang };
+}
+
+/** The file (or link) of a download a visitor in `locale` gets. */
+export function downloadFor(item: DownloadItem, locale: Locale) {
+  const v = pickVersion<DownloadVersion>({ file: item.file, url: item.url }, item.versions, locale, hasDownloadFile);
+  return { file: v.file, url: v.url.trim(), lang: v.lang };
 }
 
 /** Reads a nested value by path, e.g. ["experience", 0, "role"]. */

@@ -20,6 +20,11 @@ const FALLBACK: Record<Locale, Locale[]> = {
   ko: ["ko", "en", "ru"],
 };
 
+/** Languages to try for a visitor: their own first, then the nearest ones. */
+export function fallbackOrder(locale: Locale): Locale[] {
+  return FALLBACK[locale];
+}
+
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }

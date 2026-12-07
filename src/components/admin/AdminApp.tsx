@@ -15,7 +15,7 @@ import {
   type SettingsSpec,
   type UploadKind,
 } from "@/components/site/SiteContext";
-import { CertificatesPage, HomePage } from "@/components/site/Pages";
+import { AchievementsPage, CertificatesPage, HomePage } from "@/components/site/Pages";
 import { SettingsDialog } from "./SettingsDialog";
 
 type Mode = "github" | "local" | "unconfigured";
@@ -299,13 +299,12 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
           return setAt(c, path, list);
         });
       },
-      listMove: (path, index, dir) =>
+      listMove: (path, from, to) =>
         setContent((c) => {
           if (!c) return c;
           const list = [...(getAt<unknown[]>(c, path) ?? [])];
-          const j = index + dir;
-          if (j < 0 || j >= list.length) return c;
-          [list[index], list[j]] = [list[j], list[index]];
+          if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return c;
+          list.splice(to, 0, ...list.splice(from, 1));
           return setAt(c, path, list);
         }),
       upload,
@@ -408,7 +407,9 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
 
   return (
     <SiteProvider content={content} locale={locale} page={page} edit={edit} asset={asset}>
-      <div lang={locale}>{page === "home" ? <HomePage /> : <CertificatesPage />}</div>
+      <div lang={locale}>
+        {page === "home" ? <HomePage /> : page === "certificates" ? <CertificatesPage /> : <AchievementsPage />}
+      </div>
 
       {mode === "unconfigured" && (
         <div className="admin-banner">
@@ -440,9 +441,17 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
               type="button"
               className={page === "certificates" ? "is-active" : ""}
               onClick={() => edit.goto("certificates")}
-              title="Архив сертификатов"
+              title="Все сертификаты, по темам"
             >
-              Архив
+              Сертификаты
+            </button>
+            <button
+              type="button"
+              className={page === "achievements" ? "is-active" : ""}
+              onClick={() => edit.goto("achievements")}
+              title="Все достижения, включая убранные с главной"
+            >
+              Достижения
             </button>
           </div>
           <div className="seg seg--design" role="group" aria-label="Дизайн сайта">

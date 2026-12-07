@@ -12,8 +12,9 @@ import {
 import { fallbackFor, t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
 import { isPdf, pdfFirstPage } from "@/lib/pdf";
-import type { L, Path } from "@/lib/types";
+import type { L, Locale, Path } from "@/lib/types";
 import { useSite, type EditApi, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
+import { FolderIcon, HomeIcon } from "@/components/site/Icons";
 
 /* ───────────────────────── Text ───────────────────────── */
 
@@ -191,6 +192,13 @@ export async function uploadCertificate(edit: EditApi, file: File, imagePath: Pa
   }
 }
 
+/** Removes a language's own version of a file; `versions` itself goes away with the last one. */
+export function removeVersion(edit: EditApi, path: Path, versions: Partial<Record<Locale, unknown>> | undefined, locale: Locale) {
+  const next = { ...versions };
+  delete next[locale];
+  edit.update(path, Object.keys(next).length ? next : undefined);
+}
+
 /** Image with "upload / replace / remove" controls in the editor. */
 export function EditableImage({
   path,
@@ -266,28 +274,50 @@ export function ItemTools({
   length,
   settings,
   what = "элемент",
+  order,
+  archive,
 }: {
   listPath: Path;
   index: number;
   length: number;
   settings?: SettingsSpec;
   what?: string;
+  /** Indices of the items shown on this page, in order, when it shows only some: ↑ ↓ step over the rest. */
+  order?: number[];
+  /** A "featured" item: a button takes it off the home page (it stays on `archive.page`) or brings it back. */
+  archive?: { featured: boolean; page: string };
 }) {
   const { edit } = useSite();
   if (!edit) return null;
+  const pos = order ? order.indexOf(index) : index;
+  const prev = order ? order[pos - 1] : index - 1;
+  const next = order ? order[pos + 1] : index + 1;
+  const canUp = pos > 0;
+  const canDown = order ? pos >= 0 && pos < order.length - 1 : index < length - 1;
   return (
     <div className="ed-tools" onClick={(e) => e.stopPropagation()}>
-      <button type="button" title="Выше" disabled={index === 0} onClick={() => edit.listMove(listPath, index, -1)}>
+      <button type="button" title="Выше" disabled={!canUp} onClick={() => edit.listMove(listPath, index, prev)}>
         ↑
       </button>
-      <button
-        type="button"
-        title="Ниже"
-        disabled={index === length - 1}
-        onClick={() => edit.listMove(listPath, index, 1)}
-      >
+      <button type="button" title="Ниже" disabled={!canDown} onClick={() => edit.listMove(listPath, index, next)}>
         ↓
       </button>
+      {archive && (
+        <button
+          type="button"
+          title={
+            archive.featured
+              ? `Убрать с главной: останется только на странице «${archive.page}»`
+              : "Вернуть на главную"
+          }
+          onClick={() => {
+            edit.update([...listPath, index, "featured"], !archive.featured);
+            edit.notify(archive.featured ? `Убрано с главной — теперь только на странице «${archive.page}»` : "Снова на главной");
+          }}
+        >
+          {archive.featured ? <FolderIcon /> : <HomeIcon />}
+        </button>
+      )}
       {settings && (
         <button type="button" title="Настройки" onClick={() => edit.openSettings(settings)}>
           ⚙
