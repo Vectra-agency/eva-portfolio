@@ -73,7 +73,7 @@
         "en": "Publications",
         "ko": "기고문"
       },
-      "hidden": true
+      "hidden": false
     },
     "education": {
       "title": {
@@ -245,129 +245,84 @@
     ],
     "items": [
       {
+        "id": "pub-a0qs163",
+        "category": "articles",
+        "title": {
+          "ru": "Корейская мода: 5 брендов, в которые легко влюбиться",
+          "ko": "한국 패션: 사랑에 빠질 만한 브랜드 5곳",
+          "en": "Korean Fashion: 5 Brands to Fall in Love With"
+        },
+        "outlet": {},
+        "date": "2026-12",
+        "description": {
+          "ru": "От дерзкой эстетики Y2K до элегантной классики - знакомимся с корейскими брендами, у каждого из которых свой характер.",
+          "ko": "대담한 Y2K 스타일에서 우아한 클래식 스타일까지, 저마다의 개성을 지닌 한국 패션 브랜드를 만나봅니다.",
+          "en": "From bold Y2K aesthetics to elegant classics, discover Korean fashion brands, each with a personality of its own."
+        },
+        "cover": "/uploads/covers/articlecover04-inewx8.webp",
+        "links": {}
+      },
+      {
+        "id": "pub-p5n79dt",
+        "category": "articles",
+        "title": {
+          "ru": "Сеул после заката: город, который сложно забыть",
+          "ko": "해가 진 서울: 쉽게 잊을 수 없는 도시",
+          "en": "Seoul After Dark: A City You Won’t Easily Forget"
+        },
+        "outlet": {
+          "ru": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Пять мест, где корейская столица особенно красива с наступлением темноты.",
+          "ko": "해가 진 뒤 더욱 아름다워지는 서울의 명소 다섯 곳을 소개합니다.",
+          "en": "Five places where the Korean capital is especially beautiful after sunset."
+        },
+        "cover": "/uploads/covers/articlecover03-b38n8j.webp",
+        "links": {}
+      },
+      {
+        "id": "pub-0qo6cy7",
+        "category": "articles",
+        "title": {
+          "ru": "Вкус корейской зимы: 5 лакомств и места, где их попробовать",
+          "ko": "한국 겨울의 맛: 겨울 별미 5가지와 맛볼 수 있는 곳",
+          "en": "A Taste of Korean Winter: 5 Treats and Where to Try Them"
+        },
+        "outlet": {
+          "ru": "KANTORE"
+        },
+        "date": "2026-11",
+        "description": {
+          "ru": "Декабрь - начало самого холодного, но, пожалуй, самого вкусного времени года в Корее. Именно зимой особенно приятно согреваться горячими уличными лакомствами.",
+          "ko": "12월은 한국에서 가장 춥지만 어쩌면 가장 맛있는 계절의 시작입니다. 추운 겨울에는 따뜻한 길거리 간식으로 몸을 녹이는 즐거움이 더욱 특별합니다.",
+          "en": "December marks the beginning of Korea’s coldest, yet perhaps most delicious, season. There’s something especially comforting about warming up with hot street food in winter."
+        },
+        "cover": "/uploads/covers/articlecover02-a73k9y.webp",
+        "links": {}
+      },
+      {
         "id": "pub-craft",
         "category": "articles",
         "title": {
-          "ru": "Новая волна корейского ремесла: как мастера Ичхона переосмысляют керамику",
-          "en": "The new wave of Korean craft: how Icheon's makers are rethinking ceramics",
-          "ko": "한국 공예의 새로운 물결: 이천의 작가들이 다시 쓰는 도자기"
-        },
-        "outlet": {
-          "ru": "DCN",
-          "en": "DCN",
-          "ko": "DCN"
-        },
-        "date": "2026-09",
-        "description": {
-          "ru": "О том, как молодые керамисты соединяют традиции эпохи Чосон с современным дизайном.",
-          "en": "How young ceramicists bring Joseon-era traditions into contemporary design.",
-          "ko": "젊은 도예가들이 조선 시대의 전통을 현대 디자인으로 잇는 방식."
-        },
-        "cover": "/uploads/examples/cover-1.svg",
-        "links": {
-          "ru": "https://example.com/dcn/korean-craft-ru",
-          "en": "https://example.com/dcn/korean-craft-en",
-          "ko": "https://example.com/dcn/korean-craft-ko"
-        }
-      },
-      {
-        "id": "pub-curator",
-        "category": "interviews",
-        "title": {
-          "ru": "«Музей — это разговор»: интервью с куратором сеульской галереи",
-          "en": "“A museum is a conversation”: an interview with a Seoul gallery curator",
-          "ko": "“미술관은 대화입니다”: 서울 갤러리 큐레이터 인터뷰"
-        },
-        "outlet": {
-          "ru": "TWK",
-          "en": "TWK",
-          "ko": "TWK"
-        },
-        "date": "2026-06",
-        "description": {
-          "ru": "Как небольшие галереи Сеула находят международную аудиторию.",
-          "en": "How Seoul's small galleries find an international audience.",
-          "ko": "서울의 작은 갤러리들이 해외 관객을 만나는 방법."
-        },
-        "cover": "/uploads/examples/cover-2.svg",
-        "links": {
-          "ru": "https://example.com/twk/curator-interview-ru",
-          "en": "https://example.com/twk/curator-interview-en"
-        }
-      },
-      {
-        "id": "pub-lanterns",
-        "category": "reports",
-        "title": {
-          "ru": "Сеул в дни фестиваля фонарей: репортаж с Чхонгечхона",
-          "en": "Seoul during the Lantern Festival: a report from Cheonggyecheon",
-          "ko": "빛초롱 축제의 서울: 청계천 현장 르포"
-        },
-        "outlet": {
-          "ru": "DCN",
-          "en": "DCN",
-          "ko": "DCN"
-        },
-        "date": "2026-03",
-        "description": {
-          "ru": "Город, свет и традиции: как фестиваль меняет ритм центра столицы.",
-          "en": "City, light and tradition: how the festival changes the rhythm of the capital's centre.",
-          "ko": "도시와 빛, 그리고 전통: 축제가 바꾸는 도심의 리듬."
-        },
-        "cover": "/uploads/examples/cover-3.svg",
-        "links": {
-          "ru": "https://example.com/dcn/lantern-festival-ru",
-          "ko": "https://example.com/dcn/lantern-festival-ko"
-        }
-      },
-      {
-        "id": "pub-dansaekhwa",
-        "category": "reviews",
-        "title": {
-          "ru": "Тишина и цвет: обзор выставки корейской абстракции",
-          "en": "Silence and colour: a review of a Korean abstraction exhibition",
-          "ko": "고요와 색: 한국 추상화 전시 리뷰"
+          "ru": "Корейская красота: 3 нежных макияжа, которые легко повторить дома",
+          "en": "Korean Beauty: 3 Soft Makeup Looks You Can Easily Recreate at Home",
+          "ko": "한국 뷰티: 집에서도 쉽게 따라 할 수 있는 은은한 메이크업 3가지"
         },
         "outlet": {
           "ru": "KANTORE",
-          "en": "KANTORE",
-          "ko": "KANTORE"
+          "en": "DCN",
+          "ko": "DCN"
         },
-        "date": "2025-11",
+        "date": "2026-11",
         "description": {
-          "ru": "Дансэкхва и её наследники — почему монохром снова в центре внимания.",
-          "en": "Dansaekhwa and its heirs — why monochrome is back in the spotlight.",
-          "ko": "단색화와 그 계승자들 — 모노크롬이 다시 주목받는 이유."
+          "ru": "Сочные губы, нежный румянец и сияющая кожа. Собрали три любимых приёма корейского макияжа с косметикой, которую можно найти в России",
+          "en": "Juicy lips, delicate blush and glowing skin. Discover three favorite Korean makeup techniques using beauty products available in Russia.",
+          "ko": "촉촉하고 생기 있는 입술, 은은한 볼 터치, 빛나는 피부. 러시아에서도 구할 수 있는 화장품을 활용한 인기 한국 메이크업 기법 세 가지를 소개합니다."
         },
-        "cover": "/uploads/examples/cover-4.svg",
-        "links": {
-          "ru": "https://example.com/kantore/dansaekhwa-ru",
-          "en": "https://example.com/kantore/dansaekhwa-en"
-        }
-      },
-      {
-        "id": "pub-hanbok",
-        "category": "articles",
-        "title": {
-          "ru": "Ханбок в современном гардеробе: от церемонии к повседневности",
-          "en": "Hanbok in the modern wardrobe: from ceremony to everyday wear",
-          "ko": "현대인의 옷장 속 한복: 의례복에서 일상복으로"
-        },
-        "outlet": {
-          "ru": "KANTORE",
-          "en": "KANTORE",
-          "ko": "KANTORE"
-        },
-        "date": "2025-08",
-        "description": {
-          "ru": "Как дизайнеры возвращают традиционный костюм в городскую моду.",
-          "en": "How designers are bringing traditional dress back into city fashion.",
-          "ko": "디자이너들이 전통 의상을 도시 패션으로 되살리는 방법."
-        },
-        "cover": "/uploads/examples/cover-5.svg",
-        "links": {
-          "ru": "https://example.com/kantore/hanbok-ru"
-        }
+        "cover": "/uploads/covers/koarticlecover01-3571cd.webp",
+        "links": {}
       },
       {
         "id": "pub-poetry",
@@ -525,14 +480,6 @@
         }
       },
       {
-        "id": "art",
-        "label": {
-          "ru": "Искусство и наследие",
-          "en": "Art & Heritage",
-          "ko": "예술과 문화유산"
-        }
-      },
-      {
         "id": "relations",
         "label": {
           "ru": "Международные связи",
@@ -657,40 +604,6 @@
         "image": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-m7v7j1.jpg",
         "featured": true,
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
-      },
-      {
-        "id": "cert-media",
-        "title": {
-          "ru": "Медиакоммуникации",
-          "en": "Media Communications",
-          "ko": "미디어 커뮤니케이션"
-        },
-        "issuer": {
-          "ru": "Онлайн-курс",
-          "en": "Online course",
-          "ko": "온라인 과정"
-        },
-        "date": "2024-04",
-        "theme": "journalism",
-        "image": "/uploads/examples/certificate-7.svg",
-        "featured": false
-      },
-      {
-        "id": "cert-heritage",
-        "title": {
-          "ru": "Культурное наследие Кореи",
-          "en": "Korean Cultural Heritage",
-          "ko": "한국의 문화유산"
-        },
-        "issuer": {
-          "ru": "Онлайн-курс",
-          "en": "Online course",
-          "ko": "온라인 과정"
-        },
-        "date": "2024-02",
-        "theme": "art",
-        "image": "/uploads/examples/certificate-8.svg",
-        "featured": false
       }
     ]
   },
@@ -705,7 +618,7 @@
       "description": {
         "ru": "Награда международного литературного конкурса Университета Ёнсе.\nThe 2nd Yonsei International Writing Contest, международная категория литературных рецензий. Рецензия на роман Хан Ган «Уроки греческого».",
         "en": "Award at Yonsei University’s International Writing Contest\nThe 2nd Yonsei International Writing Contest, International Book Review Category. Review of Han Kang’s novel Greek Lessons.",
-        "ko": "연세대학교 국제 창작 공모전 수상\n제2회 연세 국제 창작 공모전 서평 부문(국외). 한강 작가의 소설 『희랍어 시간』에 대한 서평."
+        "ko": "연세국제창작공모전 수상\n제2회 연세국제창작공모전 해외 서평 부문. 한강 작가의 소설 『희랍어 시간』에 대한 서평."
       },
       "year": "2026"
     },
@@ -733,14 +646,14 @@
       "description": {
         "ru": "Обладатель главного приза KOI Asia Festival",
         "en": "Grand Prize Winner at KOI Asia Festival",
-        "ko": "KOI Asia Festival 대상 수상"
+        "ko": "KOI Asia Festival 최종 경품 추첨 1등 당첨"
       },
       "year": "2026"
     },
     {
       "id": "ach-ei882zh",
       "title": {
-        "ru": "Online King Sejong Institute",
+        "ru": "Онлайн-институт Седжона",
         "en": "Online King Sejong Institute",
         "ko": "온라인 세종학당"
       },
@@ -755,13 +668,13 @@
       "id": "ach-ivp64r0",
       "title": {
         "ru": "Очные курсы: Традиционная корейская живопись минхва",
-        "en": "In-person Courses: Traditional Korean Folk Painting (Minhwa)",
+        "en": "In-person Course: Traditional Korean Folk Painting (Minhwa)",
         "ko": "대면 문화 강좌: 한국 전통 민화"
       },
       "description": {
-        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Сим Минсу. Традиционные техники корейской народной живописи, символика и создание авторской композиции.",
-        "en": "King Sejong Institute in Saint Petersburg. Instructor: Sim Minsu. Traditional Korean folk painting techniques, symbolism and original artwork creation.",
-        "ko": "상트페테르부르크 세종학당. 강사: 심민수. 한국 전통 민화 기법과 상징의 이해 및 작품 제작."
+        "ru": "Институт Седжона в Санкт-Петербурге. Преподаватель: Сим Мён Су (설연). Традиционные техники корейской народной живописи, символика и создание авторской композиции.",
+        "en": "King Sejong Institute in Saint Petersburg. Instructor: Sim Myeong-su (설연). Traditional Korean folk painting techniques, symbolism and original artwork creation.",
+        "ko": "상트페테르부르크 세종학당. 강사: 심명수 (설연). 한국 전통 민화 기법과 상징의 이해 및 작품 제작."
       },
       "year": "2026"
     },
@@ -769,7 +682,7 @@
       "id": "ach-728cuof",
       "title": {
         "ru": "Очные курсы: Живопись сумукхва",
-        "en": "In-person Courses: Korean Ink Painting (Sumukhwa)",
+        "en": "In-person Course: Korean Ink Painting (Sumukhwa)",
         "ko": "대면 문화 강좌: 수묵화 (초급)"
       },
       "description": {
@@ -783,7 +696,7 @@
       "id": "ach-n7i6x9y",
       "title": {
         "ru": "Очные курсы: Каллиграфия панбонче",
-        "en": "In-person Courses: Korean Calligraphy (Panbonche)",
+        "en": "In-person Course: Korean Calligraphy (Panbonche)",
         "ko": "대면 문화 강좌: 한글 서예 (판본체, 초급)"
       },
       "description": {
@@ -797,7 +710,7 @@
       "id": "ach-ncyckvp",
       "title": {
         "ru": "Очные курсы: K-pop вокал",
-        "en": "In-person Courses: K-pop Singing",
+        "en": "In-person Course: K-pop Singing",
         "ko": "대면 문화 강좌: K-POP 보컬"
       },
       "description": {
@@ -829,9 +742,9 @@
         "en": "K-Beauty Makeup Workshop"
       },
       "description": {
-        "ru": "Приз за лучший макияж на мастер-классе по к-макияжу.",
-        "en": "Best Makeup Award at a K-Beauty Makeup Workshop.",
-        "ko": "K-뷰티 메이크업 특강 최우수 메이크업상 수상."
+        "ru": "Приз за лучший макияж.",
+        "en": "Best Makeup Award.",
+        "ko": "최우수 메이크업상 수상."
       },
       "year": "2026"
     },
@@ -846,6 +759,62 @@
         "ru": "Организатор: Корейский культурный центр.",
         "en": "Organizer: Korean Cultural Center.",
         "ko": "주최: 주러시아 한국문화원."
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-sw3pmjz",
+      "title": {
+        "ru": "Мастер-класс по приготовлению кимчи",
+        "en": "Kimchi Making Workshop",
+        "ko": "김치 만들기 체험"
+      },
+      "description": {
+        "ru": "Посещение: 19 сентября 2026",
+        "en": "Attendance: September 19, 2026",
+        "ko": "참석: 2026년 9월 19일"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-9x4gtof",
+      "title": {
+        "ko": "요리 체험: 해물라면 만들기",
+        "ru": "Мастер-класс: Рамён с морепродуктами",
+        "en": "Workshop: Seafood Ramyeon"
+      },
+      "description": {
+        "ru": "Посещение: 21 октября 2026",
+        "en": "Attendance: October 21, 2026",
+        "ko": "참석: 2026년 10월 21일"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-u2sjz55",
+      "title": {
+        "ru": "Мастер-класс: Рапокки",
+        "en": "Workshop: Rabokki",
+        "ko": "요리 체험: 라볶이 만들기"
+      },
+      "description": {
+        "ru": "Посещение: 25 октября 2026",
+        "en": "Attendance: October 25, 2026",
+        "ko": "참석: 2026년 10월 25일"
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-gq8xlps",
+      "title": {
+        "ru": "Мастер-класс: Чачжанмён",
+        "en": "Workshop: Jjajangmyeon",
+        "ko": "요리 체험: 짜장면 만들기"
+      },
+      "description": {
+        "ru": "Посещение: 25 октября 2026",
+        "en": "Attendance: October 25, 2026",
+        "ko": "참석: 2026년 10월 25일"
       },
       "year": "2026"
     },
@@ -868,7 +837,7 @@
       "title": {
         "ru": "Всероссийский фестиваль корейской волны",
         "en": "All-Russian Korean Wave Festival",
-        "ko": "한류 축제"
+        "ko": "전러시아 한류 축제"
       },
       "description": {
         "ru": "Посещение: 15 мая 2026",
@@ -882,7 +851,7 @@
       "title": {
         "ru": "Корейский летний фестиваль K-SUMMER WAVE 2026",
         "en": "K-SUMMER WAVE 2026",
-        "ko": "K-SUMMER WAVE 한류 문화축제"
+        "ko": "K-SUMMER WAVE 2026 한류 문화축제"
       },
       "description": {
         "ko": "참석: 2026년 7월 12일",
@@ -914,104 +883,24 @@
       "id": "contact-email",
       "type": "email",
       "label": {
-        "ru": "Профессиональная почта",
-        "en": "Professional email",
-        "ko": "업무용 이메일"
+        "ru": "Почта для связи",
+        "en": "Contact Email",
+        "ko": "연락처 이메일"
       },
-      "value": "eva.rovenskaia@example.com"
-    },
-    {
-      "id": "contact-linkedin",
-      "type": "linkedin",
-      "label": {
-        "ru": "LinkedIn",
-        "en": "LinkedIn",
-        "ko": "LinkedIn"
-      },
-      "value": "https://www.linkedin.com/in/example"
-    },
-    {
-      "id": "contact-remember",
-      "type": "remember",
-      "label": {
-        "ru": "Remember",
-        "en": "Remember",
-        "ko": "리멤버"
-      },
-      "value": "https://example.com/remember"
+      "value": "lttrstoeve@gmail.com"
     }
   ],
   "downloads": [
     {
-      "id": "dl-cv",
-      "title": {
-        "ru": "Краткое резюме",
-        "en": "Short CV",
-        "ko": "요약 이력서"
-      },
-      "format": "PDF",
-      "kind": "file",
-      "file": null,
-      "url": "https://example.com/eva-rovenskaia-cv.pdf"
-    },
-    {
       "id": "dl-portfolio",
       "title": {
-        "ru": "Полное профессиональное портфолио",
-        "en": "Full professional portfolio",
-        "ko": "전체 포트폴리오"
-      },
-      "format": "PDF",
-      "kind": "file",
-      "file": null,
-      "url": "https://example.com/eva-rovenskaia-portfolio.pdf"
-    },
-    {
-      "id": "dl-academic",
-      "title": {
-        "ru": "Академическое портфолио",
-        "en": "Academic portfolio",
-        "ko": "학업 포트폴리오"
-      },
-      "format": "PDF",
-      "kind": "file",
-      "file": null,
-      "url": "https://example.com/eva-rovenskaia-academic.pdf"
-    },
-    {
-      "id": "dl-cv-docx",
-      "title": {
-        "ru": "Редактируемое резюме",
-        "en": "Editable CV",
-        "ko": "편집 가능한 이력서"
+        "ru": "Резюме — редактор, автор статей, контент-редактор",
+        "en": "Resume — Editor, Writer, Content Editor",
+        "ko": "이력서 — 에디터, 기사 작성자, 콘텐츠 에디터"
       },
       "format": "DOCX",
       "kind": "file",
-      "file": null,
-      "url": "https://example.com/eva-rovenskaia-cv.docx"
-    },
-    {
-      "id": "dl-journalism",
-      "title": {
-        "ru": "Избранные журналистские работы",
-        "en": "Selected journalism",
-        "ko": "주요 기사 모음"
-      },
-      "format": "PDF",
-      "kind": "file",
-      "file": null,
-      "url": "https://example.com/eva-rovenskaia-journalism.pdf"
-    },
-    {
-      "id": "dl-certificates",
-      "title": {
-        "ru": "Архив сертификатов",
-        "en": "Certificate archive",
-        "ko": "수료증 아카이브"
-      },
-      "format": "ZIP",
-      "kind": "certificates-zip",
-      "file": null,
+      "file": "/uploads/files/eva-rovenskaya-resume-en-2ti8xc.docx",
       "url": ""
     }
   ],
