@@ -936,8 +936,22 @@
       },
       "format": "DOCX",
       "kind": "file",
-      "file": "/uploads/files/eva-rovenskaya-resume-en-2ti8xc.docx",
-      "url": ""
+      "file": null,
+      "url": "",
+      "versions": {
+        "ru": {
+          "file": "/uploads/files/eva-rovenskaya-resume-ru-2-4r4muc.docx",
+          "url": ""
+        },
+        "en": {
+          "file": "/uploads/files/eva-rovenskaya-resume-en-2-xld7yj.docx",
+          "url": ""
+        },
+        "ko": {
+          "file": "/uploads/files/eva-rovenskaya-resume-ko-1-4tu562.docx",
+          "url": ""
+        }
+      }
     }
   ],
   "footer": {
