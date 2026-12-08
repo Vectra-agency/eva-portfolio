@@ -631,28 +631,28 @@
     {
       "id": "ach-awards",
       "title": {
-        "ru": "Международный литературный конкурс Университета Ёнсе",
-        "en": "Yonsei International Writing Contest",
-        "ko": "연세국제창작공모전"
+        "ru": "Награда международного литературного конкурса Университета Ёнсе.",
+        "en": "Award at Yonsei University’s International Writing Contest",
+        "ko": "연세국제창작공모전 수상"
       },
       "description": {
-        "ru": "Награда международного литературного конкурса Университета Ёнсе.\nThe 2nd Yonsei International Writing Contest, международная категория литературных рецензий. Рецензия на роман Хан Ган «Уроки греческого».",
-        "en": "Award at Yonsei University’s International Writing Contest\nThe 2nd Yonsei International Writing Contest, International Book Review Category. Review of Han Kang’s novel Greek Lessons.",
-        "ko": "연세국제창작공모전 수상\n제2회 연세국제창작공모전 해외 서평 부문. 한강 작가의 소설 『희랍어 시간』에 대한 서평."
+        "ru": "The 2nd Yonsei International Writing Contest, международная категория литературных рецензий. Рецензия на роман Хан Ган «Уроки греческого».",
+        "en": "The 2nd Yonsei International Writing Contest, International Book Review Category. Review of Han Kang’s novel Greek Lessons.",
+        "ko": "제2회 연세국제창작공모전 해외 서평 부문. 한강 작가의 소설 『희랍어 시간』에 대한 서평."
       },
       "year": "2026"
     },
     {
       "id": "ach-trip",
       "title": {
-        "ru": "Talk Talk Korea",
-        "en": "Talk Talk Korea",
-        "ko": "토크토크 코리아"
+        "ru": "Награда международного конкурса Talk Talk Korea",
+        "en": "Award at the Talk Talk Korea International Contest",
+        "ko": "국제 콘텐츠 공모전 ‘토크토크 코리아’ 수상"
       },
       "description": {
-        "ru": "Награда международного конкурса Talk Talk Korea\nКонкурс Министерства культуры, спорта и туризма Республики Корея, 124 награждённые работы из 55 250 заявок из 75 стран.",
-        "en": "Award at the Talk Talk Korea International Contest\nInternational contest organized by the Ministry of Culture, Sports and Tourism of the Republic of Korea. A total of 124 winning entries selected from 55,250 submissions across 75 countries.",
-        "ko": "국제 콘텐츠 공모전 ‘토크토크 코리아’ 수상\n대한민국 문화체육관광부 주최 국제 공모전. 전 세계 75개국에서 접수된 55,250편의 작품 중 124편이 수상작으로 선정됨."
+        "ru": "Конкурс Министерства культуры, спорта и туризма Республики Корея, 124 награждённые работы из 55 250 заявок из 75 стран.",
+        "en": "International contest organized by the Ministry of Culture, Sports and Tourism of the Republic of Korea. A total of 124 winning entries selected from 55,250 submissions across 75 countries.",
+        "ko": "대한민국 문화체육관광부 주최 국제 공모전. 전 세계 75개국에서 접수된 55,250편의 작품 중 124편이 수상작으로 선정됨."
       },
       "year": "2026"
     },
