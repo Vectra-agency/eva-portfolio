@@ -147,7 +147,7 @@
       },
       "role": {
         "ru": "Зарубежный корреспондент",
-        "en": "Foreign Correspondent",
+        "en": "Overseas Correspondent",
         "ko": "해외 특파원"
       },
       "period": {
@@ -245,6 +245,51 @@
     ],
     "items": [
       {
+        "id": "pub-d0yw9mf",
+        "category": "reviews",
+        "title": {
+          "ko": "서울에서 모스크바와 상트페테르부르크로: 한·러 예술 교류의 새로운 단계",
+          "ru": "Из Сеула в Москву и Санкт-Петербург: следующий этап российско-корейского художественного обмена",
+          "en": "From Seoul to Moscow and St. Petersburg: The Next Stage of Russian-Korean Artistic Exchange"
+        },
+        "outlet": {},
+        "date": "2026-12",
+        "description": {
+          "ru": "Выставка российского и корейского современного искусства в Сеуле и планы проведения выставок в Москве и Санкт-Петербурге в 2027 году.",
+          "en": "An exhibition of contemporary Russian and Korean art in Seoul and plans for touring exhibitions in Moscow and St. Petersburg in 2027.",
+          "ko": "서울에서 열린 한·러 현대미술 교류전과 2027년 모스크바 및 상트페테르부르크 순회전 계획을 소개합니다."
+        },
+        "cover": "/uploads/covers/koarticlecoverdcn01-lobwpp.webp",
+        "links": {
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3306&utm_source=chatgpt.com"
+        }
+      },
+      {
+        "id": "pub-poetry",
+        "category": "articles",
+        "title": {
+          "ru": "Россия глазами корейских дипломатов: путешествие длиной в 130 лет",
+          "en": "Russia Through the Eyes of Joseon’s Diplomats: A Journey Across 130 Years",
+          "ko": "조선 외교관들의 눈으로 본 러시아: 130년을 잇는 여정"
+        },
+        "outlet": {
+          "ru": "DCN/TWK",
+          "en": "DCN/TWK",
+          "ko": "DCN/TWK"
+        },
+        "date": "2026-11",
+        "description": {
+          "ru": "Путешествие дипломатической миссии Чосона в Россию в 1896 году и историческое наследие российско-корейских отношений.",
+          "en": "The 1896 diplomatic mission from Joseon to Russia and the historical legacy of Russian-Korean relations.",
+          "ko": "1896년 조선 외교 사절단의 러시아 방문과 한·러 관계의 역사적 유산을 조명합니다."
+        },
+        "cover": "/uploads/covers/koarticlecoverdcn02-mnvndy.webp",
+        "links": {
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264&utm_source=chatgpt.com",
+          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com"
+        }
+      },
+      {
         "id": "pub-a0qs163",
         "category": "articles",
         "title": {
@@ -323,31 +368,6 @@
         },
         "cover": "/uploads/covers/koarticlecover01-3571cd.webp",
         "links": {}
-      },
-      {
-        "id": "pub-poetry",
-        "category": "interviews",
-        "title": {
-          "ru": "Разговор с переводчиком корейской поэзии",
-          "en": "In conversation with a translator of Korean poetry",
-          "ko": "한국 시 번역가와의 대화"
-        },
-        "outlet": {
-          "ru": "DCN",
-          "en": "DCN",
-          "ko": "DCN"
-        },
-        "date": "2025-05",
-        "description": {
-          "ru": "О том, что теряется и что рождается заново при переводе.",
-          "en": "On what gets lost — and what is born anew — in translation.",
-          "ko": "번역 과정에서 사라지는 것과 새로 태어나는 것에 대하여."
-        },
-        "cover": "/uploads/examples/cover-6.svg",
-        "links": {
-          "en": "https://example.com/dcn/poetry-translation-en",
-          "ko": "https://example.com/dcn/poetry-translation-ko"
-        }
       }
     ]
   },
