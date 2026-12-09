@@ -2,14 +2,14 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
-import { getAt, hasCertificateFile, hasDownloadFile } from "@/lib/content";
-import type { CertificateVersion, DownloadVersion, Locale, Path } from "@/lib/types";
+import { getAt, hasCertificateFile, hasCover, hasDownloadFile } from "@/lib/content";
+import type { CertificateVersion, DownloadVersion, Locale, Path, PublicationVersion } from "@/lib/types";
 import { useSite, type FieldSpec, type SettingsSpec } from "@/components/site/SiteContext";
 import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, removeVersion, uploadCertificate } from "@/components/edit/Editable";
 
 const FILE_ACCEPT = ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*";
 
-type Versions = Partial<Record<Locale, CertificateVersion | DownloadVersion>>;
+type Versions = Partial<Record<Locale, CertificateVersion | DownloadVersion | PublicationVersion>>;
 
 export function SettingsDialog({ spec, onClose }: { spec: SettingsSpec; onClose: () => void }) {
   const { content } = useSite();
@@ -273,7 +273,10 @@ function UploadField({
   );
 }
 
-/** One language's own version of a certificate (a picture or a PDF) or of a download (a file or a link). */
+/**
+ * One language's own version: of a certificate (a picture or a PDF), of a download (a file or a link)
+ * or of a publication's cover (a picture).
+ */
 function VersionRow({
   locale: l,
   of,
@@ -281,7 +284,7 @@ function VersionRow({
   versions,
 }: {
   locale: Locale;
-  of: "certificate" | "download";
+  of: "certificate" | "download" | "cover";
   versionsPath: Path;
   versions: Versions | undefined;
 }) {
@@ -292,11 +295,22 @@ function VersionRow({
 
   const path = [...versionsPath, l];
   const cert = of === "certificate";
+  const cover = of === "cover";
   const v = versions?.[l];
-  const image = cert ? ((v as CertificateVersion | undefined)?.image ?? null) : null;
-  const file = v?.file ?? null;
-  const url = cert ? "" : ((v as DownloadVersion | undefined)?.url ?? "");
-  const has = cert ? hasCertificateFile(v as CertificateVersion | undefined) : hasDownloadFile(v as DownloadVersion);
+  const image = cert
+    ? ((v as CertificateVersion | undefined)?.image ?? null)
+    : cover
+      ? ((v as PublicationVersion | undefined)?.cover ?? null)
+      : null;
+  const file = cover ? null : ((v as CertificateVersion | DownloadVersion | undefined)?.file ?? null);
+  const url = of === "download" ? ((v as DownloadVersion | undefined)?.url ?? "") : "";
+  const has = cert
+    ? hasCertificateFile(v as CertificateVersion | undefined)
+    : cover
+      ? hasCover(v as PublicationVersion | undefined)
+      : hasDownloadFile(v as DownloadVersion | undefined);
+  // A picture (certificate, cover) is the whole version; a download may keep its link without a file.
+  const picture = cert || cover;
   const remove = () => removeVersion(edit, versionsPath, versions, l);
 
   const pick = async (picked?: File) => {
@@ -304,6 +318,7 @@ function VersionRow({
     setBusy(true);
     try {
       if (cert) await uploadCertificate(edit, picked, [...path, "image"], [...path, "file"], !!file);
+      else if (cover) edit.update(path, { cover: await edit.upload(picked, "covers") });
       else edit.update(path, { file: await edit.upload(picked, "files"), url });
     } catch (e) {
       edit.notify((e as Error).message, "error");
@@ -314,7 +329,7 @@ function VersionRow({
   };
   // A download keeps its link when the file is removed, and goes away when both are empty.
   const setUrl = (next: string) => (next || file ? edit.update(path, { file, url: next }) : remove());
-  const removeFile = () => (cert || !url.trim() ? remove() : edit.update(path, { file: null, url }));
+  const removeFile = () => (!url.trim() ? remove() : edit.update(path, { file: null, url }));
 
   return (
     <div className={`version${l === editing ? " is-current" : ""}`}>
@@ -330,19 +345,33 @@ function VersionRow({
       )}
       {file && <span className="field__file">{file.split("/").pop()}</span>}
       {!has && (
-        <span className="version__empty">{cert ? "Нет — показывается основная версия" : "Нет — скачивается основной файл"}</span>
+        <span className="version__empty">
+          {cert
+            ? "Нет — показывается основная версия"
+            : cover
+              ? "Нет — показывается основная обложка"
+              : "Нет — скачивается основной файл"}
+        </span>
       )}
       <div className="field__actions">
         <button type="button" className="admin-btn" onClick={() => input.current?.click()} disabled={busy}>
-          {busy ? "Загрузка…" : (cert ? has : file) ? "Заменить" : cert ? "Выбрать JPG / PDF" : "Выбрать файл"}
+          {busy
+            ? "Загрузка…"
+            : (picture ? has : file)
+              ? "Заменить"
+              : cert
+                ? "Выбрать JPG / PDF"
+                : cover
+                  ? "Выбрать картинку"
+                  : "Выбрать файл"}
         </button>
-        {(cert ? has : file) && (
-          <button type="button" className="admin-btn" onClick={cert ? remove : removeFile}>
+        {(picture ? has : file) && (
+          <button type="button" className="admin-btn" onClick={picture ? remove : removeFile}>
             Убрать
           </button>
         )}
       </div>
-      {!cert && !file && (
+      {of === "download" && !file && (
         <input
           className="field__input"
           type="url"
@@ -355,7 +384,7 @@ function VersionRow({
         ref={input}
         type="file"
         hidden
-        accept={cert ? CERTIFICATE_ACCEPT : FILE_ACCEPT}
+        accept={cert ? CERTIFICATE_ACCEPT : cover ? IMAGE_ACCEPT : FILE_ACCEPT}
         onChange={(e) => pick(e.target.files?.[0])}
       />
     </div>

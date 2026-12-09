@@ -30,6 +30,9 @@ const category = z.strictObject({ id, label: L });
 const versions = <S extends z.ZodType>(version: S) => keyed(LOCALES, version.optional()).optional();
 const certificateVersion = z.strictObject({ image: fileRef, file: fileRef.optional() });
 const downloadVersion = z.strictObject({ file: fileRef, url });
+const publicationVersion = z.strictObject({ cover: fileRef });
+/** false: the item is only on its section's own page, not on the home page. */
+const featured = z.boolean().optional();
 
 const ContentSchema = z.strictObject({
   design: z.enum(DESIGNS).optional(),
@@ -38,7 +41,7 @@ const ContentSchema = z.strictObject({
   meta: z.strictObject({ title: L, description: L }),
   hero: z.strictObject({ eyebrow: L, name: L, title: L, tags: L, greeting: L.optional(), photo: fileRef }),
   sections: keyed(SECTION_IDS, z.strictObject({ title: L, nav: L, hidden: z.boolean().optional() })),
-  experience: z.array(z.strictObject({ id, org: L, role: L, period: L, description: L })),
+  experience: z.array(z.strictObject({ id, org: L, role: L, period: L, description: L, featured })),
   publications: z.strictObject({
     categories: z.array(category),
     items: z.array(
@@ -50,11 +53,13 @@ const ContentSchema = z.strictObject({
         date,
         description: L,
         cover: fileRef,
+        versions: versions(publicationVersion),
         links: keyed(LOCALES, url.optional()),
+        featured,
       }),
     ),
   }),
-  education: z.array(z.strictObject({ id, title: L, place: L, period: z.string() })),
+  education: z.array(z.strictObject({ id, title: L, place: L, period: z.string(), featured })),
   certificates: z.strictObject({
     title: L,
     archiveLink: L,
@@ -74,7 +79,7 @@ const ContentSchema = z.strictObject({
     ),
   }),
   achievements: z.array(
-    z.strictObject({ id, title: L, description: L, year: z.string(), featured: z.boolean().optional() }),
+    z.strictObject({ id, title: L, description: L, year: z.string(), featured }),
   ),
   recommendations: z.array(z.strictObject({ id, title: L, description: L, file: fileRef, url })),
   contacts: z.array(z.strictObject({ id, type: z.enum(CONTACT_TYPES), label: L, value: z.string() })),
@@ -87,6 +92,7 @@ const ContentSchema = z.strictObject({
       file: fileRef,
       url,
       versions: versions(downloadVersion),
+      featured,
     }),
   ),
   footer: z.strictObject({ text: L }),

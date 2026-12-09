@@ -87,6 +87,7 @@ export function CertCard({
         index={index}
         length={content.certificates.items.length}
         order={order}
+        archive={{ featured: cert.featured, page: t(content.ui.archiveTitle, "ru") || "Архив сертификатов" }}
         settings={certificateSettings(base)}
         what="сертификат"
       />

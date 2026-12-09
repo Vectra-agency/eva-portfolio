@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { t } from "@/lib/i18n";
-import { SECTION_IDS, type SectionId } from "@/lib/types";
+import { SECTION_IDS, type ArchiveSection, type SectionId } from "@/lib/types";
 import { AddButton, T } from "@/components/edit/Editable";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import { Header } from "./Header";
@@ -11,13 +11,17 @@ import { ArrowLeftIcon, ArrowUpIcon, DownloadIcon } from "./Icons";
 import {
   AchievementList,
   Achievements,
+  ArchiveLink,
   Contacts,
+  DownloadList,
   Downloads,
   Education,
+  EducationList,
   Experience,
+  ExperienceList,
+  PublicationList,
   Publications,
   Recommendations,
-  newAchievement,
 } from "./Sections";
 import { useSite } from "./SiteContext";
 import { isSectionVisible } from "./visibility";
@@ -117,15 +121,15 @@ export function HomePage() {
   );
 }
 
-/** "Back to home" at the top of an archive page. */
-function BackLink() {
+/** "Back to home" at the top of an archive page: to the section it came from. */
+function BackLink({ section }: { section: SectionId }) {
   const { content, locale, edit, href } = useSite();
   return edit ? (
-    <button type="button" className="back-link" onClick={() => edit.goto("home")}>
+    <button type="button" className="back-link" onClick={() => edit.goto("home", section)}>
       <ArrowLeftIcon /> <T path={["ui", "backHome"]} />
     </button>
   ) : (
-    <a href={href("home")} className="back-link">
+    <a href={`${href("home")}#${section}`} className="back-link">
       <ArrowLeftIcon /> {t(content.ui.backHome, locale)}
     </a>
   );
@@ -157,7 +161,7 @@ export function CertificatesPage() {
       <Header />
       <main className="page page--archive" key={locale}>
         <div className="archive-head">
-          <BackLink />
+          <BackLink section="education" />
           <T path={["ui", "archiveTitle"]} as="h1" className="archive-head__title" />
           <T path={["ui", "archiveIntro"]} as="p" className="archive-head__intro" multiline />
           <div className="archive-head__bar">
@@ -221,33 +225,60 @@ export function CertificatesPage() {
   );
 }
 
-/** Every achievement, including the ones taken off the home page. */
-export function AchievementsPage() {
+/** The list on a section's own page: every item, including the ones taken off the home page. */
+const ARCHIVE_LISTS: Record<ArchiveSection, () => React.ReactNode> = {
+  experience: () => <ExperienceList all />,
+  publications: () => <PublicationList all />,
+  education: () => <EducationArchive />,
+  achievements: () => <AchievementList all />,
+  downloads: () => <DownloadList all />,
+};
+
+/** Shown in the editor while the page has no heading yet. */
+const ARCHIVE_TITLES: Record<ArchiveSection, string> = {
+  experience: "Весь опыт работы",
+  publications: "Все публикации",
+  education: "Всё образование",
+  achievements: "Все достижения",
+  downloads: "Все файлы",
+};
+
+function EducationArchive() {
+  const { content, locale, edit } = useSite();
+  const certs = content.certificates.items.some((x) => hasCertificateFile(certificateFor(x, locale)));
+  return (
+    <>
+      <EducationList all />
+      {(edit || certs) && <ArchiveLink page="certificates" label={["certificates", "archiveLink"]} />}
+    </>
+  );
+}
+
+/** A section's own page (/ru/experience…): all its items, the home page shows the featured ones. */
+export function ArchivePage({ section }: { section: ArchiveSection }) {
   const { content, locale, edit } = useSite();
   const root = useReveal();
-  const items = content.achievements
-    .map((a, index) => ({ a, index }))
-    .filter((x) => edit || t(x.a.title, locale));
+  const List = ARCHIVE_LISTS[section];
+  // Until the page has a heading of its own, visitors see the section's.
+  const title = edit || t(content.ui[`${section}Title`], locale) ? ["ui", `${section}Title`] : ["sections", section, "title"];
 
   return (
     <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
       <Header />
-      <main className="page page--archive page--achievements" key={locale}>
+      <main className={`page page--archive page--${section}`} key={locale}>
         <div className="archive-head">
-          <BackLink />
-          <T path={["ui", "achievementsTitle"]} as="h1" className="archive-head__title" placeholder="Все достижения" />
+          <BackLink section={section} />
+          <T path={title} as="h1" className="archive-head__title" placeholder={ARCHIVE_TITLES[section]} />
           <T
-            path={["ui", "achievementsIntro"]}
+            path={["ui", `${section}Intro`]}
             as="p"
             className="archive-head__intro"
             multiline
             placeholder="Вступление (необязательно)"
           />
         </div>
-        <div className="archive-list">
-          <AchievementList items={items} />
-          {!edit && items.length === 0 && <T path={["ui", "empty"]} as="p" className="muted" />}
-          <AddButton label="Достижение" onClick={() => edit?.listAdd(["achievements"], newAchievement(false))} />
+        <div className={`archive-list archive-list--${section}`}>
+          <List />
         </div>
       </main>
       <Footer />

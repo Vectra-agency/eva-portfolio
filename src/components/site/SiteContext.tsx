@@ -15,8 +15,8 @@ export type FieldSpec =
   /** `pdf`: a certificate, which may also be a PDF (its first page becomes the picture). */
   | { type: "image"; key: string; label: string; kind: UploadKind; pdf?: boolean; hint?: string }
   | { type: "file"; key: string; label: string; hint?: string }
-  /** Own versions per language (`versions` of a certificate or a download). */
-  | { type: "versions"; key: string; label: string; of: "certificate" | "download"; hint?: string }
+  /** Own versions per language (`versions` of a certificate, a download or a publication's cover). */
+  | { type: "versions"; key: string; label: string; of: "certificate" | "download" | "cover"; hint?: string }
   | { type: "links"; key: string; label: string }
   | { type: "note"; key: string; label?: string; text: string; code?: string[] };
 

@@ -1307,15 +1307,19 @@ button.dl[aria-busy="true"] .dl__action .icon {
   padding-bottom: clamp(40px, 6vw, 80px);
 }
 
-/* A plain list on an archive page (all achievements). */
+/* The list on a section's own page (all achievements, all publications…). */
 .archive-list {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--gutter) clamp(24px, 4vw, 48px);
 }
 
+.archive-empty {
+  padding: 24px 0;
+}
+
 /* Under a list that ends with its own line, the link needs no second one. */
-.section--achievements .archive-link {
+:is(.xp, .rows, .downloads) ~ .archive-link {
   border-top: 0;
   padding-top: 0;
 }

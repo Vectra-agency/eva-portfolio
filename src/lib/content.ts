@@ -1,7 +1,9 @@
 import { fallbackOrder } from "./i18n";
 import {
+  ARCHIVE_SECTIONS,
   DEFAULT_DESIGN,
   DESIGNS,
+  type ArchiveSection,
   type Certificate,
   type CertificateVersion,
   type Content,
@@ -10,6 +12,7 @@ import {
   type DownloadVersion,
   type Locale,
   type Path,
+  type Publication,
 } from "./types";
 
 export function isDesign(value: unknown): value is Design {
@@ -38,9 +41,16 @@ export function designFromSegment(segment: string): Design | null | undefined {
   return isDesign(segment) ? segment : undefined;
 }
 
-/** Pages of the site: the home page and the archives it links to. */
-export const SITE_PAGES = ["home", "certificates", "achievements"] as const;
+/** Pages of the site: the home page and the archives it links to (a section's own page lists all its items). */
+export const SITE_PAGES = ["home", "certificates", ...ARCHIVE_SECTIONS] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
+
+export function isArchiveSection(value: unknown): value is ArchiveSection {
+  return (ARCHIVE_SECTIONS as readonly unknown[]).includes(value);
+}
+
+/** Whether an item is shown on the home page too: only `featured: false` takes it off. */
+export const onHome = (item: { featured?: boolean }) => item.featured !== false;
 
 /** Public URL of a page; `design` null means "whatever design the editor picked". */
 export function sitePath(page: SitePage, locale: Locale, design: Design | null = null): string {
@@ -88,6 +98,14 @@ export function certificateFor(cert: Certificate, locale: Locale) {
 export function downloadFor(item: DownloadItem, locale: Locale) {
   const v = pickVersion<DownloadVersion>({ file: item.file, url: item.url }, item.versions, locale, hasDownloadFile);
   return { file: v.file, url: v.url.trim(), lang: v.lang };
+}
+
+export const hasCover = (v: { cover: string | null } | undefined) => !!v?.cover;
+
+/** The cover of a publication a visitor in `locale` sees. */
+export function coverFor(p: Publication, locale: Locale) {
+  const v = pickVersion({ cover: p.cover }, p.versions, locale, hasCover);
+  return { cover: v.cover, lang: v.lang };
 }
 
 /** Reads a nested value by path, e.g. ["experience", 0, "role"]. */

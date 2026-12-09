@@ -9,7 +9,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { fallbackFor, t } from "@/lib/i18n";
+import { LOCALE_NAMES, fallbackFor, t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
 import { isPdf, pdfFirstPage } from "@/lib/pdf";
 import type { L, Locale, Path } from "@/lib/types";
@@ -262,6 +262,123 @@ export function EditableImage({
           />
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * An image with its own version per language (a publication's cover): `versions.{lang}.{field}`
+ * overrides `field` for that language. On the site it shows `shown` (the visitor's version);
+ * in the editor, the version for the language being edited: "Заменить" replaces that one,
+ * "+ EN" gives the language its own image, "Убрать EN" goes back to the main one.
+ */
+export function LocalizedImage({
+  base,
+  field,
+  kind,
+  shown,
+  alt,
+  className,
+  empty,
+}: {
+  base: Path;
+  field: string;
+  kind: UploadKind;
+  /** What a visitor in the current language sees, and the language of that version (null: the main one). */
+  shown: { src: string | null; lang: Locale | null };
+  alt: string;
+  className?: string;
+  empty?: ReactNode;
+}) {
+  const { content, locale, edit } = useSite();
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const target = useRef<Path>([]);
+  const image = shown.src ? <Img src={shown.src} alt={alt} /> : empty;
+  if (!edit) return <div className={className}>{image}</div>;
+
+  const versions = getAt<Partial<Record<Locale, Record<string, string | null>>> | undefined>(content, [
+    ...base,
+    "versions",
+  ]);
+  const main = getAt<string | null>(content, [...base, field]);
+  const own = versions?.[locale]?.[field];
+  const others = Object.values(versions ?? {}).some((v) => v?.[field]);
+  const tag = locale.toUpperCase();
+  const mainPath = [...base, field];
+  const ownPath = [...base, "versions", locale, field];
+
+  const choose = (path: Path) => {
+    target.current = path;
+    input.current?.click();
+  };
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      edit.update(target.current, await edit.upload(file, kind));
+    } catch (e) {
+      edit.notify((e as Error).message, "error");
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+
+  return (
+    <div className={[className, "ed-image"].filter(Boolean).join(" ")}>
+      {image}
+      {shown.lang && (
+        <span className="ed-image__lang" title={`Своя версия для языка: ${LOCALE_NAMES[shown.lang]}`}>
+          {shown.lang.toUpperCase()}
+        </span>
+      )}
+      <div className="ed-image__bar" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="ed-btn"
+          onClick={() => choose(own ? ownPath : mainPath)}
+          disabled={busy}
+          title={
+            own
+              ? `Заменить версию для языка: ${LOCALE_NAMES[locale]}`
+              : main
+                ? "Заменить основную (её видят все языки без своей версии)"
+                : undefined
+          }
+        >
+          {busy ? "Загрузка…" : own || main ? "Заменить" : "Загрузить"}
+        </button>
+        {!own && (main || others) && (
+          <button
+            type="button"
+            className="ed-btn"
+            onClick={() => choose(ownPath)}
+            disabled={busy}
+            title={`Своя версия для языка «${LOCALE_NAMES[locale]}»: посетители на нём увидят её вместо основной`}
+          >
+            + {tag}
+          </button>
+        )}
+        {own ? (
+          <button
+            type="button"
+            className="ed-btn"
+            onClick={() => removeVersion(edit, [...base, "versions"], versions, locale)}
+            disabled={busy}
+            title="Убрать версию для этого языка: посетители на нём увидят основную"
+          >
+            Убрать {tag}
+          </button>
+        ) : (
+          main && (
+            <button type="button" className="ed-btn" onClick={() => edit.update(mainPath, null)} disabled={busy}>
+              Убрать
+            </button>
+          )
+        )}
+        <input ref={input} type="file" accept={IMAGE_ACCEPT} hidden onChange={(e) => pick(e.target.files?.[0])} />
+      </div>
     </div>
   );
 }

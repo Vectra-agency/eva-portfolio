@@ -992,6 +992,51 @@
       "en": "All certificates, grouped by topic.",
       "ko": "주제별로 정리한 전체 수료증입니다."
     },
+    "experienceLink": {
+      "ru": "Весь опыт работы",
+      "en": "Full work experience",
+      "ko": "전체 경력 보기"
+    },
+    "experienceTitle": {
+      "ru": "Весь опыт работы",
+      "en": "Full work experience",
+      "ko": "전체 경력"
+    },
+    "experienceIntro": {
+      "ru": "Все места работы и проекты — полный список.",
+      "en": "Every role and project: the full list.",
+      "ko": "모든 경력과 프로젝트의 전체 목록입니다."
+    },
+    "publicationsLink": {
+      "ru": "Все публикации",
+      "en": "All publications",
+      "ko": "전체 기고문 보기"
+    },
+    "publicationsTitle": {
+      "ru": "Все публикации",
+      "en": "All publications",
+      "ko": "전체 기고문"
+    },
+    "publicationsIntro": {
+      "ru": "Статьи, интервью и репортажи — полный список.",
+      "en": "Articles, interviews and reports: the full list.",
+      "ko": "기사, 인터뷰, 르포의 전체 목록입니다."
+    },
+    "educationLink": {
+      "ru": "Всё образование",
+      "en": "All education",
+      "ko": "전체 학력 보기"
+    },
+    "educationTitle": {
+      "ru": "Всё образование",
+      "en": "All education",
+      "ko": "전체 학력"
+    },
+    "educationIntro": {
+      "ru": "Учёба, программы и курсы — полный список.",
+      "en": "Degrees, programmes and courses: the full list.",
+      "ko": "학위, 프로그램, 강좌의 전체 목록입니다."
+    },
     "achievementsLink": {
       "ru": "Все достижения",
       "en": "All achievements",
@@ -1006,6 +1051,21 @@
       "ru": "Награды, конкурсы и курсы — полный список.",
       "en": "Awards, contests and courses: the full list.",
       "ko": "수상, 공모전, 강좌의 전체 목록입니다."
+    },
+    "downloadsLink": {
+      "ru": "Все файлы",
+      "en": "All files",
+      "ko": "전체 파일 보기"
+    },
+    "downloadsTitle": {
+      "ru": "Все файлы",
+      "en": "All files",
+      "ko": "전체 파일"
+    },
+    "downloadsIntro": {
+      "ru": "Резюме, портфолио и другие документы для скачивания.",
+      "en": "Résumé, portfolio and other documents to download.",
+      "ko": "이력서, 포트폴리오 등 다운로드할 수 있는 문서입니다."
     },
     "downloadAll": {
       "ru": "Скачать все (ZIP)",

@@ -327,10 +327,38 @@ html[data-design="editorial"] .xp__item.ed-item:first-child {
   }
 }
 
-/* Certificates have up to three buttons: on small cards (a phone) they wrap instead of leaving the picture. */
-.cert__thumb .ed-image__bar {
+/* Certificates and covers have up to three buttons: on small cards (a phone) they wrap instead of leaving the picture. */
+.cert__thumb .ed-image__bar,
+.pub__cover .ed-image__bar {
   right: 10px;
   flex-wrap: wrap;
+}
+
+/* The language of the version shown, when it is a language's own one (a cover). */
+.ed-image__lang {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #2f5f8f;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.pub__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Under the numbered rows of the dark design the badge stays in the text column. */
+html[data-design="studio"] .xp__badge {
+  grid-column: 2;
+  justify-self: start;
 }
 
 .hero__photo.ed-image {
@@ -449,6 +477,58 @@ html[data-design="editorial"] .xp__item.ed-item:first-child {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(245, 241, 234, 0.45);
+}
+
+/* "Папки ▾": the pages of the sections, next to "Главная" */
+.seg__select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: rgba(245, 241, 234, 0.7);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.seg__select:hover {
+  color: var(--paper);
+}
+
+.seg__select.is-active {
+  background: #f5f1ea;
+  color: #1d1b18;
+}
+
+.seg__select .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.seg__select select {
+  appearance: none;
+  padding: 6px 14px 6px 0;
+  border: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23999'/%3E%3C/svg%3E") no-repeat right center;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.seg__select select:focus-visible {
+  outline: 2px solid rgba(245, 241, 234, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.seg__select option {
+  color: #1d1b18;
+  background: #fff;
 }
 
 .admin-btn {
@@ -894,7 +974,10 @@ html[data-design="minimal"] {
 html[data-design="studio"] .section--experience,
 html[data-design="studio"] .section--education,
 html[data-design="studio"] .section--recommendations,
-html[data-design="studio"] .section--downloads {
+html[data-design="studio"] .section--downloads,
+html[data-design="studio"] .archive-list--experience,
+html[data-design="studio"] .archive-list--education,
+html[data-design="studio"] .archive-list--downloads {
   --ed-focus: rgba(0, 0, 0, 0.04);
   --ed-hover: rgba(0, 0, 0, 0.04);
 }

@@ -15,7 +15,8 @@ import {
   type SettingsSpec,
   type UploadKind,
 } from "@/components/site/SiteContext";
-import { AchievementsPage, CertificatesPage, HomePage } from "@/components/site/Pages";
+import { ArchivePage, CertificatesPage, HomePage } from "@/components/site/Pages";
+import { FolderIcon } from "@/components/site/Icons";
 import { SettingsDialog } from "./SettingsDialog";
 
 type Mode = "github" | "local" | "unconfigured";
@@ -35,6 +36,16 @@ function withNewFields(draft: Content, pub: Content): Content {
   const out = { ...pub, ...draft, ui: { ...pub.ui, ...draft.ui } };
   return JSON.stringify(out) === JSON.stringify(draft) ? draft : out;
 }
+
+/** Pages of the sections, with all their items (the home page shows the featured ones). */
+const FOLDERS: [Exclude<Page, "home">, string][] = [
+  ["experience", "Опыт"],
+  ["publications", "Публикации"],
+  ["education", "Образование"],
+  ["certificates", "Сертификаты"],
+  ["achievements", "Достижения"],
+  ["downloads", "Файлы"],
+];
 
 const DESIGN_LABELS: Record<Design, { label: string; hint: string }> = {
   minimal: { label: "Минимал", hint: "Белый фон, одна колонка — как в исходном макете" },
@@ -408,7 +419,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
   return (
     <SiteProvider content={content} locale={locale} page={page} edit={edit} asset={asset}>
       <div lang={locale}>
-        {page === "home" ? <HomePage /> : page === "certificates" ? <CertificatesPage /> : <AchievementsPage />}
+        {page === "home" ? <HomePage /> : page === "certificates" ? <CertificatesPage /> : <ArchivePage section={page} />}
       </div>
 
       {mode === "unconfigured" && (
@@ -437,22 +448,24 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
             <button type="button" className={page === "home" ? "is-active" : ""} onClick={() => edit.goto("home")}>
               Главная
             </button>
-            <button
-              type="button"
-              className={page === "certificates" ? "is-active" : ""}
-              onClick={() => edit.goto("certificates")}
-              title="Все сертификаты, по темам"
+            <label
+              className={`seg__select${page !== "home" ? " is-active" : ""}`}
+              title="Страницы разделов: все записи, включая убранные с главной"
             >
-              Сертификаты
-            </button>
-            <button
-              type="button"
-              className={page === "achievements" ? "is-active" : ""}
-              onClick={() => edit.goto("achievements")}
-              title="Все достижения, включая убранные с главной"
-            >
-              Достижения
-            </button>
+              <FolderIcon />
+              <select
+                value={page === "home" ? "" : page}
+                onChange={(e) => e.target.value && edit.goto(e.target.value as Page)}
+                aria-label="Папка раздела"
+              >
+                {page === "home" && <option value="">Папки</option>}
+                {FOLDERS.map(([p, label]) => (
+                  <option key={p} value={p}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="seg seg--design" role="group" aria-label="Дизайн сайта">
             <span className="seg__label">Дизайн</span>

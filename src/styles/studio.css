@@ -109,6 +109,17 @@ html[data-design="studio"] .site-nav__link::after {
   display: none;
 }
 
+/* Inner pages show the name too: the links get smaller so the row still fits. */
+html[data-design="studio"] .site-header:not(.site-header--home) .site-nav {
+  min-width: 0;
+  gap: clamp(12px, 1.6vw, 28px);
+}
+
+html[data-design="studio"] .site-header:not(.site-header--home) .site-nav__link {
+  font-size: clamp(0.75rem, 1vw, 1.15rem);
+  white-space: nowrap;
+}
+
 html[data-design="studio"] .site-nav__link:hover {
   opacity: 0.7;
   color: #d7e2ea;
@@ -436,7 +447,10 @@ html[data-design="studio"] .section::before {
 html[data-design="studio"] .section--experience,
 html[data-design="studio"] .section--education,
 html[data-design="studio"] .section--recommendations,
-html[data-design="studio"] .section--downloads {
+html[data-design="studio"] .section--downloads,
+html[data-design="studio"] .archive-list--experience,
+html[data-design="studio"] .archive-list--education,
+html[data-design="studio"] .archive-list--downloads {
   /* Paper too, or light-on-dark things here (selection, the editor's buttons) turn dark on dark. */
   --paper: #fff;
   --ink: #0c0c0c;
@@ -773,6 +787,18 @@ html[data-design="studio"] .archive-link:hover {
   background: rgba(215, 226, 234, 0.1);
 }
 
+/* On the white sheets the link is dark. */
+html[data-design="studio"] :is(.section--experience, .section--education, .section--downloads) .section__body > .archive-link,
+html[data-design="studio"] :is(.archive-list--experience, .archive-list--education, .archive-list--downloads) > .archive-link {
+  border-color: #0c0c0c;
+  color: #0c0c0c;
+}
+
+html[data-design="studio"] :is(.section--experience, .section--education, .section--downloads) .section__body > .archive-link:hover,
+html[data-design="studio"] :is(.archive-list--experience, .archive-list--education, .archive-list--downloads) > .archive-link:hover {
+  background: rgba(12, 12, 12, 0.06);
+}
+
 html[data-design="studio"] .archive-link .icon {
   color: inherit;
 }
@@ -915,6 +941,17 @@ html[data-design="studio"] .archive-head__bar {
   justify-content: center;
 }
 
+/* A section's own page: a list that is a white sheet on the home page is one here too. */
+html[data-design="studio"] .archive-list--experience,
+html[data-design="studio"] .archive-list--education,
+html[data-design="studio"] .archive-list--downloads {
+  width: min(1120px, calc(100% - 2 * var(--gutter)));
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) clamp(20px, 5vw, 64px);
+  border-radius: clamp(28px, 4vw, 48px);
+}
+
 html[data-design="studio"] .back-link {
   color: #d7e2ea;
 }
@@ -1052,6 +1089,36 @@ html[data-design="studio"] .portrait-wrap--edit .portrait-inner {
 @media (min-width: 1024px) {
   .portrait-wrap {
     width: min(clamp(640px, 78vh, 46vw), calc(70svh * var(--ar, 1)));
+  }
+}
+
+/* The big links don't fit next to the switches on a small laptop or a tablet: they go into the menu. */
+@media (max-width: 1060px) {
+  html[data-design="studio"] .site-nav {
+    display: none;
+  }
+
+  html[data-design="studio"] .site-header__end {
+    margin-left: auto;
+  }
+
+  html[data-design="studio"] .menu-btn {
+    display: grid;
+  }
+}
+
+/* Inner pages: with the name in the row too, the links move into the menu sooner. */
+@media (max-width: 1180px) {
+  html[data-design="studio"] .site-header:not(.site-header--home) .site-nav {
+    display: none;
+  }
+
+  html[data-design="studio"] .site-header:not(.site-header--home) .site-header__end {
+    margin-left: auto;
+  }
+
+  html[data-design="studio"] .site-header:not(.site-header--home) .menu-btn {
+    display: grid;
   }
 }
 

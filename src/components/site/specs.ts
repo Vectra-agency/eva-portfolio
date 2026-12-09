@@ -27,7 +27,20 @@ export const publicationSettings = (path: Path): SettingsSpec => ({
       options: c.publications.categories.map((x) => ({ value: x.id, label: t(x.label, "ru") || x.id })),
     },
     { type: "month", key: "date", label: "Дата публикации" },
-    { type: "image", key: "cover", label: "Обложка", kind: "covers" },
+    {
+      type: "image",
+      key: "cover",
+      label: "Основная обложка",
+      kind: "covers",
+      hint: "Её видят на всех языках, у которых нет своей обложки.",
+    },
+    {
+      type: "versions",
+      key: "versions",
+      of: "cover",
+      label: "Своя обложка для языка",
+      hint: "Необязательно. Например, обложка с корейским текстом для KO: посетители на этом языке увидят её вместо основной.",
+    },
     { type: "links", key: "links", label: "Ссылки на оригинал (по языкам)" },
   ],
 });

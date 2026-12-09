@@ -15,6 +15,13 @@ export const SECTION_IDS = [
 ] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
+/**
+ * Sections whose items can be taken off the home page (`featured: false`): they stay on the
+ * section's own page, /{lang}/{section}, which lists all of them.
+ */
+export const ARCHIVE_SECTIONS = ["experience", "publications", "education", "achievements", "downloads"] as const;
+export type ArchiveSection = (typeof ARCHIVE_SECTIONS)[number];
+
 export interface SectionMeta {
   title: L;
   nav: L;
@@ -32,6 +39,13 @@ export interface ExperienceItem {
   role: L;
   period: L;
   description: L;
+  /** false: only on the section's own page, not on the home page. */
+  featured?: boolean;
+}
+
+/** A publication's cover for one language. */
+export interface PublicationVersion {
+  cover: string | null;
 }
 
 export interface Publication {
@@ -43,8 +57,12 @@ export interface Publication {
   date: string;
   description: L;
   cover: string | null;
+  /** Its own cover for some languages, shown to their visitors instead of the main one. */
+  versions?: Partial<Record<Locale, PublicationVersion>>;
   /** Link to the original publication in each language. */
   links: Partial<Record<Locale, string>>;
+  /** false: only on the section's own page, not on the home page. */
+  featured?: boolean;
 }
 
 export interface EducationItem {
@@ -52,6 +70,8 @@ export interface EducationItem {
   title: L;
   place: L;
   period: string;
+  /** false: only on the section's own page, not on the home page. */
+  featured?: boolean;
 }
 
 /** A certificate's picture, plus the original when it was uploaded as a PDF. */
@@ -78,7 +98,7 @@ export interface Achievement {
   title: L;
   description: L;
   year: string;
-  /** false: only on the "all achievements" page, not on the home page. */
+  /** false: only on the section's own page, not on the home page. */
   featured?: boolean;
 }
 
@@ -122,6 +142,8 @@ export interface DownloadItem extends DownloadVersion {
   kind: "file" | "certificates-zip";
   /** Its own file for some languages, downloaded by their visitors instead of the main one. */
   versions?: Partial<Record<Locale, DownloadVersion>>;
+  /** false: only on the section's own page, not on the home page. */
+  featured?: boolean;
 }
 
 export const DESIGNS = ["minimal", "editorial", "studio"] as const;
@@ -135,9 +157,22 @@ export const UI_KEYS = [
   "backHome",
   "archiveTitle",
   "archiveIntro",
+  // The link to a section's own page ("All achievements ›"), and that page's heading and intro.
+  "experienceLink",
+  "experienceTitle",
+  "experienceIntro",
+  "publicationsLink",
+  "publicationsTitle",
+  "publicationsIntro",
+  "educationLink",
+  "educationTitle",
+  "educationIntro",
   "achievementsLink",
   "achievementsTitle",
   "achievementsIntro",
+  "downloadsLink",
+  "downloadsTitle",
+  "downloadsIntro",
   "downloadAll",
   "preparing",
   "empty",

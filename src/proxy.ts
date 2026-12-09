@@ -4,7 +4,7 @@ import { DEFAULT_DESIGN_SEGMENT, SITE_PAGES, isDesign } from "@/lib/content";
 
 /**
  * - "/", "/certificates", "/studio", "/studio/certificates" → the visitor's language: /ko, /ru or /en (+ the rest).
- *   The same for the other archive pages (/achievements).
+ *   The same for the other pages of SITE_PAGES (/achievements, /publications…).
  * - "/ru", "/ru/certificates" → served by /ru/_ (the design chosen in the editor), the address stays the same.
  * - "/ru/_…" is the internal address of the above, so it redirects back to the public one.
  * - anything else that looks like a page → the 404 page.

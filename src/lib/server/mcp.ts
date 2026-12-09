@@ -53,14 +53,15 @@ const GUIDE = `Structure of the content (paths start with these top-level keys):
 - meta: title and description of the pages (browser tab, search engines, link previews).
 - hero: first screen — eyebrow, name, title, tags (separated by " · "), greeting (big heading, studio design only), photo.
 - sections.<id>: title and nav (menu label) of each section; hidden: true hides the section. Ids: experience, publications, education, achievements, recommendations, contacts, downloads.
-- experience[]: org, role, period, description.
-- publications.categories[]: id, label (filter tabs). publications.items[]: category (a category id), title, outlet, date, description, cover, links (URL of the article per language).
-- education[]: title, place, period.
+- Favourites: items of experience, publications.items, education, achievements and downloads have featured (optional; false: taken off the home page, the item is still listed on its section's own page /{lang}/{section id}, e.g. /ru/publications; missing means true). ui.{section}Link is the text of the link from the home page to that page ("All publications"), ui.{section}Title and ui.{section}Intro its heading and intro; the link shows once something is taken off the home page.
+- experience[]: org, role, period, description, featured.
+- publications.categories[]: id, label (filter tabs). publications.items[]: category (a category id), title, outlet, date, description, cover (the main cover), versions (optional: the cover's own version for some languages, e.g. {"ko": {"cover": "/uploads/covers/..."}}, shown to visitors in that language instead of the main cover), links (URL of the article per language), featured.
+- education[]: title, place, period, featured.
 - certificates: title, archiveLink, themes[] (id, label), items[]: title, issuer, date, theme (a theme id), image (the picture shown), file (the original PDF, if it was uploaded as one; its first page is the image), versions (optional: the certificate's own version for some languages, e.g. {"en": {"image": ..., "file": ...}}, shown to visitors in that language instead of the main image/file), featured (also shown on the home page). The certificate archive page lists them by theme.
-- achievements[]: title, description, year, featured (false: taken off the home page; it is still listed on the "all achievements" page /{lang}/achievements; missing means true).
+- achievements[]: title, description, year, featured.
 - recommendations[]: title, description, file, url.
 - contacts[]: type (email | linkedin | remember | telegram | instagram | website | phone | other), label, value (address, handle or URL).
-- downloads[]: title, format (e.g. "PDF"), kind ("file", or "certificates-zip" — a zip built automatically from all certificates), file, url (the main file, or a link instead of it), versions (optional: the file's own version for some languages, e.g. {"en": {"file": null, "url": "https://..."}}, downloaded by visitors in that language instead of the main one).
+- downloads[]: title, format (e.g. "PDF"), kind ("file", or "certificates-zip" — a zip built automatically from all certificates), file, url (the main file, or a link instead of it), versions (optional: the file's own version for some languages, e.g. {"en": {"file": null, "url": "https://..."}}, downloaded by visitors in that language instead of the main one), featured.
 - footer.text; ui: short interface strings (buttons, labels).
 Empty texts and empty lists are simply not shown on the site.`;
 
