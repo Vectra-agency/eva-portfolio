@@ -758,34 +758,49 @@
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
       },
       {
-        "id": "cert-j8rweuv",
-        "title": {},
-        "issuer": {},
-        "date": "2026-12",
+        "id": "cert-bmplyq5",
+        "title": {
+          "en": "Champagne Education: Level 3 – Expert",
+          "ru": "Шампанские вина: уровень 3 – Эксперт"
+        },
+        "issuer": {
+          "en": "Comité Champagne"
+        },
+        "date": "2026-11",
         "theme": "luxury",
-        "image": "/uploads/certificates/champagne-education-level-1-explorer-41t4iv.jpg",
+        "image": "/uploads/certificates/champagne-education-level-3-expert-w9xzht.jpg",
         "featured": false,
-        "file": "/uploads/certificates/champagne-education-level-1-explorer-l320kc.pdf"
+        "file": "/uploads/certificates/champagne-education-level-3-expert-6apqnv.pdf"
       },
       {
         "id": "cert-jd9npk0",
-        "title": {},
-        "issuer": {},
-        "date": "2026-12",
+        "title": {
+          "en": "Champagne Education: Level 2 – Connoisseur",
+          "ru": "Шампанские вина: уровень 2 – Знаток"
+        },
+        "issuer": {
+          "en": "Comité Champagne"
+        },
+        "date": "2026-11",
         "theme": "luxury",
         "image": "/uploads/certificates/champagne-education-level-2-connoisseur-31vfx1.jpg",
         "featured": false,
         "file": "/uploads/certificates/champagne-education-level-2-connoisseur-v26652.pdf"
       },
       {
-        "id": "cert-bmplyq5",
-        "title": {},
-        "issuer": {},
-        "date": "2026-12",
+        "id": "cert-j8rweuv",
+        "title": {
+          "en": "Champagne Education: Level 1 – Explorer",
+          "ru": "Шампанские вина: уровень 1 – Исследователь"
+        },
+        "issuer": {
+          "en": "Comité Champagne"
+        },
+        "date": "2026-11",
         "theme": "luxury",
-        "image": "/uploads/certificates/champagne-education-level-3-expert-w9xzht.jpg",
+        "image": "/uploads/certificates/champagne-education-level-1-explorer-41t4iv.jpg",
         "featured": false,
-        "file": "/uploads/certificates/champagne-education-level-3-expert-6apqnv.pdf"
+        "file": "/uploads/certificates/champagne-education-level-1-explorer-l320kc.pdf"
       }
     ]
   },
