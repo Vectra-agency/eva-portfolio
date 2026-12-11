@@ -956,7 +956,11 @@
       },
       {
         "id": "cert-k8jf5eg",
-        "title": {},
+        "title": {
+          "en": "Carry out searches efficiently to find the results you need",
+          "ru": "Эффективный поиск необходимой информации в интернете",
+          "ko": "필요한 정보를 찾기 위한 효율적인 온라인 검색"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -970,7 +974,11 @@
       },
       {
         "id": "cert-cfkvvro",
-        "title": {},
+        "title": {
+          "en": "Refine searches on social media",
+          "ru": "Уточнение поиска в социальных сетях",
+          "ko": "소셜 미디어 정밀 검색"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -984,7 +992,11 @@
       },
       {
         "id": "cert-f08ss4q",
-        "title": {},
+        "title": {
+          "en": "Find old versions of online publications and learn how to archive others",
+          "ru": "Поиск предыдущих версий интернет-публикаций и архивирование онлайн-контента",
+          "ko": "온라인 게시물의 이전 버전 검색 및 콘텐츠 아카이빙"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -998,7 +1010,11 @@
       },
       {
         "id": "cert-rt7hhl6",
-        "title": {},
+        "title": {
+          "en": "Find when a photo or video was first published and who published it",
+          "ru": "Определение времени и источника первой публикации фото или видео",
+          "ko": "사진 및 동영상의 최초 게시 시점과 게시자 확인"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -1012,7 +1028,11 @@
       },
       {
         "id": "cert-u7k7zmv",
-        "title": {},
+        "title": {
+          "en": "Identify clues in images, use online maps and travel through space and time with them",
+          "ru": "Анализ визуальных данных и определение места и времени съёмки с помощью онлайн-карт",
+          "ko": "이미지 속 단서 분석 및 온라인 지도를 활용한 촬영 장소와 시점 확인"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -1026,7 +1046,11 @@
       },
       {
         "id": "cert-0wwwssk",
-        "title": {},
+        "title": {
+          "en": "Verifying AI-generated content",
+          "ru": "Проверка контента, созданного искусственным интеллектом",
+          "ko": "AI 생성 콘텐츠 검증"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -1040,7 +1064,11 @@
       },
       {
         "id": "cert-0pmaya7",
-        "title": {},
+        "title": {
+          "en": "Discover the Verification Plugin",
+          "ru": "Знакомство с инструментом Verification Plugin",
+          "ko": "Verification Plugin의 이해와 활용"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -1054,7 +1082,11 @@
       },
       {
         "id": "cert-ff77un9",
-        "title": {},
+        "title": {
+          "en": "Take your searches on social networks to a higher level",
+          "ru": "Продвинутые методы поиска в социальных сетях",
+          "ko": "소셜 미디어 고급 검색 기법"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
@@ -1068,7 +1100,11 @@
       },
       {
         "id": "cert-w7qzasn",
-        "title": {},
+        "title": {
+          "en": "Learn methods for dealing with online harassment and for staying safe online",
+          "ru": "Методы противодействия онлайн-травле и обеспечения безопасности в интернете",
+          "ko": "온라인 괴롭힘 대응 및 인터넷 안전 확보 방법"
+        },
         "issuer": {
           "en": "AFP & Google News Initiative",
           "ko": "AFP & Google News Initiative",
