@@ -252,16 +252,29 @@
           "ru": "Из Сеула в Москву и Санкт-Петербург: следующий этап российско-корейского художественного обмена",
           "en": "From Seoul to Moscow and St. Petersburg: The Next Stage of Russian-Korean Artistic Exchange"
         },
-        "outlet": {},
+        "outlet": {
+          "ru": "DCN/TWK"
+        },
         "date": "2026-12",
         "description": {
           "ru": "Выставка российского и корейского современного искусства в Сеуле и планы проведения выставок в Москве и Санкт-Петербурге в 2027 году.",
           "en": "An exhibition of contemporary Russian and Korean art in Seoul and plans for touring exhibitions in Moscow and St. Petersburg in 2027.",
           "ko": "서울에서 열린 한·러 현대미술 교류전과 2027년 모스크바 및 상트페테르부르크 순회전 계획을 소개합니다."
         },
-        "cover": "/uploads/covers/koarticlecoverdcn01-lobwpp.webp",
+        "cover": null,
         "links": {
           "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3306&utm_source=chatgpt.com"
+        },
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn01-ai1kmy.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn01-mg9f4f.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn01-54jizl.webp"
+          }
         }
       },
       {
@@ -283,10 +296,52 @@
           "en": "The 1896 diplomatic mission from Joseon to Russia and the historical legacy of Russian-Korean relations.",
           "ko": "1896년 조선 외교 사절단의 러시아 방문과 한·러 관계의 역사적 유산을 조명합니다."
         },
-        "cover": "/uploads/covers/koarticlecoverdcn02-mnvndy.webp",
+        "cover": null,
         "links": {
           "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264&utm_source=chatgpt.com",
           "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com"
+        },
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn02-2k5zt7.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn02-c115w7.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn02-nf5gh7.webp"
+          }
+        }
+      },
+      {
+        "id": "pub-nzw1r1v",
+        "category": "articles",
+        "title": {
+          "ru": "Сеул: необычные музеи и арт-пространства. Часть 1",
+          "en": "Seoul: Unusual Museums and Art Spaces. Part 1",
+          "ko": "서울의 이색 박물관과 예술 공간. 1편"
+        },
+        "outlet": {
+          "ru": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "От секретной нефтебазы до старинного вокзала - открываем необычные культурные пространства Сеула.",
+          "en": "From a secret oil depot to a historic railway station, we explore Seoul’s unique cultural spaces.",
+          "ko": "비밀 석유비축기지부터 오래된 기차역까지, 서울의 특별한 문화 공간을 만나봅니다."
+        },
+        "cover": null,
+        "links": {},
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover05-fxkjop.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover05-aciv0k.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover05-eofkob.webp"
+          }
         }
       },
       {
@@ -297,15 +352,28 @@
           "ko": "한국 패션: 사랑에 빠질 만한 브랜드 5곳",
           "en": "Korean Fashion: 5 Brands to Fall in Love With"
         },
-        "outlet": {},
+        "outlet": {
+          "ru": "KANTORE"
+        },
         "date": "2026-12",
         "description": {
           "ru": "От дерзкой эстетики Y2K до элегантной классики - знакомимся с корейскими брендами, у каждого из которых свой характер.",
           "ko": "대담한 Y2K 스타일에서 우아한 클래식 스타일까지, 저마다의 개성을 지닌 한국 패션 브랜드를 만나봅니다.",
           "en": "From bold Y2K aesthetics to elegant classics, discover Korean fashion brands, each with a personality of its own."
         },
-        "cover": "/uploads/covers/articlecover04-inewx8.webp",
-        "links": {}
+        "cover": null,
+        "links": {},
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover04-j7usxv.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover04-f6ke5u.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover04-8e61kw.webp"
+          }
+        }
       },
       {
         "id": "pub-p5n79dt",
@@ -324,8 +392,20 @@
           "ko": "해가 진 뒤 더욱 아름다워지는 서울의 명소 다섯 곳을 소개합니다.",
           "en": "Five places where the Korean capital is especially beautiful after sunset."
         },
-        "cover": "/uploads/covers/articlecover03-b38n8j.webp",
-        "links": {}
+        "cover": null,
+        "links": {},
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover03-emhmi4.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover03-tbiytc.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover03-ver1xm.webp"
+          }
+        },
+        "featured": false
       },
       {
         "id": "pub-0qo6cy7",
@@ -344,8 +424,20 @@
           "ko": "12월은 한국에서 가장 춥지만 어쩌면 가장 맛있는 계절의 시작입니다. 추운 겨울에는 따뜻한 길거리 간식으로 몸을 녹이는 즐거움이 더욱 특별합니다.",
           "en": "December marks the beginning of Korea’s coldest, yet perhaps most delicious, season. There’s something especially comforting about warming up with hot street food in winter."
         },
-        "cover": "/uploads/covers/articlecover02-a73k9y.webp",
-        "links": {}
+        "cover": null,
+        "links": {},
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover02-224ora.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover02-borho4.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover02-zp9vh7.webp"
+          }
+        },
+        "featured": false
       },
       {
         "id": "pub-craft",
@@ -366,8 +458,20 @@
           "en": "Juicy lips, delicate blush and glowing skin. Discover three favorite Korean makeup techniques using beauty products available in Russia.",
           "ko": "촉촉하고 생기 있는 입술, 은은한 볼 터치, 빛나는 피부. 러시아에서도 구할 수 있는 화장품을 활용한 인기 한국 메이크업 기법 세 가지를 소개합니다."
         },
-        "cover": "/uploads/covers/koarticlecover01-3571cd.webp",
-        "links": {}
+        "cover": null,
+        "links": {},
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover01-4u3v7c.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover01-dzwrfg.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover01-qpev0r.webp"
+          }
+        },
+        "featured": false
       }
     ]
   },
@@ -412,7 +516,8 @@
         "en": "K-MOOC",
         "ko": "K-MOOC"
       },
-      "period": "2026"
+      "period": "2026",
+      "featured": false
     },
     {
       "id": "edu-relations",
@@ -426,7 +531,8 @@
         "en": "UNESCO",
         "ko": "UNESCO"
       },
-      "period": "2026"
+      "period": "2026",
+      "featured": false
     },
     {
       "id": "edu-luxury",
@@ -440,7 +546,8 @@
         "en": "LVMH, Arizona State University, Global Textile Academy",
         "ko": "LVMH, Arizona State University, Global Textile Academy"
       },
-      "period": "2026"
+      "period": "2026",
+      "featured": false
     },
     {
       "id": "edu-in1olau",
@@ -454,7 +561,8 @@
         "en": "K-MOOC",
         "ko": "K-MOOC"
       },
-      "period": "2026"
+      "period": "2026",
+      "featured": false
     },
     {
       "id": "edu-core",
@@ -486,9 +594,9 @@
       {
         "id": "korean",
         "label": {
-          "ru": "Корейский язык и культура",
-          "en": "Korean Language & Culture",
-          "ko": "한국어와 한국 문화"
+          "ru": "Корейский язык",
+          "en": "Korean Language",
+          "ko": "한국어"
         }
       },
       {
@@ -496,23 +604,47 @@
         "label": {
           "ru": "Журналистика и медиа",
           "en": "Journalism & Media",
-          "ko": "저널리즘과 미디어"
+          "ko": "저널리즘 및 미디어"
         }
       },
       {
         "id": "relations",
         "label": {
-          "ru": "Международные связи",
-          "en": "International Relations",
-          "ko": "국제 교류"
+          "ru": "Корееведение и культура",
+          "en": "Korean Studies & Culture",
+          "ko": "한국학 및 한국 문화"
         }
       },
       {
         "id": "luxury",
         "label": {
-          "ru": "Индустрия люкса",
-          "en": "Luxury Industry",
-          "ko": "럭셔리 산업"
+          "ru": "Люкс и стиль жизни",
+          "en": "Luxury & Lifestyle",
+          "ko": "럭셔리 및 라이프스타일"
+        }
+      },
+      {
+        "id": "theme-1dw80pd",
+        "label": {
+          "ru": "Искусство и дизайн",
+          "en": "Art & Design",
+          "ko": "예술 및 디자인"
+        }
+      },
+      {
+        "id": "theme-mkm0kby",
+        "label": {
+          "ru": "Бизнес и маркетинг",
+          "en": "Business & Marketing",
+          "ko": "비즈니스 및 마케팅"
+        }
+      },
+      {
+        "id": "theme-xgi9nfn",
+        "label": {
+          "ru": "Образование и преподавание",
+          "en": "Education & Teaching",
+          "ko": "교육 및 교수법"
         }
       }
     ],
@@ -602,7 +734,7 @@
           "ko": "Arizona State University"
         },
         "date": "2026-11",
-        "theme": "relations",
+        "theme": "theme-mkm0kby",
         "image": "/uploads/certificates/arizona-state-university-global-entrepreneurship-4thug8.jpg",
         "featured": true,
         "file": "/uploads/certificates/arizona-state-university-global-entrepreneurship-jozc3d.pdf"
@@ -624,6 +756,36 @@
         "image": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-m7v7j1.jpg",
         "featured": true,
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
+      },
+      {
+        "id": "cert-j8rweuv",
+        "title": {},
+        "issuer": {},
+        "date": "2026-12",
+        "theme": "luxury",
+        "image": "/uploads/certificates/champagne-education-level-1-explorer-41t4iv.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/champagne-education-level-1-explorer-l320kc.pdf"
+      },
+      {
+        "id": "cert-jd9npk0",
+        "title": {},
+        "issuer": {},
+        "date": "2026-12",
+        "theme": "luxury",
+        "image": "/uploads/certificates/champagne-education-level-2-connoisseur-31vfx1.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/champagne-education-level-2-connoisseur-v26652.pdf"
+      },
+      {
+        "id": "cert-bmplyq5",
+        "title": {},
+        "issuer": {},
+        "date": "2026-12",
+        "theme": "luxury",
+        "image": "/uploads/certificates/champagne-education-level-3-expert-w9xzht.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/champagne-education-level-3-expert-6apqnv.pdf"
       }
     ]
   },
@@ -956,7 +1118,7 @@
   ],
   "footer": {
     "text": {
-      "ru": "Eva Rovenskaia · Professional Portfolio",
+      "ru": "Eva Rovenskaia · Portfolio",
       "en": "Eva Rovenskaia · Professional Portfolio",
       "ko": "Eva Rovenskaia · Professional Portfolio"
     }
