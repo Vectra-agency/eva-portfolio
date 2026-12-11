@@ -938,6 +938,60 @@
         "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
       },
       {
+        "id": "cert-0pmaya7",
+        "title": {
+          "en": "Discover the Verification Plugin",
+          "ru": "Знакомство с инструментом Verification Plugin",
+          "ko": "Verification Plugin의 이해와 활용"
+        },
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-0uz6y4.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-ew8e9v.pdf"
+      },
+      {
+        "id": "cert-ff77un9",
+        "title": {
+          "en": "Take your searches on social networks to a higher level",
+          "ru": "Продвинутые методы поиска в социальных сетях",
+          "ko": "소셜 미디어 고급 검색 기법"
+        },
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-reamzg.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-bnvbsj.pdf"
+      },
+      {
+        "id": "cert-w7qzasn",
+        "title": {
+          "en": "Learn methods for dealing with online harassment and for staying safe online",
+          "ru": "Методы противодействия онлайн-травле и обеспечения безопасности в интернете",
+          "ko": "온라인 괴롭힘 대응 및 인터넷 안전 확보 방법"
+        },
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-4rgbxd.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
+      },
+      {
         "id": "cert-ik0kbm8",
         "title": {
           "ru": "Основы методов цифровых расследований",
@@ -1061,60 +1115,6 @@
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-996ud0.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
-      },
-      {
-        "id": "cert-0pmaya7",
-        "title": {
-          "en": "Discover the Verification Plugin",
-          "ru": "Знакомство с инструментом Verification Plugin",
-          "ko": "Verification Plugin의 이해와 활용"
-        },
-        "issuer": {
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative",
-          "ru": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-0uz6y4.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-ew8e9v.pdf"
-      },
-      {
-        "id": "cert-ff77un9",
-        "title": {
-          "en": "Take your searches on social networks to a higher level",
-          "ru": "Продвинутые методы поиска в социальных сетях",
-          "ko": "소셜 미디어 고급 검색 기법"
-        },
-        "issuer": {
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative",
-          "ru": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-reamzg.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-bnvbsj.pdf"
-      },
-      {
-        "id": "cert-w7qzasn",
-        "title": {
-          "en": "Learn methods for dealing with online harassment and for staying safe online",
-          "ru": "Методы противодействия онлайн-травле и обеспечения безопасности в интернете",
-          "ko": "온라인 괴롭힘 대응 및 인터넷 안전 확보 방법"
-        },
-        "issuer": {
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative",
-          "ru": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-4rgbxd.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
       }
     ]
   },
