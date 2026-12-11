@@ -686,22 +686,58 @@
         "file": "/uploads/certificates/certificate-advanced-writing-the-art-of-storytel-ibs3to.pdf"
       },
       {
-        "id": "cert-bswanos",
+        "id": "cert-8yy9er8",
         "title": {
-          "ru": "Новостная журналистика: искусство повествования",
-          "en": "News Writing: The Art of Storytelling",
-          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+          "ru": "Стратегия проверки контента",
+          "en": "Content verification strategy",
+          "ko": "콘텐츠 검증 전략"
         },
         "issuer": {
-          "ru": "Thomson Foundation",
+          "ko": "Thomson Foundation",
           "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
+          "ru": "Thomson Foundation"
         },
         "date": "2026-12",
         "theme": "journalism",
-        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "image": "/uploads/certificates/content-verification-strategy-jy2fk6.jpg",
         "featured": true,
-        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+        "file": "/uploads/certificates/content-verification-strategy-f068h4.pdf"
+      },
+      {
+        "id": "cert-79yykjr",
+        "title": {
+          "ru": "Редакционные стандарты: что это такое и как их применять",
+          "en": "Editorial Guidelines: What are they and how to use them",
+          "ko": "편집 지침의 이해와 활용 방법"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/editorial-guidelines-what-are-they-and-how-to-us-k8cm9b.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/editorial-guidelines-what-are-they-and-how-to-us-38kirr.pdf"
+      },
+      {
+        "id": "cert-ftszsc3",
+        "title": {
+          "ru": "Анализ новостей: искусство повествования",
+          "en": "News Analysis: The art of storytelling",
+          "ko": "뉴스 분석: 스토리텔링의 기술"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/news-analysis-the-art-of-storytelling-rf7t6e.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/news-analysis-the-art-of-storytelling-n8xmka.pdf"
       },
       {
         "id": "cert-journalism",
@@ -718,8 +754,44 @@
         "date": "2026-11",
         "theme": "journalism",
         "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
-        "featured": true,
+        "featured": false,
         "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
+      },
+      {
+        "id": "cert-jngttv7",
+        "title": {
+          "ru": "Практическое руководство по журналистской этике",
+          "en": "The Ethical Journalist's Toolkit",
+          "ko": "기자를 위한 언론윤리 실무 가이드"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/the-ethical-journalist-s-toolkit-lgdzz9.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
+      },
+      {
+        "id": "cert-bswanos",
+        "title": {
+          "ru": "Новостная журналистика: искусство повествования",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
       },
       {
         "id": "cert-intercultural",
@@ -758,13 +830,34 @@
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
       },
       {
+        "id": "cert-k583s2v",
+        "title": {
+          "en": "Eco-design for Circularity in the Textile and Clothing Industry",
+          "ru": "Экодизайн для экономики замкнутого цикла в текстильной и швейной промышленности",
+          "ko": "섬유·의류 산업의 순환경제를 위한 에코디자인"
+        },
+        "issuer": {
+          "ru": "International Trade Centre",
+          "en": "International Trade Centre",
+          "ko": "International Trade Centre"
+        },
+        "date": "2026-11",
+        "theme": "luxury",
+        "image": "/uploads/certificates/global-textile-academy-eco-design-for-circularit-6d7ss7.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/global-textile-academy-eco-design-for-circularit-h00zjf.pdf"
+      },
+      {
         "id": "cert-bmplyq5",
         "title": {
           "en": "Champagne Education: Level 3 – Expert",
-          "ru": "Шампанские вина: уровень 3 – Эксперт"
+          "ru": "Шампанские вина: уровень 3 – Эксперт",
+          "ko": "샴페인 와인: 3단계 – 전문가"
         },
         "issuer": {
-          "en": "Comité Champagne"
+          "en": "Comité Champagne",
+          "ru": "Comité Champagne",
+          "ko": "Comité Champagne"
         },
         "date": "2026-11",
         "theme": "luxury",
@@ -776,10 +869,13 @@
         "id": "cert-jd9npk0",
         "title": {
           "en": "Champagne Education: Level 2 – Connoisseur",
-          "ru": "Шампанские вина: уровень 2 – Знаток"
+          "ru": "Шампанские вина: уровень 2 – Знаток",
+          "ko": "샴페인 와인: 2단계 – 애호가"
         },
         "issuer": {
-          "en": "Comité Champagne"
+          "en": "Comité Champagne",
+          "ru": "Comité Champagne",
+          "ko": "Comité Champagne"
         },
         "date": "2026-11",
         "theme": "luxury",
@@ -791,16 +887,198 @@
         "id": "cert-j8rweuv",
         "title": {
           "en": "Champagne Education: Level 1 – Explorer",
-          "ru": "Шампанские вина: уровень 1 – Исследователь"
+          "ru": "Шампанские вина: уровень 1 – Исследователь",
+          "ko": "샴페인 와인: 1단계 – 탐구자"
         },
         "issuer": {
-          "en": "Comité Champagne"
+          "en": "Comité Champagne",
+          "ru": "Comité Champagne",
+          "ko": "Comité Champagne"
         },
         "date": "2026-11",
         "theme": "luxury",
         "image": "/uploads/certificates/champagne-education-level-1-explorer-41t4iv.jpg",
         "featured": false,
         "file": "/uploads/certificates/champagne-education-level-1-explorer-l320kc.pdf"
+      },
+      {
+        "id": "cert-8nlp7i4",
+        "title": {
+          "ru": "Практическое руководство по профессиональной этике фотографа",
+          "en": "The Photographer's Ethical Toolkit",
+          "ko": "사진가를 위한 직업윤리 실무 가이드"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/the-photographer-s-ethical-toolkit-au1v2y.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/the-photographer-s-ethical-toolkit-hejwwl.pdf"
+      },
+      {
+        "id": "cert-ebxuq2b",
+        "title": {
+          "ru": "Расширение и вовлечение аудитории",
+          "en": "Growing and engaging your audience",
+          "ko": "미디어 이용자층 확대 및 참여 유도"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/growing-and-engaging-your-audience-m636zi.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
+      },
+      {
+        "id": "cert-ik0kbm8",
+        "title": {
+          "ru": "Основы методов цифровых расследований",
+          "ko": "디지털 탐사보도 기법의 기초",
+          "en": "Digital Investigation Techniques - Basics"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/certificate-vjfeoodxgj-zaq722.jpg",
+        "featured": false
+      },
+      {
+        "id": "cert-k8jf5eg",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-ux66ef.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-n77ds9.pdf"
+      },
+      {
+        "id": "cert-cfkvvro",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-1-ta59l0.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-1-6dsynv.pdf"
+      },
+      {
+        "id": "cert-f08ss4q",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-2-ia8q33.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-2-54re64.pdf"
+      },
+      {
+        "id": "cert-rt7hhl6",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-ofwuh4.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-mb6hl0.pdf"
+      },
+      {
+        "id": "cert-u7k7zmv",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-1-t16ox8.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-1-0a7aop.pdf"
+      },
+      {
+        "id": "cert-0wwwssk",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-996ud0.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
+      },
+      {
+        "id": "cert-0pmaya7",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-0uz6y4.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-ew8e9v.pdf"
+      },
+      {
+        "id": "cert-ff77un9",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-reamzg.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-bnvbsj.pdf"
+      },
+      {
+        "id": "cert-w7qzasn",
+        "title": {},
+        "issuer": {
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative",
+          "ru": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-4rgbxd.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
       }
     ]
   },
@@ -859,6 +1137,21 @@
         "ko": "다양한 (말)놀이로 쉽게 배우는 한국어\n얼쑤! 함께 노는 한국 전통연희",
         "en": "Learning Korean Made Easy with Word Games\nEolssu! Playing Together through Korean Traditional Performing Arts",
         "ru": "Изучение корейского языка через словесные игры\nКорейское традиционное исполнительское искусство"
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "ach-9dwtzt4",
+      "title": {
+        "ru": "Международная конференция по корееведению «Культурные коды и их выражения: традиции и трансформации в искусстве Кореи»",
+        "en": "International Conference on Korean Studies “Cultural Codes and Their Expressions: Traditions and Transformations in Korean Arts”",
+        "ko": "국제한국학학술대회 「문화 코드와 그 표현: 한국 예술의 전통과 변용」"
+      },
+      "description": {
+        "ru": "Зарубежный корреспондент Diplomatic Culture News (DCN) · НИУ ВШЭ, Санкт-Петербург · 10–11 декабря 2026 года",
+        "en": "Foreign Correspondent, Diplomatic Culture News (DCN) · HSE University, Saint Petersburg · December 10–11, 2026",
+        "ko": "외교문화뉴스(DCN) 해외통신원 · 상트페테르부르크 고등경제대학교 · 2026년 12월 10~11일"
       },
       "year": "2026",
       "featured": false
