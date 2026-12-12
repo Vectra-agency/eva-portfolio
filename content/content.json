@@ -758,6 +758,24 @@
         "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
       },
       {
+        "id": "cert-m225cqb",
+        "title": {
+          "en": "Data journalism: Take your first steps",
+          "ru": "Журналистика данных: первые шаги",
+          "ko": "데이터 저널리즘: 첫걸음"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
+      },
+      {
         "id": "cert-jngttv7",
         "title": {
           "ru": "Практическое руководство по журналистской этике",
@@ -774,6 +792,24 @@
         "image": "/uploads/certificates/the-ethical-journalist-s-toolkit-lgdzz9.jpg",
         "featured": false,
         "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
+      },
+      {
+        "id": "cert-xo8duhi",
+        "title": {
+          "en": "MEDIASAFE Digital Security",
+          "ru": "MEDIASAFE: Цифровая безопасность",
+          "ko": "MEDIASAFE: 디지털 보안"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-3qgw2u.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-qdqv48.pdf"
       },
       {
         "id": "cert-bswanos",
@@ -992,6 +1028,24 @@
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
       },
       {
+        "id": "cert-xzc5n1w",
+        "title": {
+          "en": "Tackling disinformation during elections - Part 1",
+          "ru": "Противодействие дезинформации во время выборов - часть 1",
+          "ko": "선거 기간 허위정보 대응 - 1부"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-11-3bkz1q.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-11-gf3z5d.pdf"
+      },
+      {
         "id": "cert-ik0kbm8",
         "title": {
           "ru": "Основы методов цифровых расследований",
@@ -1115,60 +1169,6 @@
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-996ud0.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
-      },
-      {
-        "id": "cert-xzc5n1w",
-        "title": {
-          "en": "Tackling disinformation during elections - Part 1",
-          "ru": "Противодействие дезинформации во время выборов - часть 1",
-          "ko": "선거 기간 허위정보 대응 - 1부"
-        },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/eva-rovenskaia-2026-12-11-3bkz1q.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/eva-rovenskaia-2026-12-11-gf3z5d.pdf"
-      },
-      {
-        "id": "cert-m225cqb",
-        "title": {
-          "en": "Data journalism: Take your first steps",
-          "ru": "Журналистика данных: первые шаги",
-          "ko": "데이터 저널리즘: 첫걸음"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
-      },
-      {
-        "id": "cert-xo8duhi",
-        "title": {
-          "en": "MEDIASAFE Digital Security",
-          "ru": "MEDIASAFE: Цифровая безопасность",
-          "ko": "MEDIASAFE: 디지털 보안"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-3qgw2u.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-qdqv48.pdf"
       }
     ]
   },
