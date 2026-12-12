@@ -1249,6 +1249,103 @@
           "ko": {
             "file": "/uploads/certificates/ko-xgdgrt.pdf",
             "image": "/uploads/certificates/ko-yvpgpr.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-g6pdzl.pdf",
+            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-s773qu.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-r68oebi",
+        "title": {
+          "ko": "미디어리터러시",
+          "ru": "Медиаграмотность",
+          "en": "Media Literacy"
+        },
+        "issuer": {
+          "ru": "Университет Конкук",
+          "en": "Konkuk University",
+          "ko": "건국대학교"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-1fbdid.pdf",
+            "image": "/uploads/certificates/ko-bcqqt6.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-media-literacy-rwq29v.pdf",
+            "image": "/uploads/certificates/en-media-literacy-8ez5f0.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-media-literacy-92xc8j.pdf",
+            "image": "/uploads/certificates/en-media-literacy-liqj0h.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-g9c5ytg",
+        "title": {
+          "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
+          "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
+          "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University",
+          "ko": "성균관대학교"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
+            "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--ogcj3c.pdf",
+            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--52iszf.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--09uk2w.pdf",
+            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--9gd08u.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-blg8z5j",
+        "title": {
+          "ru": "Разработка учебного контента на основе ИИ",
+          "en": "AI-Based Learning Content Development",
+          "ko": "AI 기반 학습 콘텐츠 개발"
+        },
+        "issuer": {
+          "ru": "Университет Чунан",
+          "en": "Chung-Ang University",
+          "ko": "중앙대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-xgi9nfn",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-ai-based-learning-content-development-buhmpd.pdf",
+            "image": "/uploads/certificates/en-ai-based-learning-content-development-zf9vl8.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-ai-based-learning-content-development-3js2hn.pdf",
+            "image": "/uploads/certificates/en-ai-based-learning-content-development-6myrnc.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-ai-3fcc44.pdf",
+            "image": "/uploads/certificates/ko-ai-68vd5i.jpg"
           }
         }
       }
