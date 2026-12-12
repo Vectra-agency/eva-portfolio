@@ -1226,12 +1226,15 @@
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
       },
       {
-        "id": "cert-aytmzma",
+        "id": "cert-25apdu8",
         "title": {
           "ru": "Журналистское образование в эпоху искусственного интеллекта",
-          "en": "Journalism Education in the Age of Artificial Intelligence"
+          "en": "Journalism Education in the Age of Artificial Intelligence",
+          "ko": "인공지능 시대의 미디어 교육"
         },
         "issuer": {
+          "ko": "인천대학교",
+          "en": "Incheon National University",
           "ru": "Инчхонский национальный университет"
         },
         "date": "2026-12",
@@ -1240,16 +1243,12 @@
         "featured": false,
         "versions": {
           "en": {
-            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-qdgujk.pdf",
-            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-dkj4he.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-315g7n.pdf",
-            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-mumvjz.jpg"
+            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-i03yg3.pdf",
+            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-io8t0s.jpg"
           },
           "ko": {
-            "file": "/uploads/certificates/ko-gxfxuu.pdf",
-            "image": "/uploads/certificates/ko-c6wlns.jpg"
+            "file": "/uploads/certificates/ko-xgdgrt.pdf",
+            "image": "/uploads/certificates/ko-yvpgpr.jpg"
           }
         }
       }
