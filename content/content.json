@@ -794,24 +794,6 @@
         "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
       },
       {
-        "id": "cert-xo8duhi",
-        "title": {
-          "en": "MEDIASAFE Digital Security",
-          "ru": "MEDIASAFE: Цифровая безопасность",
-          "ko": "MEDIASAFE: 디지털 보안"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-3qgw2u.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-qdqv48.pdf"
-      },
-      {
         "id": "cert-bswanos",
         "title": {
           "ru": "Новостная журналистика: искусство повествования",
@@ -828,6 +810,24 @@
         "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
         "featured": false,
         "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+      },
+      {
+        "id": "cert-xo8duhi",
+        "title": {
+          "en": "MEDIASAFE Digital Security",
+          "ru": "MEDIASAFE: Цифровая безопасность",
+          "ko": "MEDIASAFE: 디지털 보안"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-3qgw2u.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-qdqv48.pdf"
       },
       {
         "id": "cert-intercultural",
@@ -974,6 +974,24 @@
         "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
       },
       {
+        "id": "cert-3ijgxuh",
+        "title": {
+          "en": "Digital Investigation Techniques - Intermediate",
+          "ru": "Методы цифровых расследований - средний уровень",
+          "ko": "디지털 조사 기법 - 중급"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-1tmdz7.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-6082dd.pdf"
+      },
+      {
         "id": "cert-0pmaya7",
         "title": {
           "en": "Discover the Verification Plugin",
@@ -1028,6 +1046,42 @@
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
       },
       {
+        "id": "cert-rk5l6vr",
+        "title": {
+          "en": "Tackling disinformation during elections - Part 3",
+          "ru": "Противодействие дезинформации во время выборов - часть 3",
+          "ko": "선거 기간 허위정보 대응 - 3부"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-2-fcbb3m.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-2-re84tf.pdf"
+      },
+      {
+        "id": "cert-ervsscm",
+        "title": {
+          "en": "Tackling disinformation during elections - Part 2",
+          "ru": "Противодействие дезинформации во время выборов - часть 2",
+          "ko": "선거 기간 허위정보 대응 - 2부"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-1-zb920l.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-1-3xvsdb.pdf"
+      },
+      {
         "id": "cert-xzc5n1w",
         "title": {
           "en": "Tackling disinformation during elections - Part 1",
@@ -1059,8 +1113,9 @@
         },
         "date": "2026-12",
         "theme": "journalism",
-        "image": "/uploads/certificates/certificate-vjfeoodxgj-zaq722.jpg",
-        "featured": false
+        "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-4-xboctx.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-4-b37ncf.pdf"
       },
       {
         "id": "cert-k8jf5eg",
