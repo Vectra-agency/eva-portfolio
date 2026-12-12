@@ -646,6 +646,12 @@
           "en": "Education & Teaching",
           "ko": "교육 및 교수법"
         }
+      },
+      {
+        "id": "theme-jo2kubf",
+        "label": {
+          "ru": "Цифровые и креативные технологии"
+        }
       }
     ],
     "items": [
@@ -1288,37 +1294,6 @@
         }
       },
       {
-        "id": "cert-g9c5ytg",
-        "title": {
-          "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
-          "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
-          "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
-        },
-        "issuer": {
-          "ru": "Университет Сонгюнгван",
-          "en": "Sungkyunkwan University",
-          "ko": "성균관대학교"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": null,
-        "featured": false,
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
-            "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--ogcj3c.pdf",
-            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--52iszf.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--09uk2w.pdf",
-            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--9gd08u.jpg"
-          }
-        }
-      },
-      {
         "id": "cert-blg8z5j",
         "title": {
           "ru": "Разработка учебного контента на основе ИИ",
@@ -1346,6 +1321,255 @@
           "ko": {
             "file": "/uploads/certificates/ko-ai-3fcc44.pdf",
             "image": "/uploads/certificates/ko-ai-68vd5i.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-2f90kyr",
+        "title": {
+          "ru": "Рынок и потребитель",
+          "en": "Market and Consumer",
+          "ko": "소비자와 시장"
+        },
+        "issuer": {
+          "en": "Seoul National University",
+          "ko": "서울대학교",
+          "ru": "Сеульский национальный университет"
+        },
+        "date": "2026-12",
+        "theme": "theme-mkm0kby",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-market-and-consumer-isl2yl.pdf",
+            "image": "/uploads/certificates/en-market-and-consumer-mpuab7.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-market-and-consumer-0e9imf.pdf",
+            "image": "/uploads/certificates/en-market-and-consumer-gd4eiq.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-jq124h.pdf",
+            "image": "/uploads/certificates/ko-fiaope.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-zvuvyjs",
+        "title": {
+          "ru": "Создание бизнеса на дизайнерских товарах с помощью генеративного ИИ",
+          "en": "Don't play, Let's start a business with design goods! feat.generative AI",
+          "ko": "놀면뭐하니, 디자인 굿즈로 창업해봐!(feat. 생성형AI)"
+        },
+        "issuer": {
+          "ko": "부산디지털대학교",
+          "en": "Busan Digital University",
+          "ru": "Пусанский цифровой университет"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-feat-ai-i0bu7c.pdf",
+            "image": "/uploads/certificates/ko-feat-ai-b0js77.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-uvpgmh.pdf",
+            "image": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-v70i5a.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-xxpk4s.pdf",
+            "image": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-bsalcq.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-oudpcea",
+        "title": {
+          "ru": "Корейский язык как мост в мир: начальный уровень I",
+          "en": "A bridge to the world: Korean Language for Beginners 1",
+          "ko": "세계로 통하는 한국어 : 초급Ⅰ"
+        },
+        "issuer": {
+          "ko": "성균관대학교",
+          "en": "Sungkyunkwan University",
+          "ru": "Университет Сонгюнгван"
+        },
+        "date": "2026-09",
+        "theme": "korean",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "en": {
+            "file": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-b3sy81.pdf",
+            "image": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-n2q4yg.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-ai-ojvu2m.pdf",
+            "image": "/uploads/certificates/ko-ai-259wr4.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-lbzrqa.pdf",
+            "image": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-gjtu4n.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-rnfg1th",
+        "title": {
+          "ko": "세계로 통하는 한국어 : 초급Ⅱ",
+          "ru": "Корейский язык как мост в мир: начальный уровень II",
+          "en": "A bridge to the world : Korean Language for Beginners 2"
+        },
+        "issuer": {
+          "ko": "성균관대학교",
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University"
+        },
+        "date": "2026-10",
+        "theme": "korean",
+        "image": null,
+        "featured": false,
+        "file": null,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-m66n8r.pdf",
+            "image": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-8yyqgc.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-rqq1c2.pdf",
+            "image": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-y04qnp.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-bcjurh.pdf",
+            "image": "/uploads/certificates/ko-qpmq48.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-9vdz1sb",
+        "title": {
+          "ko": "서울의 역사와 문화 공간",
+          "en": "The History and Cultural Space of Seoul",
+          "ru": "История и культурное пространство Сеула"
+        },
+        "issuer": {
+          "ko": "고려대학교",
+          "en": "Korea University",
+          "ru": "Университет Корё"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-5nrsez.pdf",
+            "image": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-sj4k1x.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-mdqjcx.pdf",
+            "image": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-smrz3x.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-3ayfny.pdf",
+            "image": "/uploads/certificates/ko-b16ed8.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-lbtnjm9",
+        "title": {
+          "ko": "한국 콘텐츠를 위한 배경지식",
+          "ru": "Энциклопедия базовых знаний о корейском контенте",
+          "en": "Background Knowledge Encyclopedia for Korean Content"
+        },
+        "issuer": {
+          "ko": "고려대학교",
+          "en": "Korea University",
+          "ru": "Университет Корё"
+        },
+        "date": "2026-11",
+        "theme": "relations",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--123i00.pdf",
+            "image": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--gjypla.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--ct8jn8.pdf",
+            "image": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--vcoiu2.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-atavg0.pdf",
+            "image": "/uploads/certificates/ko-2zhiyj.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-5tpyh4z",
+        "title": {
+          "ru": "Современная корейская философия через творчество Хан Ган: перевод, повествование и идентичность",
+          "ko": "한국 현대철학: 한강으로 철학하기",
+          "en": "Contemporary Korean Philosophy Philosophizing through Han Kang - Translation, Narrative, and the Self"
+        },
+        "issuer": {
+          "ko": "성균관대학교",
+          "en": "Sungkyunkwan University",
+          "ru": "Университет Сонгюнгван"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ru": {
+            "file": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-pa1w85.pdf",
+            "image": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-6lndwo.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-6eirp1.pdf",
+            "image": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-eqzhts.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-contemporary-korean-philosophy-philosophizing-9lsjg2.pdf",
+            "image": "/uploads/certificates/ko-contemporary-korean-philosophy-philosophizing-1roqjz.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-g9c5ytg",
+        "title": {
+          "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
+          "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
+          "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University",
+          "ko": "성균관대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
+            "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--ogcj3c.pdf",
+            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--52iszf.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--09uk2w.pdf",
+            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--9gd08u.jpg"
           }
         }
       }
