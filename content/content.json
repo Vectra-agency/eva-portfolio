@@ -1224,6 +1224,34 @@
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-996ud0.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
+      },
+      {
+        "id": "cert-aytmzma",
+        "title": {
+          "ru": "Журналистское образование в эпоху искусственного интеллекта",
+          "en": "Journalism Education in the Age of Artificial Intelligence"
+        },
+        "issuer": {
+          "ru": "Инчхонский национальный университет"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": null,
+        "featured": false,
+        "versions": {
+          "en": {
+            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-qdgujk.pdf",
+            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-dkj4he.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-315g7n.pdf",
+            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-mumvjz.jpg"
+          },
+          "ko": {
+            "file": "/uploads/certificates/ko-gxfxuu.pdf",
+            "image": "/uploads/certificates/ko-c6wlns.jpg"
+          }
+        }
       }
     ]
   },
