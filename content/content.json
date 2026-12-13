@@ -1650,6 +1650,21 @@
       "featured": false
     },
     {
+      "id": "ach-ovqof09",
+      "title": {
+        "ru": "3-е место в DevRel Hack 2.0",
+        "en": "3rd Place in DevRel Hack 2.0",
+        "ko": "DevRel Hack 2.0 해커톤 3위"
+      },
+      "description": {
+        "ru": "Дизайнер и аналитик проекта по разработке CRM-системы для работы с участниками IT-сообщества компании.",
+        "en": "Designer and analyst on a project to develop a CRM system for managing a company's IT community.",
+        "ko": "기업의 IT 커뮤니티 구성원 관리를 위한 CRM 시스템 개발 프로젝트에 디자이너 및 분석가로 참여."
+      },
+      "year": "2023",
+      "featured": false
+    },
+    {
       "id": "ach-ivp64r0",
       "title": {
         "ru": "Очные курсы: Традиционная корейская живопись минхва",
