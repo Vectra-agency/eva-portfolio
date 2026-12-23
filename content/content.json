@@ -108,7 +108,7 @@
         "ko": "추천서 및 증빙 자료"
       },
       "nav": {},
-      "hidden": true
+      "hidden": false
     },
     "contacts": {
       "title": {
@@ -1877,18 +1877,18 @@
   ],
   "recommendations": [
     {
-      "id": "rec-docs",
+      "id": "rec-bx9tlcu",
       "title": {
-        "ru": "Профессиональные документы",
-        "en": "Professional documents",
-        "ko": "전문 증빙 자료"
+        "ru": "Сертификат профессиональной деятельности KANTORE",
+        "en": "KANTORE Supporters Certificate",
+        "ko": "KANTORE 서포터즈 활동 증명서"
       },
       "description": {
-        "ru": "Редакционные подтверждения и рекомендательные письма по мере получения",
-        "en": "Editorial confirmations and letters of recommendation, added as they are received",
-        "ko": "편집부 확인서 및 추천서 (수령 시 순차 추가)"
+        "ru": "Подтверждение деятельности в русскоязычной редакции KANTORE: написание авторских статей о корейских трендах, перевод и редактура материалов.",
+        "en": "Recognition of editorial contributions to KANTORE’s Russian-language edition, including original articles on Korean trends, translation and editing.",
+        "ko": "KANTORE 러시아어 편집부 활동 증명서. 한국 트렌드 소개 기사 작성, 기사 번역 및 검수 활동."
       },
-      "file": null,
+      "file": "/uploads/files/file-lo84oa.png",
       "url": ""
     }
   ],
