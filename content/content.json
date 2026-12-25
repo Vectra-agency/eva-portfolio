@@ -180,8 +180,8 @@
       },
       "description": {
         "ru": "Написание, перевод и редактирование статей о Южной Корее, фактчекинг, разработка визуального контента для сайта и социальных сетей.",
-        "ko": "한국 관련 기사 작성 및 편집, 사실 검증, 웹사이트 및 소셜 미디어용 시각 콘텐츠 제작.",
-        "en": "Writing and editing articles about South Korea, fact-checking, and creating visual content for websites and social media."
+        "ko": "한국 관련 기사 작성, 번역 및 편집, 사실 검증, 웹사이트 및 소셜 미디어용 시각 콘텐츠 제작.",
+        "en": "Writing, translating and editing articles about South Korea, fact-checking, and creating visual content for websites and social media."
       }
     },
     {
@@ -569,7 +569,7 @@
       "title": {
         "ru": "Основное образование",
         "en": "Core Education",
-        "ko": "학위 과정"
+        "ko": "직업 전문 교육"
       },
       "place": {
         "ru": "Среднее профессиональное образование в области полиграфии",
@@ -650,7 +650,9 @@
       {
         "id": "theme-jo2kubf",
         "label": {
-          "ru": "Цифровые и креативные технологии"
+          "ru": "Цифровые и креативные технологии",
+          "en": "Digital & Creative Technologies",
+          "ko": "디지털 및 창의 기술"
         }
       }
     ],
@@ -1881,9 +1883,9 @@
           "ko": "왕조와 제국의 예술"
         },
         "issuer": {
-          "ru": "K-MOOC",
-          "en": "K-MOOC",
-          "ko": "K-MOOC"
+          "ru": "Университет Сунсиль",
+          "en": "Soongsil University",
+          "ko": "숭실대학교"
         },
         "date": "2026-12",
         "theme": "theme-1dw80pd",
