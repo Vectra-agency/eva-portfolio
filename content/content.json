@@ -1572,6 +1572,370 @@
             "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--9gd08u.jpg"
           }
         }
+      },
+      {
+        "id": "cert-t55ut96",
+        "title": {
+          "ru": "Методы цифровых расследований - продвинутый уровень",
+          "en": "Digital Investigation Techniques - Advanced",
+          "ko": "디지털 조사 기법 - 고급"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-4-fk615i.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-4-coohzb.pdf"
+      },
+      {
+        "id": "cert-sxyxhx3",
+        "title": {
+          "ru": "Проверка утверждений о климате",
+          "en": "Verifying climate claims",
+          "ko": "기후 관련 주장 검증"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-0-4e4avp.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-0-quhtis.pdf"
+      },
+      {
+        "id": "cert-5yxfa49",
+        "title": {
+          "ru": "Использование карт и решение сложных задач геолокации",
+          "en": "Use different mapping tools and learn how to tackle advanced geolocation challenges",
+          "ko": "다양한 지도 도구 활용 및 고급 위치 확인 기법"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-1-pxrza7.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-1-4qve48.pdf"
+      },
+      {
+        "id": "cert-gpearp4",
+        "title": {
+          "ru": "Поиск очевидцев срочных новостных событий, получение и проверка изображений",
+          "en": "Find witnesses to breaking news events and obtain, check and vet images",
+          "ko": "속보 사건의 목격자 찾기 및 이미지 확보·검증"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-2-55bclu.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-2-hx2ocn.pdf"
+      },
+      {
+        "id": "cert-v9dpbr9",
+        "title": {
+          "ru": "Поиск надёжных источников по вопросам здоровья и оценка исследований",
+          "en": "Identify trustworthy sources on health topics and evaluate studies",
+          "ko": "건강 관련 신뢰할 수 있는 정보원 파악 및 연구 평가"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-3-hldm2p.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-3-w815au.pdf"
+      },
+      {
+        "id": "cert-zjuuakr",
+        "title": {
+          "ru": "Исследование медиааудитории",
+          "en": "Media Audience Research",
+          "ko": "미디어 수용자 조사"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-5-sg5ivp.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-5-haw0il.pdf"
+      },
+      {
+        "id": "cert-iipgb6w",
+        "title": {
+          "ru": "Теория преподавания корейской грамматики для преподавателей корейского языка",
+          "en": "Korean Grammar Education Theory for Korean Language Educators",
+          "ko": "한국어 교육자를 위한 한국어 문법교육론"
+        },
+        "issuer": {
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-xgi9nfn",
+        "image": "/uploads/certificates/cert-7-fmvwrn.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-7-4iwx22.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-6-5kdi9f.pdf",
+            "image": "/uploads/certificates/cert-6-vrczdt.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-7-jxcl71.pdf",
+            "image": "/uploads/certificates/cert-7-i0la6x.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-7-sm93rp.pdf",
+            "image": "/uploads/certificates/cert-7-zb5550.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-2hcbbzv",
+        "title": {
+          "ru": "Корейская культура через корейский танец I: от истоков до K-pop",
+          "en": "Reading Korean Culture through Korean Dance 1 (From the origins of Korean dance to K-pop)",
+          "ko": "한국춤을 통한 한국문화 읽기Ⅰ(기원부터 K-POP까지)"
+        },
+        "issuer": {
+          "ru": "Университет Чунан",
+          "en": "Chung-Ang University",
+          "ko": "중앙대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/cert-34-4o5zvj.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-34-mkstjy.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-11-5h1sch.pdf",
+            "image": "/uploads/certificates/cert-11-epy30n.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-34-qhtr9z.pdf",
+            "image": "/uploads/certificates/cert-34-tqpeyn.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-34-gkrr9n.pdf",
+            "image": "/uploads/certificates/cert-34-wq68i6.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-tzvbmy0",
+        "title": {
+          "ru": "Создание дизайнерского контента с помощью генеративного ИИ",
+          "en": "Create design content with generative AI",
+          "ko": "AI 기반의 디자인 콘텐츠 제작"
+        },
+        "issuer": {
+          "ru": "Пусанский цифровой университет",
+          "en": "Busan Digital University",
+          "ko": "부산디지털대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/cert-31-3vyovm.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-31-tkv3oi.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-14-mhqfa9.pdf",
+            "image": "/uploads/certificates/cert-14-un0ync.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-31-ejb11l.pdf",
+            "image": "/uploads/certificates/cert-31-90fjy3.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-31-0j1ida.pdf",
+            "image": "/uploads/certificates/cert-31-9torrv.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-cjva8fc",
+        "title": {
+          "ru": "Концептуальный дизайн игр",
+          "en": "Game concept design",
+          "ko": "게임컨셉디자인"
+        },
+        "issuer": {
+          "ru": "Университет Кемён",
+          "en": "Keimyung University",
+          "ko": "계명대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/cert-30-9e8by0.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-30-n3yyy0.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-15-dzckkw.pdf",
+            "image": "/uploads/certificates/cert-15-hsht0o.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-30-ew8vxl.pdf",
+            "image": "/uploads/certificates/cert-30-gfx32p.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-30-ryqqaa.pdf",
+            "image": "/uploads/certificates/cert-30-edxkpd.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-5ojlxu9",
+        "title": {
+          "ru": "Привлекательность корейского культурного контента через дизайн",
+          "en": "The Appeal of K-Cultural Content, with Design",
+          "ko": "K-문화콘텐츠의 매력, with 디자인"
+        },
+        "issuer": {
+          "ru": "Университет Чосон",
+          "en": "Chosun University",
+          "ko": "조선대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/cert-23-cmeyph.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-23-soy74e.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-22-0yjqgk.pdf",
+            "image": "/uploads/certificates/cert-22-rd3v6k.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-23-283e5a.pdf",
+            "image": "/uploads/certificates/cert-23-5f7e8m.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-23-287zod.pdf",
+            "image": "/uploads/certificates/cert-23-hguokj.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-mta3kb8",
+        "title": {
+          "ru": "Культурное наследие Кореи в списке ЮНЕСКО",
+          "en": "UNESCO Cultural Heritage of Korea",
+          "ko": "한국의 유네스코 등재 문화유산"
+        },
+        "issuer": {
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/cert-24-khi38r.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-24-xljyug.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-21-1m27xi.pdf",
+            "image": "/uploads/certificates/cert-21-e868e1.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-24-oooqsj.pdf",
+            "image": "/uploads/certificates/cert-24-edwmh2.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-24-yiw2nm.pdf",
+            "image": "/uploads/certificates/cert-24-wms9es.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-8c8dud4",
+        "title": {
+          "ru": "Искусство династии и империи",
+          "en": "Arts of the Dynasty and Empire",
+          "ko": "왕조와 제국의 예술"
+        },
+        "issuer": {
+          "ru": "K-MOOC",
+          "en": "K-MOOC",
+          "ko": "K-MOOC"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/cert-37-lgvrot.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-37-7oze2c.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-38-03s96l.pdf",
+            "image": "/uploads/certificates/cert-38-fixzkw.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-37-5nqffd.pdf",
+            "image": "/uploads/certificates/cert-37-xkhav8.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-37-c1k30v.pdf",
+            "image": "/uploads/certificates/cert-37-drvbbk.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-prk78eq",
+        "title": {
+          "ru": "Корейская эстетика в современном искусстве",
+          "en": "Korean Aesthetics in Contemporary Art",
+          "ko": "현대예술과 한국미학"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University",
+          "ko": "성균관대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/cert-26-eor6je.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-26-ds1j85.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-19-q47wma.pdf",
+            "image": "/uploads/certificates/cert-19-y7osrh.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-26-7kcait.pdf",
+            "image": "/uploads/certificates/cert-26-qbqxy1.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-26-na2oub.pdf",
+            "image": "/uploads/certificates/cert-26-1it5vj.jpg"
+          }
+        }
       }
     ]
   },
