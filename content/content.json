@@ -2296,6 +2296,33 @@
           "url": ""
         }
       }
+    },
+    {
+      "id": "dl-kkqsagn",
+      "title": {
+        "en": "Resume - Journalist & Overseas Correspondent",
+        "ru": "Резюме - журналист и зарубежный корреспондент",
+        "ko": "이력서 - 기자 및 해외통신원"
+      },
+      "format": "DOCX",
+      "kind": "file",
+      "file": null,
+      "url": "",
+      "featured": true,
+      "versions": {
+        "ru": {
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ru-ivibkb.docx",
+          "url": ""
+        },
+        "en": {
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-en-gxd83d.docx",
+          "url": ""
+        },
+        "ko": {
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-hke7vq.docx",
+          "url": ""
+        }
+      }
     }
   ],
   "footer": {
