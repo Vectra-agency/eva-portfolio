@@ -2265,34 +2265,6 @@
   },
   "achievements": [
     {
-      "id": "ach-awards",
-      "title": {
-        "ru": "Награда международного литературного конкурса Университета Ёнсе.",
-        "en": "Award at Yonsei University’s International Writing Contest",
-        "ko": "연세국제창작공모전 수상"
-      },
-      "description": {
-        "ru": "The 2nd Yonsei International Writing Contest, международная категория литературных рецензий. Рецензия на роман Хан Ган «Уроки греческого».",
-        "en": "The 2nd Yonsei International Writing Contest, International Book Review Category. Review of Han Kang’s novel Greek Lessons.",
-        "ko": "제2회 연세국제창작공모전 해외 서평 부문. 한강 작가의 소설 『희랍어 시간』에 대한 서평."
-      },
-      "year": "2026"
-    },
-    {
-      "id": "ach-trip",
-      "title": {
-        "ru": "Награда международного конкурса Talk Talk Korea",
-        "en": "Award at the Talk Talk Korea International Contest",
-        "ko": "국제 콘텐츠 공모전 ‘토크토크 코리아’ 수상"
-      },
-      "description": {
-        "ru": "Конкурс Министерства культуры, спорта и туризма Республики Корея, 124 награждённые работы из 55 250 заявок из 75 стран.",
-        "en": "International contest organized by the Ministry of Culture, Sports and Tourism of the Republic of Korea. A total of 124 winning entries selected from 55,250 submissions across 75 countries.",
-        "ko": "대한민국 문화체육관광부 주최 국제 공모전. 전 세계 75개국에서 접수된 55,250편의 작품 중 124편이 수상작으로 선정됨."
-      },
-      "year": "2026"
-    },
-    {
       "id": "ach-projects",
       "title": {
         "ru": "Фестиваль азиатской культуры «КОИ Азия»",
@@ -2563,7 +2535,51 @@
       "featured": false
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "id": "ach-trip",
+      "title": {
+        "ru": "Talk Talk Korea 2026: приз за участие (Participation Award)",
+        "en": "Talk Talk Korea 2026: Participation Award",
+        "ko": "토크토크 코리아 2026 참가상"
+      },
+      "description": {
+        "ru": "Международный конкурс Министерства культуры, спорта и туризма Республики Корея. Награда в категории Photo Book (фотокнига); 124 работы удостоены наград из 55 250 заявок из 75 стран.",
+        "en": "Photo Book category of the international content contest hosted by the Ministry of Culture, Sports and Tourism of the Republic of Korea. 124 winning entries selected from 55,250 submissions across 75 countries.",
+        "ko": "대한민국 문화체육관광부 주최 국제 콘텐츠 공모전 포토북 부문 수상. 전 세계 75개국에서 접수된 55,250편 중 124편이 수상작으로 선정됨."
+      },
+      "year": "2026"
+    },
+    {
+      "id": "ach-awards",
+      "title": {
+        "ru": "Поощрительная премия II Международного творческого конкурса Университета Ёнсе",
+        "en": "Encouragement Award, The 2nd Yonsei International Writing Contest",
+        "ko": "제2회 연세 국제 창작 공모전 장려상"
+      },
+      "description": {
+        "ru": "The 2nd Yonsei International Writing Contest, зарубежная категория литературных рецензий (Book Review). Рецензия на роман Хан Ган «Уроки греческого».",
+        "en": "Overseas Book Review category. Awarded for a review of Han Kang’s novel Greek Lessons.",
+        "ko": "해외 북리뷰 부문. 한강 작가의 소설 『희랍어 시간』에 대한 서평으로 수상."
+      },
+      "year": "2026"
+    },
+    {
+      "id": "award-uwc4ps2",
+      "title": {
+        "ru": "1-е место в кулинарном конкурсе «Твой рамён - твои правила»",
+        "en": "1st Place, “Your Ramyeon, Your Rules” Cooking Contest",
+        "ko": "라면 요리 경연대회 ‘나만의 라면, 나만의 규칙’ 1위"
+      },
+      "description": {
+        "ru": "Гастрономический онлайн-конкурс авторских рецептов рамёна Института короля Седжона в Санкт-Петербурге при поддержке «Доширак» (Doshirak).",
+        "en": "Online recipe competition (“Твой рамён - твои правила”) hosted by the King Sejong Institute in Saint Petersburg with the support of Doshirak.",
+        "ko": "상트페테르부르크 세종학당이 주최하고 도시락(Doshirak)이 후원한 온라인 라면 레시피 공모전(러시아어 명칭: «Твой рамён - твои правила»)."
+      },
+      "year": "2026",
+      "featured": true
+    }
+  ],
   "recommendations": [
     {
       "id": "rec-bx9tlcu",
