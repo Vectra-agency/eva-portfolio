@@ -16,6 +16,14 @@ const CONTACT_LABELS: Record<string, string> = {
 
 /* Settings dialogs for things that are not plain text (dates, links, files…). */
 
+/** The article as a file in each language, next to (or instead of) its link. */
+const articleFiles: FieldSpec = {
+  type: "localeFiles",
+  key: "files",
+  label: "Файл статьи (по языкам)",
+  hint: "DOCX или PDF до 4 МБ. На карточке появится кнопка скачивания для каждого языка, у которого есть файл.",
+};
+
 export const publicationSettings = (path: Path): SettingsSpec => ({
   title: "Публикация",
   path,
@@ -42,6 +50,25 @@ export const publicationSettings = (path: Path): SettingsSpec => ({
       hint: "Необязательно. Например, обложка с корейским текстом для KO: посетители на этом языке увидят её вместо основной.",
     },
     { type: "links", key: "links", label: "Ссылки на оригинал (по языкам)" },
+    articleFiles,
+  ],
+});
+
+export const caseSettings = (path: Path): SettingsSpec => ({
+  title: "Кейс",
+  path,
+  fields: (): FieldSpec[] => [
+    { type: "month", key: "date", label: "Дата" },
+    {
+      type: "image",
+      key: "cover",
+      label: "Основная обложка",
+      kind: "covers",
+      hint: "Необязательно. Её видят на всех языках, у которых нет своей обложки.",
+    },
+    { type: "versions", key: "versions", of: "cover", label: "Своя обложка для языка" },
+    { type: "links", key: "links", label: "Ссылки на материал (по языкам)" },
+    articleFiles,
   ],
 });
 

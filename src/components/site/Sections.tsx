@@ -19,10 +19,14 @@ import {
 import type {
   Achievement,
   ArchiveSection,
+  CaseStudy,
   Content,
   DownloadItem,
   EducationItem,
   ExperienceItem,
+  L,
+  Locale,
+  LocaleFiles,
   Path,
   Publication,
 } from "@/lib/types";
@@ -30,6 +34,8 @@ import { AddButton, ItemTools, LocalizedImage, Raw, T } from "@/components/edit/
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import {
   ArrowUpRightIcon,
+  AwardIcon,
+  BriefcaseIcon,
   CheckFileIcon,
   ChevronIcon,
   DownloadIcon,
@@ -42,7 +48,7 @@ import {
 } from "./Icons";
 import { Section } from "./Section";
 import { useSite } from "./SiteContext";
-import { contactSettings, downloadSettings, publicationSettings, recommendationSettings } from "./specs";
+import { caseSettings, contactSettings, downloadSettings, publicationSettings, recommendationSettings } from "./specs";
 
 const style = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
@@ -71,7 +77,7 @@ export function ArchiveLink({ page, label }: { page: Exclude<SitePage, "home">; 
 
 /** The name of a section's own page, for the editor's hints. */
 export function archiveName(content: Content, section: ArchiveSection): string {
-  return t(content.ui[`${section}Title`], "ru") || t(content.sections[section].title, "ru");
+  return t(content.ui[`${section}Title`], "ru") || t(content.sections[section]?.title, "ru");
 }
 
 /**
@@ -84,7 +90,7 @@ function useFeatured<X extends { featured?: boolean }>(list: X[], all: boolean, 
   const items = list.map((x, index) => ({ x, index })).filter(({ x }) => (all || onHome(x)) && shown(x));
   return {
     items,
-    /** For ↑ ↓: they step over the items this page doesn't show. */
+    /** For the arrow keys on the drag handle: they step over the items this page doesn't show. */
     order: items.map((i) => i.index),
     /** The section's page has more than the home page. */
     more: !all && list.some((x) => !onHome(x) && shown(x)),
@@ -98,7 +104,7 @@ function MoreLink({ section, more }: { section: ArchiveSection; more: boolean })
   return <ArchiveLink page={section} label={["ui", `${section}Link`]} />;
 }
 
-/** The editor's tools of a featured item: ↑ ↓, "take off the home page / bring back", ⚙, ✕. */
+/** The editor's tools of a featured item: the drag handle, "take off the home page / bring back", ⚙, ✕. */
 function FeaturedTools({
   section,
   listPath,
@@ -107,6 +113,7 @@ function FeaturedTools({
   length,
   order,
   settings,
+  transfer,
   what,
 }: {
   section: ArchiveSection;
@@ -116,6 +123,7 @@ function FeaturedTools({
   length: number;
   order: number[];
   settings?: Parameters<typeof ItemTools>[0]["settings"];
+  transfer?: Parameters<typeof ItemTools>[0]["transfer"];
   what: string;
 }) {
   const { content } = useSite();
@@ -127,6 +135,7 @@ function FeaturedTools({
       order={order}
       archive={{ featured: onHome(item), page: archiveName(content, section) }}
       settings={settings}
+      transfer={transfer}
       what={what}
     />
   );
@@ -257,24 +266,7 @@ function PublicationCard({
           )}
         </h3>
         <T path={[...base, "description"]} as="p" className="pub__desc" multiline placeholder="Краткое описание" />
-        {links.length > 0 && (
-          <div className="pub__langs">
-            {links.map((l) => (
-              <a
-                key={l}
-                href={p.links[l]}
-                target="_blank"
-                rel="noopener noreferrer"
-                hrefLang={l}
-                className={`chip${l === locale ? " is-current" : ""}`}
-                onClick={(e) => edit && e.preventDefault()}
-              >
-                {LOCALE_LABELS[l]} <ArrowUpRightIcon />
-              </a>
-            ))}
-          </div>
-        )}
-        {edit && links.length === 0 && <span className="ed-hint">Добавьте ссылки в ⚙ настройках</span>}
+        <MaterialLinks links={p.links} files={p.files} title={p.title} />
         {(edit && !onHome(p)) || ownCovers.length > 0 ? (
           <span className="pub__badges">
             <OffHomeBadge item={p} />
@@ -407,6 +399,185 @@ export function Publications({ number }: { number: string }) {
   );
 }
 
+/**
+ * Under a publication or a case: its link in each language (↗) and its file in each language (↓,
+ * e.g. the article as DOCX), the visitor's language highlighted.
+ */
+function MaterialLinks({ links, files, title }: { links?: Partial<Record<Locale, string>>; files?: LocaleFiles; title: L }) {
+  const { content, locale, edit, asset } = useSite();
+  const withLink = LOCALES.filter((l) => links?.[l]);
+  const withFile = LOCALES.filter((l) => files?.[l]);
+  if (withLink.length === 0 && withFile.length === 0) {
+    return edit ? <span className="ed-hint">Добавьте ссылки или файлы в ⚙ настройках</span> : null;
+  }
+  const off = (e: React.MouseEvent) => edit && e.preventDefault();
+  return (
+    <div className="pub__langs">
+      {withLink.map((l) => (
+        <a
+          key={l}
+          href={links![l]}
+          target="_blank"
+          rel="noopener noreferrer"
+          hrefLang={l}
+          className={`chip${l === locale ? " is-current" : ""}`}
+          onClick={off}
+        >
+          {LOCALE_LABELS[l]} <ArrowUpRightIcon />
+        </a>
+      ))}
+      {withFile.map((l) => {
+        const file = files![l]!;
+        const ext = (file.split(".").pop() ?? "").toLowerCase();
+        return (
+          <a
+            key={`file-${l}`}
+            href={asset(file)}
+            download={`${t(title, l) || "article"}.${ext}`}
+            hrefLang={l}
+            className={`chip chip--file${l === locale ? " is-current" : ""}`}
+            title={`${t(content.ui.download, locale)} ${ext.toUpperCase()}`}
+            onClick={off}
+          >
+            {LOCALE_LABELS[l]} <span className="chip__ext">{ext.toUpperCase()}</span> <DownloadIcon />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ───────────────────────── Case studies ───────────────────────── */
+
+/** The parts of a case, with their heading (an interface string) and the editor's prompt. */
+const CASE_PARTS = [
+  ["task", "caseTask", "Задача: что нужно было сделать и для кого"],
+  ["research", "caseResearch", "Исследование: как изучали тему"],
+  ["sources", "caseSources", "Источники: люди, документы, данные"],
+  ["contribution", "caseContribution", "Личный вклад: что сделали именно вы"],
+  ["result", "caseResult", "Результат: что получилось, отклик, цифры"],
+] as const;
+
+export function newCase(featured: boolean): CaseStudy {
+  return {
+    id: uid("case"),
+    title: {},
+    outlet: {},
+    date: new Date().toISOString().slice(0, 7),
+    summary: {},
+    task: {},
+    research: {},
+    sources: {},
+    contribution: {},
+    result: {},
+    cover: null,
+    links: {},
+    featured,
+  };
+}
+
+function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; order: number[]; style?: React.CSSProperties }) {
+  const { content, locale, edit } = useSite();
+  const base = ["cases", index];
+  const cover = coverFor(c, locale);
+  const primary = c.links?.[locale] || Object.values(c.links ?? {}).find(Boolean) || "";
+  const parts = CASE_PARTS.filter(([key]) => edit || t(c[key], locale));
+  const ownCovers = edit ? LOCALES.filter((l) => hasCover(c.versions?.[l])) : [];
+
+  return (
+    <article className={`case${edit ? " ed-item" : ""}${!edit && !cover.cover ? " case--text" : ""}`} data-reveal style={s}>
+      {(edit || cover.cover) && (
+        <LocalizedImage
+          base={base}
+          field="cover"
+          kind="covers"
+          shown={{ src: cover.cover, lang: cover.lang }}
+          alt=""
+          className="case__cover"
+          empty={
+            <div className="case__cover-empty">
+              <BriefcaseIcon />
+            </div>
+          }
+        />
+      )}
+      <div className="case__body">
+        <p className="case__meta">
+          <T path={[...base, "outlet"]} placeholder="Где опубликовано или для кого" />
+          {c.date && <span>{formatMonth(c.date, locale)}</span>}
+        </p>
+        <h3 className="case__title">
+          {edit || !primary ? (
+            <T path={[...base, "title"]} placeholder="Название кейса" />
+          ) : (
+            <a href={primary} target="_blank" rel="noopener noreferrer" className="case__link">
+              {t(c.title, locale)}
+            </a>
+          )}
+        </h3>
+        <T path={[...base, "summary"]} as="p" className="case__summary" multiline placeholder="Коротко: о чём кейс" />
+        {parts.length > 0 && (
+          <dl className="case__parts">
+            {parts.map(([key, label, prompt]) => (
+              <div key={key} className="case__part">
+                <T path={["ui", label]} as="dt" className="case__label" />
+                <T path={[...base, key]} as="dd" className="case__text" multiline placeholder={prompt} />
+              </div>
+            ))}
+          </dl>
+        )}
+        <MaterialLinks links={c.links} files={c.files} title={c.title} />
+        {(edit && !onHome(c)) || ownCovers.length > 0 ? (
+          <span className="pub__badges">
+            <OffHomeBadge item={c} />
+            {ownCovers.length > 0 && (
+              <span className="ed-badge" title="У этих языков своя обложка">
+                свои обложки: {ownCovers.map((l) => l.toUpperCase()).join(" · ")}
+              </span>
+            )}
+          </span>
+        ) : null}
+      </div>
+      <FeaturedTools
+        section="cases"
+        listPath={["cases"]}
+        item={c}
+        index={index}
+        length={(content.cases ?? []).length}
+        order={order}
+        settings={caseSettings(base)}
+        what="кейс"
+      />
+    </article>
+  );
+}
+
+export function CaseList({ all = false }: { all?: boolean }) {
+  const { content, locale, edit } = useSite();
+  const list = content.cases ?? [];
+  const { items, order, more } = useFeatured(list, all, (c) => !!t(c.title, locale));
+  return (
+    <>
+      <div className="cases">
+        {items.map(({ x, index }, i) => (
+          <CaseCard key={x.id} c={x} index={index} order={order} style={style(i)} />
+        ))}
+      </div>
+      <EmptyNote show={all && items.length === 0} />
+      <AddButton label="Кейс" onClick={() => edit?.listAdd(["cases"], newCase(!all))} />
+      {!all && <MoreLink section="cases" more={more} />}
+    </>
+  );
+}
+
+export function Cases({ number }: { number: string }) {
+  return (
+    <Section id="cases" number={number}>
+      <CaseList />
+    </Section>
+  );
+}
+
 /* ───────────────────────── 04 Education + certificates ───────────────────────── */
 
 export function EducationList({ all = false }: { all?: boolean }) {
@@ -479,28 +650,63 @@ export function Education({ number }: { number: string }) {
   );
 }
 
-/* ───────────────────────── 05 Achievements ───────────────────────── */
+/* ───────────────────────── 05 Achievements, 06 Awards ───────────────────────── */
 
-export function newAchievement(featured: boolean): Achievement {
-  return { id: uid("ach"), title: {}, description: {}, year: "", featured };
+/** Achievements and awards are lists of the same records; an item can be moved from one to the other. */
+type RecordSection = "achievements" | "awards";
+
+const RECORDS: Record<
+  RecordSection,
+  { icon: () => React.ReactNode; placeholder: string; add: string; what: string; other: RecordSection; to: string }
+> = {
+  achievements: {
+    icon: () => <TrophyIcon />,
+    placeholder: "Достижение",
+    add: "Достижение",
+    what: "достижение",
+    other: "awards",
+    to: "Награды",
+  },
+  awards: {
+    icon: () => <AwardIcon />,
+    placeholder: "Награда",
+    add: "Награда",
+    what: "награду",
+    other: "achievements",
+    to: "Достижения",
+  },
+};
+
+export function newRecord(prefix: string, featured: boolean): Achievement {
+  return { id: uid(prefix), title: {}, description: {}, year: "", featured };
 }
 
-export function AchievementList({ all = false }: { all?: boolean }) {
+export function RecordList({ section, all = false }: { section: RecordSection; all?: boolean }) {
   const { content, locale, edit } = useSite();
-  const list = content.achievements;
+  const list: Achievement[] = content[section] ?? [];
+  const spec = RECORDS[section];
   const { items, order, more } = useFeatured(list, all, (a) => !!t(a.title, locale));
+
+  const transfer = (x: Achievement, index: number) => ({
+    title: `Перенести в раздел «${spec.to}»`,
+    run: () => {
+      if (!edit) return;
+      edit.listRemove([section], index);
+      edit.listAdd([spec.other], x, 0);
+      edit.notify(`Перенесено в раздел «${spec.to}» — в начало списка`);
+    },
+  });
+
   return (
     <>
       <ul className="rows rows--large">
         {items.map(({ x, index }, i) => (
           <li key={x.id} className={`row${edit ? " ed-item" : ""}`} data-reveal style={style(i)}>
-            <span className="row__icon">
-              <TrophyIcon />
-            </span>
+            <span className="row__icon">{spec.icon()}</span>
             <div className="row__main">
-              <T path={["achievements", index, "title"]} as="h3" className="row__title" placeholder="Достижение" />
+              <T path={[section, index, "title"]} as="h3" className="row__title" placeholder={spec.placeholder} />
               <T
-                path={["achievements", index, "description"]}
+                path={[section, index, "description"]}
                 as="p"
                 className="row__sub"
                 multiline
@@ -508,22 +714,26 @@ export function AchievementList({ all = false }: { all?: boolean }) {
               />
               <OffHomeBadge item={x} />
             </div>
-            <Raw path={["achievements", index, "year"]} className="row__aside" placeholder="Год" />
+            <Raw path={[section, index, "year"]} className="row__aside" placeholder="Год" />
             <FeaturedTools
-              section="achievements"
-              listPath={["achievements"]}
+              section={section}
+              listPath={[section]}
               item={x}
               index={index}
               length={list.length}
               order={order}
-              what="достижение"
+              transfer={transfer(x, index)}
+              what={spec.what}
             />
           </li>
         ))}
       </ul>
       <EmptyNote show={all && items.length === 0} />
-      <AddButton label="Достижение" onClick={() => edit?.listAdd(["achievements"], newAchievement(!all))} />
-      {!all && <MoreLink section="achievements" more={more} />}
+      <AddButton
+        label={spec.add}
+        onClick={() => edit?.listAdd([section], newRecord(section === "awards" ? "award" : "ach", !all))}
+      />
+      {!all && <MoreLink section={section} more={more} />}
     </>
   );
 }
@@ -531,12 +741,20 @@ export function AchievementList({ all = false }: { all?: boolean }) {
 export function Achievements({ number }: { number: string }) {
   return (
     <Section id="achievements" number={number}>
-      <AchievementList />
+      <RecordList section="achievements" />
     </Section>
   );
 }
 
-/* ───────────────────────── 06 Recommendations ───────────────────────── */
+export function Awards({ number }: { number: string }) {
+  return (
+    <Section id="awards" number={number}>
+      <RecordList section="awards" />
+    </Section>
+  );
+}
+
+/* ───────────────────────── 07 Recommendations ───────────────────────── */
 
 export function Recommendations({ number }: { number: string }) {
   const { content, locale, edit, asset } = useSite();
@@ -587,7 +805,7 @@ export function Recommendations({ number }: { number: string }) {
   );
 }
 
-/* ───────────────────────── 07 Contacts ───────────────────────── */
+/* ───────────────────────── 08 Contacts ───────────────────────── */
 
 export function Contacts({ number }: { number: string }) {
   const { content, edit } = useSite();
@@ -643,7 +861,7 @@ export function Contacts({ number }: { number: string }) {
   );
 }
 
-/* ───────────────────────── 08 Downloads ───────────────────────── */
+/* ───────────────────────── 09 Downloads ───────────────────────── */
 
 export function DownloadList({ all = false }: { all?: boolean }) {
   const { content, locale, edit, asset } = useSite();

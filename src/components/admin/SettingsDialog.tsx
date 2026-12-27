@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { getAt, hasCertificateFile, hasCover, hasDownloadFile } from "@/lib/content";
-import type { CertificateVersion, DownloadVersion, Locale, Path, PublicationVersion } from "@/lib/types";
+import type { CertificateVersion, DownloadVersion, Locale, LocaleFiles, Path, PublicationVersion } from "@/lib/types";
 import { useSite, type FieldSpec, type SettingsSpec } from "@/components/site/SiteContext";
 import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, removeVersion, uploadCertificate } from "@/components/edit/Editable";
 
@@ -167,6 +167,27 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
       return (
         <UploadField label={field.label} value={value as string | null} kind="files" onChange={set} hint={field.hint} />
       );
+    case "localeFiles": {
+      const files = (value as LocaleFiles | undefined) ?? {};
+      // The last file removed takes `files` away.
+      const setFile = (l: Locale, path: string | null) => {
+        const next = { ...files };
+        if (path) next[l] = path;
+        else delete next[l];
+        set(Object.keys(next).length ? next : undefined);
+      };
+      return (
+        <fieldset className="field">
+          <legend className="field__label">{field.label}</legend>
+          <div className="versions">
+            {LOCALES.map((l) => (
+              <LocaleFileRow key={l} locale={l} file={files[l] ?? null} onChange={(v) => setFile(l, v)} />
+            ))}
+          </div>
+          {field.hint && <span className="field__hint">{field.hint}</span>}
+        </fieldset>
+      );
+    }
     case "versions":
       return (
         <fieldset className="field">
@@ -269,6 +290,59 @@ function UploadField({
         accept={accept ?? (image ? IMAGE_ACCEPT : FILE_ACCEPT)}
         onChange={(e) => pick(e.target.files?.[0])}
       />
+    </div>
+  );
+}
+
+const ARTICLE_ACCEPT = ".docx,.doc,.pdf,.rtf,.txt";
+
+/** One language's file of a publication or a case (the article as DOCX or PDF). */
+function LocaleFileRow({
+  locale: l,
+  file,
+  onChange,
+}: {
+  locale: Locale;
+  file: string | null;
+  onChange: (path: string | null) => void;
+}) {
+  const { edit, locale: editing } = useSite();
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  if (!edit) return null;
+
+  const pick = async (picked?: File) => {
+    if (!picked) return;
+    setBusy(true);
+    try {
+      onChange(await edit.upload(picked, "files"));
+    } catch (e) {
+      edit.notify((e as Error).message, "error");
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+
+  return (
+    <div className={`version${l === editing ? " is-current" : ""}`}>
+      <div className="version__head">
+        <span className="field__tag">{l.toUpperCase()}</span>
+        <span className="version__lang">{LOCALE_NAMES[l]}</span>
+        {l === editing && <span className="version__now">сейчас редактируете</span>}
+      </div>
+      {file ? <span className="field__file">{file.split("/").pop()}</span> : <span className="version__empty">Нет файла</span>}
+      <div className="field__actions">
+        <button type="button" className="admin-btn" onClick={() => input.current?.click()} disabled={busy}>
+          {busy ? "Загрузка…" : file ? "Заменить" : "Выбрать файл"}
+        </button>
+        {file && (
+          <button type="button" className="admin-btn" onClick={() => onChange(null)}>
+            Убрать
+          </button>
+        )}
+      </div>
+      <input ref={input} type="file" hidden accept={ARTICLE_ACCEPT} onChange={(e) => pick(e.target.files?.[0])} />
     </div>
   );
 }

@@ -20,6 +20,7 @@
       "ko": "Eva Rovenskaia 포트폴리오: 저널리즘, 한국 문화, 예술, 문화 간 협력."
     }
   },
+  "updated": "2026-12",
   "hero": {
     "eyebrow": {
       "ru": "Профессиональное портфолио",
@@ -75,6 +76,19 @@
       },
       "hidden": false
     },
+    "cases": {
+      "title": {
+        "ru": "Профессиональные кейсы",
+        "en": "Case Studies",
+        "ko": "프로젝트 사례"
+      },
+      "nav": {
+        "ru": "Кейсы",
+        "en": "Cases",
+        "ko": "사례"
+      },
+      "hidden": true
+    },
     "education": {
       "title": {
         "ru": "Образование и квалификация",
@@ -92,12 +106,25 @@
       "title": {
         "ru": "Достижения",
         "en": "Achievements",
-        "ko": "수상 및 성과"
+        "ko": "성과"
       },
       "nav": {
         "ru": "Достижения",
         "en": "Achievements",
         "ko": "성과"
+      },
+      "hidden": false
+    },
+    "awards": {
+      "title": {
+        "ru": "Награды",
+        "en": "Awards",
+        "ko": "수상 경력"
+      },
+      "nav": {
+        "ru": "Награды",
+        "en": "Awards",
+        "ko": "수상"
       },
       "hidden": false
     },
@@ -654,6 +681,48 @@
       }
     ]
   },
+  "cases": [
+    {
+      "id": "case-cloud-face",
+      "title": {
+        "ru": "Лица, которые увидела машина: корейское медиаискусство в Санкт-Петербурге",
+        "en": "Faces Seen by the Machine: Korean Media Art in Saint Petersburg",
+        "ko": "기계가 발견한 얼굴들: 상트페테르부르크에서 만난 한국 미디어아트"
+      },
+      "outlet": {
+        "ru": "DCN/TWK",
+        "en": "DCN/TWK",
+        "ko": "DCN/TWK"
+      },
+      "date": "2026-12",
+      "summary": {
+        "ru": "Выставка «Пока собирается мир» в Цифергаузе и интервью с дуэтом Shinseungback Kimyonghun о проекте Cloud Face, машинном зрении и человеческом восприятии.",
+        "en": "The exhibition While the World Is in Making at the Tsifergaus Gallery and an interview with Shinseungback Kimyonghun about Cloud Face, machine vision and human perception.",
+        "ko": "치페르가우즈에서 열린 《세계가 형성되는 동안》 전시와 신승백 김용훈의 인터뷰를 통해 〈구름 얼굴〉, 기계의 시각과 인간의 지각을 살펴봅니다."
+      },
+      "task": {},
+      "research": {},
+      "sources": {},
+      "contribution": {},
+      "result": {},
+      "cover": null,
+      "versions": {
+        "ru": {
+          "cover": "/uploads/covers/articlecoverdcn03-zk0muy.webp"
+        },
+        "en": {
+          "cover": "/uploads/covers/engarticlecoverdcn03-5iyj2x.webp"
+        },
+        "ko": {
+          "cover": "/uploads/covers/koarticlecoverdcn03-8ggffz.webp"
+        }
+      },
+      "links": {
+        "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
+      },
+      "featured": true
+    }
+  ],
   "education": [
     {
       "id": "edu-korean",
@@ -2474,6 +2543,7 @@
       "featured": false
     }
   ],
+  "awards": [],
   "recommendations": [
     {
       "id": "rec-bx9tlcu",
@@ -2626,6 +2696,46 @@
       "en": "Articles, interviews and reports: the full list.",
       "ko": "기사, 인터뷰, 르포의 전체 목록입니다."
     },
+    "casesLink": {
+      "ru": "Все кейсы",
+      "en": "All case studies",
+      "ko": "전체 프로젝트 사례 보기"
+    },
+    "casesTitle": {
+      "ru": "Все кейсы",
+      "en": "All case studies",
+      "ko": "전체 프로젝트 사례"
+    },
+    "casesIntro": {
+      "ru": "Как устроена работа над материалами: задача, исследование, источники, личный вклад и результат.",
+      "en": "How the work was done: the task, the research, the sources, my part and the result.",
+      "ko": "과제, 리서치, 취재원, 나의 역할과 결과까지 작업 과정을 소개합니다."
+    },
+    "caseTask": {
+      "ru": "Задача",
+      "en": "Task",
+      "ko": "과제"
+    },
+    "caseResearch": {
+      "ru": "Исследование",
+      "en": "Research",
+      "ko": "리서치"
+    },
+    "caseSources": {
+      "ru": "Источники",
+      "en": "Sources",
+      "ko": "취재원과 자료"
+    },
+    "caseContribution": {
+      "ru": "Личный вклад",
+      "en": "My role",
+      "ko": "나의 역할"
+    },
+    "caseResult": {
+      "ru": "Результат",
+      "en": "Result",
+      "ko": "결과"
+    },
     "educationLink": {
       "ru": "Всё образование",
       "en": "All education",
@@ -2644,17 +2754,32 @@
     "achievementsLink": {
       "ru": "Все достижения",
       "en": "All achievements",
-      "ko": "수상 및 성과 전체 보기"
+      "ko": "전체 성과 보기"
     },
     "achievementsTitle": {
       "ru": "Все достижения",
       "en": "All achievements",
-      "ko": "수상 및 성과 전체"
+      "ko": "전체 성과"
     },
     "achievementsIntro": {
-      "ru": "Награды, конкурсы и курсы — полный список.",
-      "en": "Awards, contests and courses: the full list.",
-      "ko": "수상, 공모전, 강좌의 전체 목록입니다."
+      "ru": "Конкурсы, курсы, фестивали и мастер-классы — полный список.",
+      "en": "Contests, courses, festivals and workshops: the full list.",
+      "ko": "공모전, 강좌, 축제, 워크숍의 전체 목록입니다."
+    },
+    "awardsLink": {
+      "ru": "Все награды",
+      "en": "All awards",
+      "ko": "전체 수상 경력 보기"
+    },
+    "awardsTitle": {
+      "ru": "Все награды",
+      "en": "All awards",
+      "ko": "전체 수상 경력"
+    },
+    "awardsIntro": {
+      "ru": "Премии, призы и победы в конкурсах — полный список.",
+      "en": "Prizes, honours and competition wins: the full list.",
+      "ko": "수상, 입상 및 대회 성과의 전체 목록입니다."
     },
     "downloadsLink": {
       "ru": "Все файлы",
@@ -2675,6 +2800,11 @@
       "ru": "Скачать все (ZIP)",
       "en": "Download all (ZIP)",
       "ko": "전체 다운로드 (ZIP)"
+    },
+    "updated": {
+      "ru": "Обновлено",
+      "en": "Updated",
+      "ko": "업데이트"
     },
     "preparing": {
       "ru": "Готовим архив…",

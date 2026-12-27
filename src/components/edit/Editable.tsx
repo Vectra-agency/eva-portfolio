@@ -9,12 +9,14 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { LOCALE_NAMES, fallbackFor, t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
 import { isPdf, pdfFirstPage } from "@/lib/pdf";
 import type { L, Locale, Path } from "@/lib/types";
 import { useSite, type EditApi, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
-import { FolderIcon, HomeIcon } from "@/components/site/Icons";
+import { FolderIcon, GripIcon, HomeIcon, SwapIcon } from "@/components/site/Icons";
+import { glide, listItems, startSort, targetIndex } from "./sort";
 
 /* ───────────────────────── Text ───────────────────────── */
 
@@ -385,6 +387,67 @@ export function LocalizedImage({
 
 /* ───────────────────────── Lists ───────────────────────── */
 
+/**
+ * The handle an item is dragged by to change its place in the list (see sort.ts). With the keyboard,
+ * the arrow keys move it one place up or down.
+ */
+function DragHandle({
+  listPath,
+  index,
+  length,
+  order,
+}: {
+  listPath: Path;
+  index: number;
+  length: number;
+  order?: number[];
+}) {
+  const { edit } = useSite();
+  if (!edit) return null;
+  const list = listPath.join(".");
+  const pos = order ? order.indexOf(index) : index;
+  const count = order ? order.length : length;
+  const move = (from: number, to: number) => flushSync(() => edit.listMove(listPath, from, to));
+
+  const step = (d: -1 | 1, handle: HTMLElement) => {
+    const other = order ? order[pos + d] : index + d;
+    if (other === undefined || other < 0 || other >= length) return;
+    const el = handle.closest<HTMLElement>(".ed-item");
+    const before = new Map(el ? listItems(el, list).map((i) => [i.el, i.el.getBoundingClientRect()]) : []);
+    // Next to the neighbour, past the items this page doesn't show.
+    move(index, targetIndex(index, other, d > 0));
+    glide(before);
+    // React moved the item, which takes the focus away: give it back.
+    const to = targetIndex(index, other, d > 0);
+    document
+      .querySelector<HTMLElement>(`.ed-tools[data-list="${CSS.escape(list)}"][data-index="${to}"] > .ed-grip`)
+      ?.focus();
+  };
+
+  return (
+    <button
+      type="button"
+      className="ed-grip"
+      title="Перетащите, чтобы поменять порядок"
+      aria-label="Переместить (стрелки вверх и вниз)"
+      disabled={count < 2}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        startSort(e.nativeEvent, e.currentTarget, list, index, move);
+      }}
+      onKeyDown={(e) => {
+        const d = e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        step(d, e.currentTarget);
+      }}
+    >
+      <GripIcon />
+    </button>
+  );
+}
+
 export function ItemTools({
   listPath,
   index,
@@ -393,32 +456,25 @@ export function ItemTools({
   what = "элемент",
   order,
   archive,
+  transfer,
 }: {
   listPath: Path;
   index: number;
   length: number;
   settings?: SettingsSpec;
   what?: string;
-  /** Indices of the items shown on this page, in order, when it shows only some: ↑ ↓ step over the rest. */
+  /** Indices of the items shown on this page, in order, when it shows only some (for the arrow keys). */
   order?: number[];
   /** A "featured" item: a button takes it off the home page (it stays on `archive.page`) or brings it back. */
   archive?: { featured: boolean; page: string };
+  /** A button moves the item to another list: `run` does it, `title` says where. */
+  transfer?: { title: string; run: () => void };
 }) {
   const { edit } = useSite();
   if (!edit) return null;
-  const pos = order ? order.indexOf(index) : index;
-  const prev = order ? order[pos - 1] : index - 1;
-  const next = order ? order[pos + 1] : index + 1;
-  const canUp = pos > 0;
-  const canDown = order ? pos >= 0 && pos < order.length - 1 : index < length - 1;
   return (
-    <div className="ed-tools" onClick={(e) => e.stopPropagation()}>
-      <button type="button" title="Выше" disabled={!canUp} onClick={() => edit.listMove(listPath, index, prev)}>
-        ↑
-      </button>
-      <button type="button" title="Ниже" disabled={!canDown} onClick={() => edit.listMove(listPath, index, next)}>
-        ↓
-      </button>
+    <div className="ed-tools" data-list={listPath.join(".")} data-index={index} onClick={(e) => e.stopPropagation()}>
+      <DragHandle listPath={listPath} index={index} length={length} order={order} />
       {archive && (
         <button
           type="button"
@@ -433,6 +489,11 @@ export function ItemTools({
           }}
         >
           {archive.featured ? <FolderIcon /> : <HomeIcon />}
+        </button>
+      )}
+      {transfer && (
+        <button type="button" title={transfer.title} onClick={transfer.run}>
+          <SwapIcon />
         </button>
       )}
       {settings && (

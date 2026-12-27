@@ -145,9 +145,10 @@ html[data-design="minimal"] .hero {
   border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto auto auto 1fr;
   grid-template-areas:
     "eye eye"
+    "upd upd"
     "photo ."
     "photo name"
     "photo title"
@@ -169,6 +170,18 @@ html[data-design="minimal"] .hero__eyebrow {
   letter-spacing: 0;
   text-transform: none;
   color: var(--muted);
+}
+
+html[data-design="minimal"] .hero__eyebrow:has(+ .hero__updated) {
+  margin-bottom: 2px;
+}
+
+html[data-design="minimal"] .hero__updated {
+  grid-area: upd;
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 html[data-design="minimal"] .hero__eyebrow-num {
@@ -459,6 +472,71 @@ html[data-design="minimal"] .pub__desc {
   margin-top: 4px;
   font-size: 14px;
   color: var(--muted);
+}
+
+html[data-design="minimal"] .cases {
+  gap: 28px;
+}
+
+html[data-design="minimal"] .case {
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+}
+
+html[data-design="minimal"] .case--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-design="minimal"] .case__cover {
+  border-radius: 9px;
+}
+
+html[data-design="minimal"] .case__meta {
+  gap: 0 6px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-design="minimal"] .case__meta > :not(:last-child)::after {
+  content: "·";
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+html[data-design="minimal"] .case__title,
+html[data-design="minimal"] .case__title:lang(ko) {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+html[data-design="minimal"] .case__summary {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+html[data-design="minimal"] .case__parts {
+  margin-top: 10px;
+}
+
+html[data-design="minimal"] .case__part {
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 8px 0;
+}
+
+html[data-design="minimal"] .case__label {
+  padding-top: 1px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-design="minimal"] .case__text {
+  font-size: 14px;
 }
 
 html[data-design="minimal"] .pub__langs {
@@ -904,6 +982,11 @@ html[data-design="minimal"] .hero__photo .ed-btn {
 @media (max-width: 520px) {
   html[data-design="minimal"] .pubs {
     grid-template-columns: 1fr;
+  }
+
+  html[data-design="minimal"] .case,
+  html[data-design="minimal"] .case__part {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   html[data-design="minimal"] .cert-grid,

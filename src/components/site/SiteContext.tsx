@@ -18,6 +18,8 @@ export type FieldSpec =
   /** Own versions per language (`versions` of a certificate, a download or a publication's cover). */
   | { type: "versions"; key: string; label: string; of: "certificate" | "download" | "cover"; hint?: string }
   | { type: "links"; key: string; label: string }
+  /** A file per language (`files` of a publication or a case: the article as DOCX or PDF). */
+  | { type: "localeFiles"; key: string; label: string; hint?: string }
   | { type: "note"; key: string; label?: string; text: string; code?: string[] };
 
 export interface SettingsSpec {

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LANG_COOKIE, LOCALES, LOCALE_LABELS, LOCALE_NAMES, t } from "@/lib/i18n";
-import { switchDesigns } from "@/lib/content";
-import { SECTION_IDS, type Design, type Locale, type UiKey } from "@/lib/types";
+import { sectionOrder, switchDesigns } from "@/lib/content";
+import type { Design, Locale, UiKey } from "@/lib/types";
 import { T } from "@/components/edit/Editable";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { useSite } from "./SiteContext";
@@ -123,8 +123,8 @@ export function Header() {
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
-  const nav = SECTION_IDS.filter(
-    (id) => (edit || isSectionVisible(content, id, locale)) && t(content.sections[id].nav, locale),
+  const nav = sectionOrder(content).filter(
+    (id) => (edit || isSectionVisible(content, id, locale)) && t(content.sections[id]?.nav, locale),
   );
   const homeHref = href("home");
   const sectionHref = (id: string) => (page === "home" ? `#${id}` : `${homeHref}#${id}`);
@@ -155,7 +155,7 @@ export function Header() {
         <nav className="site-nav" aria-label="Sections">
           {nav.map((id) => (
             <a key={id} href={sectionHref(id)} className="site-nav__link" onClick={(e) => go(e, id)}>
-              {t(content.sections[id].nav, locale)}
+              {t(content.sections[id]?.nav, locale)}
             </a>
           ))}
         </nav>
@@ -186,7 +186,7 @@ export function Header() {
               onClick={(e) => go(e, id)}
               tabIndex={open ? 0 : -1}
             >
-              {t(content.sections[id].nav, locale)}
+              {t(content.sections[id]?.nav, locale)}
             </a>
           ))}
         </nav>

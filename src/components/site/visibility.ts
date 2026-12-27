@@ -9,6 +9,8 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
       return c.experience.some((x) => t(x.org, locale) || t(x.role, locale));
     case "publications":
       return c.publications.items.some((p) => t(p.title, locale));
+    case "cases":
+      return (c.cases ?? []).some((x) => t(x.title, locale));
     case "education":
       return (
         c.education.some((e) => t(e.title, locale)) ||
@@ -16,6 +18,8 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
       );
     case "achievements":
       return c.achievements.some((a) => t(a.title, locale));
+    case "awards":
+      return (c.awards ?? []).some((a) => t(a.title, locale));
     case "recommendations":
       return c.recommendations.some((r) => t(r.title, locale));
     case "contacts":

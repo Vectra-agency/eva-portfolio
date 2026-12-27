@@ -2,16 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import { t } from "@/lib/i18n";
-import { SECTION_IDS, type ArchiveSection, type SectionId } from "@/lib/types";
+import type { ArchiveSection, SectionId } from "@/lib/types";
 import { AddButton, T } from "@/components/edit/Editable";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { ArrowLeftIcon, ArrowUpIcon, DownloadIcon } from "./Icons";
 import {
-  AchievementList,
   Achievements,
   ArchiveLink,
+  Awards,
+  CaseList,
+  Cases,
   Contacts,
   DownloadList,
   Downloads,
@@ -22,10 +24,11 @@ import {
   PublicationList,
   Publications,
   Recommendations,
+  RecordList,
 } from "./Sections";
 import { useSite } from "./SiteContext";
 import { isSectionVisible } from "./visibility";
-import { certificateFor, hasCertificateFile, uid } from "@/lib/content";
+import { certificateFor, hasCertificateFile, sectionOrder, uid } from "@/lib/content";
 import { Marquee, StudioHero } from "./Studio";
 
 /** Fades blocks in as they scroll into view (including ones added later, e.g. after filtering). */
@@ -81,8 +84,10 @@ function Footer() {
 const SECTION_COMPONENTS: Record<SectionId, (p: { number: string }) => React.ReactNode> = {
   experience: Experience,
   publications: Publications,
+  cases: Cases,
   education: Education,
   achievements: Achievements,
+  awards: Awards,
   recommendations: Recommendations,
   contacts: Contacts,
   downloads: Downloads,
@@ -92,9 +97,10 @@ export function HomePage() {
   const { content, locale, design, edit } = useSite();
   const root = useReveal();
 
-  // Numbers follow the wireframe (01 is the hero) and skip sections hidden from visitors.
+  // In the order set in the editor. Numbers follow the wireframe (01 is the hero) and skip
+  // sections hidden from visitors.
   let n = 1;
-  const numbered = SECTION_IDS.map((id) => {
+  const numbered = sectionOrder(content).map((id) => {
     const visible = isSectionVisible(content, id, locale);
     return { id, number: visible ? String(++n).padStart(2, "0") : "—" };
   });
@@ -229,8 +235,10 @@ export function CertificatesPage() {
 const ARCHIVE_LISTS: Record<ArchiveSection, () => React.ReactNode> = {
   experience: () => <ExperienceList all />,
   publications: () => <PublicationList all />,
+  cases: () => <CaseList all />,
   education: () => <EducationArchive />,
-  achievements: () => <AchievementList all />,
+  achievements: () => <RecordList section="achievements" all />,
+  awards: () => <RecordList section="awards" all />,
   downloads: () => <DownloadList all />,
 };
 
@@ -238,8 +246,10 @@ const ARCHIVE_LISTS: Record<ArchiveSection, () => React.ReactNode> = {
 const ARCHIVE_TITLES: Record<ArchiveSection, string> = {
   experience: "Весь опыт работы",
   publications: "Все публикации",
+  cases: "Все кейсы",
   education: "Всё образование",
   achievements: "Все достижения",
+  awards: "Все награды",
   downloads: "Все файлы",
 };
 
@@ -260,7 +270,8 @@ export function ArchivePage({ section }: { section: ArchiveSection }) {
   const root = useReveal();
   const List = ARCHIVE_LISTS[section];
   // Until the page has a heading of its own, visitors see the section's.
-  const title = edit || t(content.ui[`${section}Title`], locale) ? ["ui", `${section}Title`] : ["sections", section, "title"];
+  const title =
+    edit || t(content.ui[`${section}Title`], locale) ? ["ui", `${section}Title`] : ["sections", section, "title"];
 
   return (
     <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
-import { designOf, getAt, setAt } from "@/lib/content";
+import { designOf, getAt, setAt, stampUpdated } from "@/lib/content";
 import { compressImage } from "@/lib/image";
 import { mergeContent } from "@/lib/merge";
 import { isPdf } from "@/lib/pdf";
@@ -29,11 +29,12 @@ interface Session {
 const DRAFT_KEY = "eva-admin-draft-v1";
 
 /**
- * A draft saved before the site gained new settings or interface strings would publish without them:
- * take whatever the draft lacks (top-level fields, interface strings) from the published content.
+ * A draft saved before the site gained new settings, sections or interface strings would publish
+ * without them: take whatever the draft lacks (top-level fields, sections, interface strings) from
+ * the published content.
  */
 function withNewFields(draft: Content, pub: Content): Content {
-  const out = { ...pub, ...draft, ui: { ...pub.ui, ...draft.ui } };
+  const out = { ...pub, ...draft, sections: { ...pub.sections, ...draft.sections }, ui: { ...pub.ui, ...draft.ui } };
   return JSON.stringify(out) === JSON.stringify(draft) ? draft : out;
 }
 
@@ -41,9 +42,11 @@ function withNewFields(draft: Content, pub: Content): Content {
 const FOLDERS: [Exclude<Page, "home">, string][] = [
   ["experience", "Опыт"],
   ["publications", "Публикации"],
+  ["cases", "Кейсы"],
   ["education", "Образование"],
   ["certificates", "Сертификаты"],
   ["achievements", "Достижения"],
+  ["awards", "Награды"],
   ["downloads", "Файлы"],
 ];
 
@@ -346,19 +349,21 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
   );
 
   const publish = async () => {
-    if (!content || publishing) return;
+    if (!content || !published || publishing) return;
     if (uploads > 0) {
       notify("Дождитесь окончания загрузки файлов", "error");
       return;
     }
     (document.activeElement as HTMLElement | null)?.blur?.();
     setPublishing(true);
+    // "Updated" moves to this month, unless it was corrected by hand in this draft.
+    const sent = stampUpdated(content, published);
     try {
       const res = await fetch("/api/admin/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // `base`: what the editor started from, so changes published since are merged, not overwritten.
-        body: JSON.stringify({ content, pending: Object.values(pending), base: published }),
+        body: JSON.stringify({ content: sent, pending: Object.values(pending), base: published }),
       });
       const data = await res.json();
       if (res.status === 401) {
@@ -367,10 +372,12 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         return;
       }
       if (!res.ok) throw new Error(data.error ?? "Ошибка публикации");
-      const merged = data.merged as Content | undefined;
-      setPublished(merged ?? content);
+      const saved = (data.merged as Content | undefined) ?? sent;
+      setPublished(saved);
       // Show what was saved, keeping anything typed while publishing.
-      if (merged) setContent((now) => (now === content ? merged : mergeContent(content, now ?? content, merged).content));
+      if (saved !== content) {
+        setContent((now) => (now === content ? saved : mergeContent(content, now ?? content, saved).content));
+      }
       setPending({});
       writeDraft(null);
       notify(

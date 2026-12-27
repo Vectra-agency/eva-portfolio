@@ -463,7 +463,8 @@ html[data-design="studio"] .archive-list--downloads {
   --card: #f4f4f4;
   background: #fff;
   color: #0c0c0c;
-  box-shadow: none;
+  /* Seen only where a white sheet follows another one (the editor can put sections in any order). */
+  box-shadow: 0 -1px 0 rgba(12, 12, 12, 0.14);
 }
 
 html[data-design="studio"] .section__head {
@@ -725,6 +726,79 @@ html[data-design="studio"] .chip.is-current {
 html[data-design="studio"] .chip:hover {
   background: rgba(215, 226, 234, 0.1);
   color: #fff;
+}
+
+/* Case studies: big rounded cards like the publications, the story beside the cover */
+
+html[data-design="studio"] .cases {
+  gap: clamp(20px, 3vw, 32px);
+}
+
+html[data-design="studio"] .case {
+  padding: clamp(14px, 1.6vw, 22px);
+  border: 2px solid rgba(215, 226, 234, 0.85);
+  border-radius: clamp(28px, 3.5vw, 48px);
+  background: #0c0c0c;
+}
+
+html[data-design="studio"] .case__cover {
+  border-radius: clamp(18px, 2.6vw, 36px);
+  background: #161616;
+}
+
+html[data-design="studio"] .case__body {
+  padding: 8px 8px 6px;
+}
+
+html[data-design="studio"] .case__meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: rgba(215, 226, 234, 0.55);
+}
+
+html[data-design="studio"] .case__title,
+html[data-design="studio"] .case__title:lang(ko) {
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+html[data-design="studio"] .case__summary {
+  font-weight: 300;
+  color: #d7e2ea;
+  opacity: 0.75;
+}
+
+html[data-design="studio"] .case__parts,
+html[data-design="studio"] .case__part {
+  border-color: rgba(215, 226, 234, 0.16);
+}
+
+html[data-design="studio"] .case__label {
+  color: rgba(215, 226, 234, 0.55);
+  letter-spacing: 0.14em;
+}
+
+html[data-design="studio"] .case__text {
+  font-weight: 300;
+  color: #d7e2ea;
+}
+
+/* "Updated · December 2026" above the tagline, at the bottom of the first screen */
+html[data-design="studio"] .studio-hero__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+html[data-design="studio"] .studio-hero__updated {
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: rgba(215, 226, 234, 0.55);
+  --d: 0.3s;
 }
 
 /* Certificates (inside the white education sheet) */

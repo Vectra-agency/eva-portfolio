@@ -66,6 +66,24 @@ export const FolderIcon = (p: P) => (
     <path d="M3 7V5h6l2 2h10v3M3 7h8l2 3h9l-3 10H3z" />
   </Svg>
 );
+export const BriefcaseIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="7" width="18" height="13" rx="2" />
+    <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" />
+  </Svg>
+);
+/** Six dots: the handle an item is dragged by in the editor. */
+export const GripIcon = (p: P) => (
+  <Svg strokeWidth={2.6} {...p}>
+    <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
+  </Svg>
+);
+/** Two opposite arrows: move to the other list. */
+export const SwapIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4" />
+  </Svg>
+);
 export const HomeIcon = (p: P) => (
   <Svg {...p}>
     <path d="m3 11 9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5" />

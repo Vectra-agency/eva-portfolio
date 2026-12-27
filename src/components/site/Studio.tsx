@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { t } from "@/lib/i18n";
 import { EditableImage, T } from "@/components/edit/Editable";
+import { UpdatedNote } from "./Hero";
 import { LivingPortrait } from "./LivingPortrait";
 import { avatarUrl } from "./portrait-engine";
 import { useSite } from "./SiteContext";
@@ -113,12 +114,15 @@ export function StudioHero() {
       )}
 
       <div className="studio-hero__bottom">
-        <T
-          path={["hero", "title"]}
-          as="p"
-          className="studio-hero__tagline studio-in"
-          placeholder="Короткое описание"
-        />
+        <div className="studio-hero__lead">
+          <UpdatedNote className="studio-hero__updated studio-in" />
+          <T
+            path={["hero", "title"]}
+            as="p"
+            className="studio-hero__tagline studio-in"
+            placeholder="Короткое описание"
+          />
+        </div>
         <div className="studio-in" style={delay("0.5s")}>
           {edit ? (
             <span className="contact-btn">

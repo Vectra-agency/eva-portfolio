@@ -1,6 +1,6 @@
 "use client";
 
-import { t } from "@/lib/i18n";
+import { formatMonth, t } from "@/lib/i18n";
 import { EditableImage, T } from "@/components/edit/Editable";
 import { useSite } from "./SiteContext";
 
@@ -11,6 +11,36 @@ function initials(name: string) {
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase())
     .join("");
+}
+
+/**
+ * "Updated · December 2026" at the top of the home page. Publishing moves it to this month by itself;
+ * in the editor it can be corrected by hand (or cleared, which hides it).
+ */
+export function UpdatedNote({ className }: { className?: string }) {
+  const { content, locale, edit } = useSite();
+  const value = content.updated ?? "";
+  const cls = ["updated", className].filter(Boolean).join(" ");
+  if (!edit) {
+    return value ? (
+      <p className={cls}>
+        {t(content.ui.updated, locale)} · <time dateTime={value}>{formatMonth(value, locale)}</time>
+      </p>
+    ) : null;
+  }
+  return (
+    <p className={`${cls} updated--edit`} onClick={(e) => e.stopPropagation()}>
+      <T path={["ui", "updated"]} placeholder="Обновлено" /> ·{" "}
+      <input
+        type="month"
+        className="updated__input"
+        value={value}
+        onChange={(e) => edit.update(["updated"], e.target.value || undefined)}
+        aria-label="Дата обновления портфолио"
+        title="Месяц последнего обновления. При публикации сам меняется на текущий, если вы не поправили его вручную. Очистите поле, чтобы скрыть дату."
+      />
+    </p>
+  );
 }
 
 export function Hero() {
@@ -28,6 +58,7 @@ export function Hero() {
           <span className="hero__eyebrow-num">01</span>
           <T path={["hero", "eyebrow"]} />
         </p>
+        <UpdatedNote className="hero__updated" />
 
         {edit ? (
           <T path={["hero", "name"]} as="h1" className="hero__name" />

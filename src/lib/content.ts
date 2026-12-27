@@ -13,6 +13,8 @@ import {
   type Locale,
   type Path,
   type Publication,
+  type SectionId,
+  SECTION_IDS,
 } from "./types";
 
 export function isDesign(value: unknown): value is Design {
@@ -47,6 +49,20 @@ export type SitePage = (typeof SITE_PAGES)[number];
 
 export function isArchiveSection(value: unknown): value is ArchiveSection {
   return (ARCHIVE_SECTIONS as readonly unknown[]).includes(value);
+}
+
+/**
+ * The sections of the home page in the order the editor set. Unknown and repeated ids are dropped.
+ * The saved sections take the places they have in SECTION_IDS, in the saved order; a section missing
+ * from it (e.g. one added to the site later) keeps its default place.
+ */
+export function sectionOrder(content: Pick<Content, "sectionOrder">): SectionId[] {
+  const saved: SectionId[] = [];
+  for (const id of content.sectionOrder ?? []) {
+    if ((SECTION_IDS as readonly unknown[]).includes(id) && !saved.includes(id)) saved.push(id);
+  }
+  let next = 0;
+  return SECTION_IDS.map((id) => (saved.includes(id) ? saved[next++] : id));
 }
 
 /** Whether an item is shown on the home page too: only `featured: false` takes it off. */
@@ -102,8 +118,8 @@ export function downloadFor(item: DownloadItem, locale: Locale) {
 
 export const hasCover = (v: { cover: string | null } | undefined) => !!v?.cover;
 
-/** The cover of a publication a visitor in `locale` sees. */
-export function coverFor(p: Publication, locale: Locale) {
+/** The cover of a publication (or a case study) a visitor in `locale` sees. */
+export function coverFor(p: Pick<Publication, "cover" | "versions">, locale: Locale) {
   const v = pickVersion({ cover: p.cover }, p.versions, locale, hasCover);
   return { cover: v.cover, lang: v.lang };
 }
@@ -126,6 +142,19 @@ export function setAt<T>(obj: T, path: Path, value: unknown): T {
   const copy = (Array.isArray(base) ? [...base] : { ...base }) as Record<string | number, unknown>;
   copy[key] = setAt(base[key], rest, value);
   return copy as T;
+}
+
+/** This month as YYYY-MM: the date of an update. */
+export const thisMonth = () => new Date().toISOString().slice(0, 7);
+
+/**
+ * Each published edit moves the "updated" date to this month, unless the edit set the date itself
+ * (a correction by hand) or the date was removed (then it stays hidden until set again).
+ */
+export function stampUpdated<C extends Pick<Content, "updated">>(next: C, before: Pick<Content, "updated">): C {
+  if (!before.updated || next.updated !== before.updated) return next;
+  const month = thisMonth();
+  return next.updated === month ? next : { ...next, updated: month };
 }
 
 export function uid(prefix = "id"): string {

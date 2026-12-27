@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { collectUploads, uid } from "@/lib/content";
+import { collectUploads, thisMonth, uid } from "@/lib/content";
 import { CONTACT_TYPES, DESIGNS, LOCALES, SECTION_IDS, UI_KEYS, type Content } from "@/lib/types";
 
 /*
@@ -31,16 +31,22 @@ const versions = <S extends z.ZodType>(version: S) => keyed(LOCALES, version.opt
 const certificateVersion = z.strictObject({ image: fileRef, file: fileRef.optional() });
 const downloadVersion = z.strictObject({ file: fileRef, url });
 const publicationVersion = z.strictObject({ cover: fileRef });
+/** A file in some languages (the article as DOCX or PDF): `{ "ru": "/uploads/files/..." }`. */
+const localeFiles = keyed(LOCALES, fileRef.unwrap().optional()).optional();
 /** false: the item is only on its section's own page, not on the home page. */
 const featured = z.boolean().optional();
+/** An achievement or an award. */
+const record = z.strictObject({ id, title: L, description: L, year: z.string(), featured });
 
 const ContentSchema = z.strictObject({
   design: z.enum(DESIGNS).optional(),
   designSwitch: keyed(DESIGNS, z.boolean().optional()).optional(),
   studio: z.strictObject({ portrait: z.enum(["avatar", "photo"]).optional() }).optional(),
   meta: z.strictObject({ title: L, description: L }),
+  updated: date.optional(),
   hero: z.strictObject({ eyebrow: L, name: L, title: L, tags: L, greeting: L.optional(), photo: fileRef }),
   sections: keyed(SECTION_IDS, z.strictObject({ title: L, nav: L, hidden: z.boolean().optional() })),
+  sectionOrder: z.array(z.enum(SECTION_IDS)).optional(),
   experience: z.array(z.strictObject({ id, org: L, role: L, period: L, description: L, featured })),
   publications: z.strictObject({
     categories: z.array(category),
@@ -55,10 +61,30 @@ const ContentSchema = z.strictObject({
         cover: fileRef,
         versions: versions(publicationVersion),
         links: keyed(LOCALES, url.optional()),
+        files: localeFiles,
         featured,
       }),
     ),
   }),
+  cases: z.array(
+    z.strictObject({
+      id,
+      title: L,
+      outlet: L,
+      date,
+      summary: L,
+      task: L,
+      research: L,
+      sources: L,
+      contribution: L,
+      result: L,
+      cover: fileRef,
+      versions: versions(publicationVersion),
+      links: keyed(LOCALES, url.optional()),
+      files: localeFiles,
+      featured,
+    }),
+  ),
   education: z.array(z.strictObject({ id, title: L, place: L, period: z.string(), featured })),
   certificates: z.strictObject({
     title: L,
@@ -78,9 +104,8 @@ const ContentSchema = z.strictObject({
       }),
     ),
   }),
-  achievements: z.array(
-    z.strictObject({ id, title: L, description: L, year: z.string(), featured }),
-  ),
+  achievements: z.array(record),
+  awards: z.array(record),
   recommendations: z.array(z.strictObject({ id, title: L, description: L, file: fileRef, url })),
   contacts: z.array(z.strictObject({ id, type: z.enum(CONTACT_TYPES), label: L, value: z.string() })),
   downloads: z.array(
@@ -118,8 +143,6 @@ export class EditError extends Error {}
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 
-const thisMonth = () => new Date().toISOString().slice(0, 7);
-
 /** New list items start from the same blanks the visual editor uses. */
 const NEW_ITEM: Record<string, (c: Content) => Obj> = {
   experience: () => ({ id: uid("exp"), org: {}, role: {}, period: {}, description: {} }),
@@ -131,6 +154,20 @@ const NEW_ITEM: Record<string, (c: Content) => Obj> = {
     outlet: {},
     date: thisMonth(),
     description: {},
+    cover: null,
+    links: {},
+  }),
+  cases: () => ({
+    id: uid("case"),
+    title: {},
+    outlet: {},
+    date: thisMonth(),
+    summary: {},
+    task: {},
+    research: {},
+    sources: {},
+    contribution: {},
+    result: {},
     cover: null,
     links: {},
   }),
@@ -146,6 +183,7 @@ const NEW_ITEM: Record<string, (c: Content) => Obj> = {
     featured: false,
   }),
   achievements: () => ({ id: uid("ach"), title: {}, description: {}, year: "", featured: true }),
+  awards: () => ({ id: uid("award"), title: {}, description: {}, year: "", featured: true }),
   recommendations: () => ({ id: uid("rec"), title: {}, description: {}, file: null, url: "" }),
   contacts: () => ({ id: uid("contact"), type: "website", label: {}, value: "" }),
   downloads: () => ({ id: uid("dl"), title: {}, format: "PDF", kind: "file", file: null, url: "" }),
@@ -318,14 +356,19 @@ function validate(next: Obj, before: Content): string[] {
   const c: Content = parsed.data; // also checks at compile time that the schema only accepts valid Content
   const problems: string[] = [];
 
+  const order = c.sectionOrder ?? [];
+  if (new Set(order).size !== order.length) problems.push("sectionOrder: a section is listed twice");
+
   const lists: [string, { id: string }[]][] = [
     ["experience", c.experience],
     ["publications.categories", c.publications.categories],
     ["publications.items", c.publications.items],
+    ["cases", c.cases],
     ["education", c.education],
     ["certificates.themes", c.certificates.themes],
     ["certificates.items", c.certificates.items],
     ["achievements", c.achievements],
+    ["awards", c.awards],
     ["recommendations", c.recommendations],
     ["contacts", c.contacts],
     ["downloads", c.downloads],

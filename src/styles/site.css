@@ -749,6 +749,7 @@ div.hero__tags {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 16px;
 }
@@ -789,6 +790,153 @@ div.hero__tags {
 .chip__count {
   opacity: 0.55;
   font-variant-numeric: tabular-nums;
+}
+
+/* A file to download (the article as DOCX): its format, a little apart. */
+.chip__ext {
+  opacity: 0.6;
+  font-size: 0.9em;
+}
+
+/* Case studies: the cover beside the story, told in parts (task, research, sources…) */
+
+.cases {
+  display: grid;
+  gap: clamp(44px, 5vw, 72px);
+}
+
+.case {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.case--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.case__cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.case__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case__cover-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.case__cover-empty .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.case__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case__meta > :not(:last-child)::after {
+  content: "/";
+  margin-left: 10px;
+  color: var(--line-strong);
+}
+
+.case__title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+}
+
+.case__title:lang(ko) {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+}
+
+.case__link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+
+.case__link:hover {
+  background-size: 100% 1px;
+}
+
+.case__summary {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+.case__parts {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.case__part {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr);
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.case__label {
+  padding-top: 3px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case__text {
+  font-size: 15px;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+  .case,
+  .case__part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* "Updated · December 2026" under the eyebrow of the first screen */
+.updated {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__eyebrow:has(+ .hero__updated) {
+  margin-bottom: 10px;
+}
+
+.hero__updated {
+  margin-bottom: clamp(24px, 4vh, 44px);
+  animation: fade-up 1s 0.15s var(--ease) both;
 }
 
 /* Rows (education, achievements, recommendations) */

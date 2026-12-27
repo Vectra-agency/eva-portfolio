@@ -151,9 +151,74 @@ html[data-design="editorial"] .xp__item.ed-item:first-child {
   background: #b5402c !important;
 }
 
+/* Dragging items to a new place (sort.ts): the handle, the item in hand, the line where it lands */
+
+.ed-tools .ed-grip {
+  cursor: grab;
+  /* A finger on the handle drags the item instead of scrolling the page. */
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.ed-tools .ed-grip .icon {
+  stroke-width: 3.2;
+}
+
+.ed-tools .ed-grip:disabled {
+  cursor: default;
+}
+
+html.is-sorting,
+html.is-sorting * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.ed-item.is-dragging {
+  z-index: 40;
+  opacity: 0.92;
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* Items without a background of their own get the page's while in hand. */
+:where(.ed-item.is-dragging) {
+  background: var(--paper);
+  border-radius: 12px;
+}
+
+.ed-item.is-dragging > .ed-tools {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* The editor's bar and messages step aside, or they hide the item and the line near the bottom. */
+html.is-sorting :is(.admin-bar, .toasts) {
+  opacity: 0.15;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+html.is-sorting .ed-item:not(.is-dragging) > .ed-tools {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.ed-drop {
+  position: fixed;
+  z-index: 95;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  pointer-events: none;
+}
+
 /* Cards: on the picture, which has no text to edit. */
 .cert .ed-tools,
-.pub .ed-tools {
+.pub .ed-tools,
+.case .ed-tools {
   top: 8px;
   right: 8px;
 }
@@ -329,7 +394,8 @@ html[data-design="editorial"] .xp__item.ed-item:first-child {
 
 /* Certificates and covers have up to three buttons: on small cards (a phone) they wrap instead of leaving the picture. */
 .cert__thumb .ed-image__bar,
-.pub__cover .ed-image__bar {
+.pub__cover .ed-image__bar,
+.case__cover .ed-image__bar {
   right: 10px;
   flex-wrap: wrap;
 }
@@ -353,6 +419,27 @@ html[data-design="editorial"] .xp__item.ed-item:first-child {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+/* The "updated" month, corrected by hand. */
+.updated__input {
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dashed var(--line-strong);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+
+.updated__input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-design="studio"] .updated__input {
+  color-scheme: dark;
 }
 
 /* Under the numbered rows of the dark design the badge stays in the text column. */
@@ -379,6 +466,18 @@ html[data-design="studio"] .xp__badge {
 
 .ed-section-bar__nav .ed-text {
   color: var(--ink-2);
+}
+
+.ed-section-bar__order {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-section-bar__order .ed-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .is-hidden-section .section__body,
