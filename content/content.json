@@ -245,6 +245,42 @@
     ],
     "items": [
       {
+        "id": "pub-4yag7by",
+        "category": "reviews",
+        "title": {
+          "ru": "Лица, которые увидела машина: корейское медиаискусство в Санкт-Петербурге",
+          "en": "Faces Seen by the Machine: Korean Media Art in Saint Petersburg",
+          "ko": "기계가 발견한 얼굴들: 상트페테르부르크에서 만난 한국 미디어아트"
+        },
+        "outlet": {
+          "ru": "DCN/TWK",
+          "en": "DCN/TWK",
+          "ko": "DCN/TWK"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Выставка «Пока собирается мир» в Цифергаузе и интервью с дуэтом Shinseungback Kimyonghun о проекте Cloud Face, машинном зрении и человеческом восприятии.",
+          "en": "The exhibition While the World Is in Making at the Tsifergaus Gallery and an interview with Shinseungback Kimyonghun about Cloud Face, machine vision and human perception.",
+          "ko": "치페르가우즈에서 열린 《세계가 형성되는 동안》 전시와 신승백 김용훈의 인터뷰를 통해 〈구름 얼굴〉, 기계의 시각과 인간의 지각을 살펴봅니다."
+        },
+        "cover": null,
+        "links": {
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
+        },
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn03-zk0muy.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn03-5iyj2x.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn03-8ggffz.webp"
+          }
+        }
+      },
+      {
         "id": "pub-ln43b3j",
         "category": "articles",
         "title": {
@@ -296,9 +332,9 @@
         },
         "date": "2026-12",
         "description": {
-          "ru": "О московском фестивале K-Book, интересе российских читателей к корейской литературе и беседе с переводчиком Екатериной Похолковой. Материал направлен в редакцию.",
-          "en": "Moscow’s K-Book Festival, Russian readers’ interest in Korean literature, and a conversation with translator Ekaterina Pokholkova. Submitted to the editorial team.",
-          "ko": "모스크바 K-Book 페스티벌과 러시아 독자들의 한국문학에 대한 관심, 번역가 예카테리나 포홀코바와의 대화를 소개합니다. 편집부에 제출한 기사입니다."
+          "ru": "О московском фестивале K-Book, интересе российских читателей к корейской литературе и беседе с переводчиком Екатериной Похолковой.",
+          "en": "Moscow’s K-Book Festival, Russian readers’ interest in Korean literature, and a conversation with translator Ekaterina Pokholkova.",
+          "ko": "모스크바 K-Book 페스티벌과 러시아 독자들의 한국문학에 대한 관심, 번역가 예카테리나 포홀코바와의 대화를 소개합니다."
         },
         "cover": null,
         "links": {},
