@@ -1,5 +1,5 @@
 {
-  "design": "minimal",
+  "design": "studio",
   "designSwitch": {
     "minimal": true,
     "editorial": false,
@@ -46,7 +46,7 @@
     "greeting": {
       "ru": "Привет, я Ева",
       "en": "Hi, I’m Eva",
-      "ko": "안녕하세요, 에바"
+      "ko": "안녕하세요, 에바입니다"
     }
   },
   "sections": {
@@ -816,7 +816,7 @@
       "id": "edu-core",
       "title": {
         "ru": "Основное образование",
-        "en": "Core Education",
+        "en": "Vocational Education",
         "ko": "직업 전문 교육"
       },
       "place": {
@@ -2587,15 +2587,15 @@
       "url": "",
       "versions": {
         "ru": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-ru-o3kksp.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-ru-cl8u2e.docx",
           "url": ""
         },
         "en": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-en-a4bl7j.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-en-4f4lta.docx",
           "url": ""
         },
         "ko": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-ko-w17671.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-ko-vunbik.docx",
           "url": ""
         }
       }
@@ -2614,15 +2614,15 @@
       "featured": true,
       "versions": {
         "ru": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ru-ivibkb.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ru-cnczy1.docx",
           "url": ""
         },
         "en": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-en-gxd83d.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-en-gt9dxd.docx",
           "url": ""
         },
         "ko": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-hke7vq.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-5klwn1.docx",
           "url": ""
         }
       }
@@ -2748,8 +2748,8 @@
     },
     "educationIntro": {
       "ru": "Учёба, программы и курсы — полный список.",
-      "en": "Degrees, programmes and courses: the full list.",
-      "ko": "학위, 프로그램, 강좌의 전체 목록입니다."
+      "en": "Education, training and certificates: the full list.",
+      "ko": "교육 과정 및 수료 내역 전체 목록입니다."
     },
     "achievementsLink": {
       "ru": "Все достижения",
