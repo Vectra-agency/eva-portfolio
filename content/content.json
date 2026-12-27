@@ -245,6 +245,38 @@
     ],
     "items": [
       {
+        "id": "pub-td3xxb3",
+        "category": "articles",
+        "title": {
+          "ru": "Корейские чаи, которые согреют в январе",
+          "en": "Korean Teas to Warm You Up in January",
+          "ko": "1월을 따뜻하게 해 줄 한국 전통차"
+        },
+        "outlet": {
+          "ru": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Знакомство с традиционными корейскими чаями, которые дарят тепло и уют в холодные зимние дни.",
+          "en": "Discover traditional Korean teas that bring warmth and comfort to cold winter days.",
+          "ko": "추운 겨울날 몸과 마음에 온기를 더해 주는 한국 전통차를 소개합니다."
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover07-r41v01.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover07-9ponev.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover07-vujj21.webp"
+          }
+        }
+      },
+      {
         "id": "pub-0bpboof",
         "category": "articles",
         "title": {
@@ -275,6 +307,44 @@
           },
           "ko": {
             "cover": "/uploads/covers/koarticlecover06-o5esjz.webp"
+          }
+        }
+      },
+      {
+        "id": "pub-ln43b3j",
+        "category": "interviews",
+        "title": {
+          "ru": "Путь к сердцам российских читателей: корейская литература глазами переводчика Надежды Беловой",
+          "en": "Finding a Way into Russian Readers’ Hearts: Korean Literature Through the Eyes of Translator Nadezhda Belova",
+          "ko": "러시아 독자의 마음을 향해: 번역가 나데즈다 벨로바가 바라본 한국문학"
+        },
+        "outlet": {
+          "ru": "DCN/TWK",
+          "en": "DCN/TWK",
+          "ko": "DCN/TWK"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Интервью с Надеждой Беловой о переводе корейской литературы и интересе российских читателей, дополненное данными Института литературного перевода Кореи. Благодаря работе над материалом российское издание романа «Госпожа Сим — киллер» было добавлено в официальный каталог института.",
+          "en": "An interview with Nadezhda Belova on translating Korean literature and its reception in Russia, supported by data from the Literature Translation Institute of Korea. As a result of the reporting, the Russian edition of Mrs. Shim Is a Killer was added to the institute’s official catalogue.",
+          "ko": "나데즈다 벨로바와의 인터뷰와 한국문학번역원 자료를 바탕으로 한국문학 번역과 러시아 독자들의 관심을 살펴봅니다. 취재를 계기로 『심여사는 킬러』 러시아어판이 한국문학번역원의 공식 도서 목록에 추가되었습니다."
+        },
+        "cover": null,
+        "links": {
+          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358",
+          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2855"
+        },
+        "featured": true,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn05-zmhil1.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn05-mm1lje.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn05-7e3ono.webp"
           }
         }
       },
@@ -311,44 +381,6 @@
           },
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn03-8ggffz.webp"
-          }
-        }
-      },
-      {
-        "id": "pub-ln43b3j",
-        "category": "interviews",
-        "title": {
-          "ru": "Путь к сердцам российских читателей: корейская литература глазами переводчика Надежды Беловой",
-          "en": "Finding a Way into Russian Readers’ Hearts: Korean Literature Through the Eyes of Translator Nadezhda Belova",
-          "ko": "러시아 독자의 마음을 향해: 번역가 나데즈다 벨로바가 바라본 한국문학"
-        },
-        "outlet": {
-          "ru": "DCN/TWK",
-          "en": "DCN/TWK",
-          "ko": "DCN/TWK"
-        },
-        "date": "2026-12",
-        "description": {
-          "ru": "Интервью с Надеждой Беловой о переводе корейской литературы и интересе российских читателей, дополненное данными Института литературного перевода Кореи.",
-          "en": "An interview with Nadezhda Belova on translating Korean literature and its reception in Russia, supported by data from the Literature Translation Institute of Korea.",
-          "ko": "나데즈다 벨로바와의 인터뷰와 한국문학번역원 자료를 바탕으로 한국문학 번역과 러시아 독자들의 관심을 살펴봅니다."
-        },
-        "cover": null,
-        "links": {
-          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
-          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358",
-          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2855"
-        },
-        "featured": true,
-        "versions": {
-          "ru": {
-            "cover": "/uploads/covers/articlecoverdcn05-zmhil1.webp"
-          },
-          "en": {
-            "cover": "/uploads/covers/engarticlecoverdcn05-mm1lje.webp"
-          },
-          "ko": {
-            "cover": "/uploads/covers/koarticlecoverdcn05-7e3ono.webp"
           }
         }
       },
@@ -405,7 +437,7 @@
         },
         "cover": null,
         "links": {
-          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3306&utm_source=chatgpt.com"
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3306"
         },
         "versions": {
           "ru": {
@@ -441,9 +473,9 @@
         },
         "cover": null,
         "links": {
-          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264&utm_source=chatgpt.com",
-          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com",
-          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com"
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264",
+          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782",
+          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2782"
         },
         "versions": {
           "ru": {
@@ -456,7 +488,7 @@
             "cover": "/uploads/covers/koarticlecoverdcn02-nf5gh7.webp"
           }
         },
-        "featured": false
+        "featured": true
       },
       {
         "id": "pub-nzw1r1v",
@@ -518,7 +550,8 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecover04-8e61kw.webp"
           }
-        }
+        },
+        "featured": false
       },
       {
         "id": "pub-p5n79dt",
@@ -594,8 +627,8 @@
         },
         "outlet": {
           "ru": "KANTORE",
-          "en": "DCN",
-          "ko": "DCN"
+          "en": "KANTORE",
+          "ko": "KANTORE"
         },
         "date": "2026-11",
         "description": {
@@ -672,9 +705,9 @@
         "ko": "국제 문화 교류"
       },
       "place": {
-        "ru": "UNESCO",
-        "en": "UNESCO",
-        "ko": "UNESCO"
+        "ru": "Университет Корё (K-MOOC)",
+        "en": "Korea University (K-MOOC)",
+        "ko": "고려대학교 (K-MOOC)"
       },
       "period": "2026",
       "featured": false
@@ -853,7 +886,7 @@
         "date": "2026-12",
         "theme": "journalism",
         "image": "/uploads/certificates/content-verification-strategy-jy2fk6.jpg",
-        "featured": true,
+        "featured": false,
         "file": "/uploads/certificates/content-verification-strategy-f068h4.pdf"
       },
       {
@@ -997,7 +1030,7 @@
         "date": "2026-11",
         "theme": "theme-mkm0kby",
         "image": "/uploads/certificates/arizona-state-university-global-entrepreneurship-4thug8.jpg",
-        "featured": true,
+        "featured": false,
         "file": "/uploads/certificates/arizona-state-university-global-entrepreneurship-jozc3d.pdf"
       },
       {
@@ -1015,7 +1048,7 @@
         "date": "2026-11",
         "theme": "luxury",
         "image": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-m7v7j1.jpg",
-        "featured": true,
+        "featured": false,
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
       },
       {
@@ -1673,7 +1706,7 @@
         "date": "2026-12",
         "theme": "relations",
         "image": null,
-        "featured": false,
+        "featured": true,
         "versions": {
           "ru": {
             "file": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-pa1w85.pdf",
@@ -1735,7 +1768,7 @@
         "date": "2026-12",
         "theme": "journalism",
         "image": "/uploads/certificates/cert-4-fk615i.jpg",
-        "featured": false,
+        "featured": true,
         "file": "/uploads/certificates/cert-4-coohzb.pdf"
       },
       {
@@ -2067,7 +2100,7 @@
         "date": "2026-12",
         "theme": "theme-1dw80pd",
         "image": "/uploads/certificates/cert-26-eor6je.jpg",
-        "featured": false,
+        "featured": true,
         "file": "/uploads/certificates/cert-26-ds1j85.pdf",
         "versions": {
           "ko": {
@@ -2444,7 +2477,7 @@
     {
       "id": "rec-bx9tlcu",
       "title": {
-        "ru": "Сертификат профессиональной деятельности KANTORE",
+        "ru": "Сертификат участника программы KANTORE Supporters",
         "en": "KANTORE Supporters Certificate",
         "ko": "KANTORE 서포터즈 활동 증명서"
       },
