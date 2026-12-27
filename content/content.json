@@ -245,6 +245,77 @@
     ],
     "items": [
       {
+        "id": "pub-ln43b3j",
+        "category": "articles",
+        "title": {
+          "ru": "Путь к сердцам российских читателей: корейская литература глазами переводчика Надежды Беловой",
+          "en": "Finding a Way into Russian Readers’ Hearts: Korean Literature Through the Eyes of Translator Nadezhda Belova",
+          "ko": "러시아 독자의 마음을 향해: 번역가 나데즈다 벨로바가 바라본 한국문학"
+        },
+        "outlet": {
+          "ru": "DCN/TWK",
+          "en": "DCN/TWK",
+          "ko": "DCN/TWK"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Интервью с Надеждой Беловой о переводе корейской литературы и интересе российских читателей, дополненное данными Института литературного перевода Кореи.",
+          "en": "An interview with Nadezhda Belova on translating Korean literature and its reception in Russia, supported by data from the Literature Translation Institute of Korea.",
+          "ko": "나데즈다 벨로바와의 인터뷰와 한국문학번역원 자료를 바탕으로 한국문학 번역과 러시아 독자들의 관심을 살펴봅니다."
+        },
+        "cover": null,
+        "links": {
+          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358"
+        },
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn05-zmhil1.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn05-mm1lje.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn05-7e3ono.webp"
+          }
+        }
+      },
+      {
+        "id": "pub-0q23dq0",
+        "category": "articles",
+        "title": {
+          "ru": "Корея на страницах книг: что читают в России и о чём говорят на фестивале K-Book в Москве",
+          "en": "Korea on the Page: What Russia Is Reading and What Readers Are Discussing at Moscow’s K-Book Festival",
+          "ko": "책으로 만나는 한국: 러시아 독자들이 읽는 책과 모스크바 K-Book 페스티벌 이야기"
+        },
+        "outlet": {
+          "ru": "DCN/TWK",
+          "en": "DCN/TWK",
+          "ko": "DCN/TWK"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "О московском фестивале K-Book, интересе российских читателей к корейской литературе и беседе с переводчиком Екатериной Похолковой. Материал направлен в редакцию.",
+          "en": "Moscow’s K-Book Festival, Russian readers’ interest in Korean literature, and a conversation with translator Ekaterina Pokholkova. Submitted to the editorial team.",
+          "ko": "모스크바 K-Book 페스티벌과 러시아 독자들의 한국문학에 대한 관심, 번역가 예카테리나 포홀코바와의 대화를 소개합니다. 편집부에 제출한 기사입니다."
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecoverdcn04-p1bwl8.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecoverdcn04-l58em0.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecoverdcn04-9jxs7t.webp"
+          }
+        }
+      },
+      {
         "id": "pub-d0yw9mf",
         "category": "reviews",
         "title": {
