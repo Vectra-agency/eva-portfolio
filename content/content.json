@@ -246,7 +246,7 @@
     "items": [
       {
         "id": "pub-4yag7by",
-        "category": "reviews",
+        "category": "reports",
         "title": {
           "ru": "Лица, которые увидела машина: корейское медиаискусство в Санкт-Петербурге",
           "en": "Faces Seen by the Machine: Korean Media Art in Saint Petersburg",
@@ -267,7 +267,7 @@
         "links": {
           "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
         },
-        "featured": false,
+        "featured": true,
         "versions": {
           "ru": {
             "cover": "/uploads/covers/articlecoverdcn03-zk0muy.webp"
@@ -282,7 +282,7 @@
       },
       {
         "id": "pub-ln43b3j",
-        "category": "articles",
+        "category": "interviews",
         "title": {
           "ru": "Путь к сердцам российских читателей: корейская литература глазами переводчика Надежды Беловой",
           "en": "Finding a Way into Russian Readers’ Hearts: Korean Literature Through the Eyes of Translator Nadezhda Belova",
@@ -304,7 +304,7 @@
           "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
           "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358"
         },
-        "featured": false,
+        "featured": true,
         "versions": {
           "ru": {
             "cover": "/uploads/covers/articlecoverdcn05-zmhil1.webp"
@@ -382,7 +382,8 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn01-54jizl.webp"
           }
-        }
+        },
+        "featured": false
       },
       {
         "id": "pub-poetry",
@@ -418,7 +419,8 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn02-nf5gh7.webp"
           }
-        }
+        },
+        "featured": false
       },
       {
         "id": "pub-nzw1r1v",
