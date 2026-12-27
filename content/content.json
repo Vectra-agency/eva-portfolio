@@ -87,7 +87,7 @@
         "en": "Cases",
         "ko": "사례"
       },
-      "hidden": true
+      "hidden": false
     },
     "education": {
       "title": {
@@ -696,15 +696,35 @@
       },
       "date": "2026-12",
       "summary": {
-        "ru": "Выставка «Пока собирается мир» в Цифергаузе и интервью с дуэтом Shinseungback Kimyonghun о проекте Cloud Face, машинном зрении и человеческом восприятии.",
-        "en": "The exhibition While the World Is in Making at the Tsifergaus Gallery and an interview with Shinseungback Kimyonghun about Cloud Face, machine vision and human perception.",
-        "ko": "치페르가우즈에서 열린 《세계가 형성되는 동안》 전시와 신승백 김용훈의 인터뷰를 통해 〈구름 얼굴〉, 기계의 시각과 인간의 지각을 살펴봅니다."
+        "ru": "Международный журналистский проект о современном корейском медиаискусстве, основанный на личном посещении выставки «Пока собирается мир» в Цифергаузе и авторском интервью с южнокорейским художественным дуэтом Shinseungback Kimyonghun. В центре материала находятся проекты Cloud Face и Nonfacial Portrait, машинное зрение и особенности человеческого восприятия.",
+        "en": "An international journalism project exploring contemporary Korean media art through a firsthand visit to the exhibition at the Tsifergaus art space in St. Petersburg and an original interview with the South Korean artistic duo Shinseungback Kimyonghun. The feature examines Cloud Face and Nonfacial Portrait, machine vision, and human perception.",
+        "ko": "상트페테르부르크의 치페르가우스(Tsifergaus) 전시 공간을 직접 방문하고 한국 미디어아트 듀오 신승백 김용훈과의 인터뷰를 바탕으로 진행한 국제 저널리즘 프로젝트입니다. Cloud Face와 Nonfacial Portrait를 중심으로 기계 시각과 인간의 지각, 현대 미디어아트의 관계를 조명했습니다."
       },
-      "task": {},
-      "research": {},
-      "sources": {},
-      "contribution": {},
-      "result": {},
+      "task": {
+        "ru": "Подготовить оригинальный журналистский материал для южнокорейского издания DCN, раскрывающий присутствие современного корейского медиаискусства в российском культурном пространстве. Представить произведения художников в международном контексте и познакомить читателей с авторским замыслом через прямой диалог с создателями.",
+        "en": "To produce an original journalistic feature for the South Korean publication DCN, exploring the presence of contemporary Korean media art within the Russian cultural landscape. The project aimed to contextualize the artworks internationally and introduce readers to the artists’ intentions through direct dialogue with their creators.",
+        "ko": "러시아의 문화적 맥락 속에서 한국 현대 미디어아트를 소개하는 독창적인 기사를 한국 매체 DCN에 기고하는 것을 목표로 했습니다. 작품의 국제적 의미를 살펴보고 작가들과의 직접적인 소통을 통해 작품의 창작 의도와 예술적 관점을 독자들에게 전달하고자 했습니다."
+      },
+      "research": {
+        "ru": "Личное посещение выставки и изучение представленных произведений, исследование творческой практики художественного дуэта, принципов машинного распознавания лиц и взаимодействия искусства с цифровыми технологиями. Подготовка семи вопросов для письменного интервью, установление прямого контакта с художниками и дополнительные запросы представителям выставочного проекта.",
+        "en": "Firsthand exhibition research, examination of the artworks, and background research into the duo’s artistic practice, machine-based facial recognition, and the relationship between art and digital technologies. The research process included developing seven written interview questions, establishing direct contact with the artists, and reaching out to additional exhibition representatives.",
+        "ko": "전시 현장을 직접 방문하여 작품을 관찰하고, 작가들의 예술적 작업과 기계 기반 얼굴 인식 기술, 예술과 디지털 기술의 관계를 조사했습니다. 총 7개의 서면 인터뷰 질문을 구성하고 작가들에게 직접 연락했으며, 추가 자료 확보를 위해 전시 관계자들에게도 문의했습니다."
+      },
+      "sources": {
+        "ru": "Первичные источники: письменное интервью с Shinseungback Kimyonghun (Shin Seung Back и Kim Yong Hun), предоставленные художниками изображения произведений и авторские подписи, собственные наблюдения и фотографии с выставки. Дополнительные источники: официальные материалы о выставке и творческой деятельности художников.",
+        "en": "Primary sources included a written interview with Shinseungback Kimyonghun (Shin Seung Back and Kim Yong Hun), artwork images and captions supplied by the artists, and firsthand observations and original exhibition photography. Additional sources included official materials on the exhibition and the artists’ practice.",
+        "ko": "주요 1차 자료는 신승백 김용훈(신승백, 김용훈)과의 서면 인터뷰, 작가들이 직접 제공한 작품 이미지와 사진 설명, 전시 현장에서의 직접 관찰 및 자체 촬영 사진입니다. 전시와 작가들의 활동에 관한 공식 자료도 참고했습니다."
+      },
+      "contribution": {
+        "ru": "Самостоятельный выбор темы и разработка концепции материала, посещение выставки, фотосъёмка, поиск источников, организация международной переписки, подготовка вопросов и проведение письменного интервью. Анализ полученных ответов, написание и структурирование статьи, подготовка англоязычной и корейскоязычной редакционных версий, подбор визуальных материалов и сопровождение публикации.",
+        "en": "Independent topic selection and editorial concept development, on-site exhibition research, photography, source identification, international correspondence, interview preparation, and conducting a written interview. Responsibilities also included analyzing the artists’ responses, writing and structuring the feature, preparing English and Korean editorial versions, selecting visual materials, and coordinating publication-related communication.",
+        "ko": "기사 주제 선정과 기획, 전시 현장 취재 및 사진 촬영, 취재원 발굴, 국제 서신 교환, 인터뷰 질문 작성 및 서면 인터뷰 진행을 담당했습니다. 또한 인터뷰 답변 분석, 기사 집필 및 구성, 영어·한국어 원고 준비, 시각 자료 선정과 기사 게재 관련 소통을 진행했습니다."
+      },
+      "result": {
+        "ru": "Материал опубликован в южнокорейском издании DCN в декабре 2026 года. Получены подробные авторские ответы на семь вопросов и визуальные материалы непосредственно от художников. После публикации художественный дуэт выразил благодарность за содержательное освещение проектов Cloud Face и Nonfacial Portrait. Кейс демонстрирует опыт самостоятельной международной журналистской работы, взаимодействия с первичными источниками и освещения современного искусства.",
+        "en": "The feature was published by the South Korean publication DCN in December 2026. Detailed responses to seven interview questions and visual materials were obtained directly from the artists. Following publication, the duo expressed appreciation for the thoughtful coverage of Cloud Face and Nonfacial Portrait. The project demonstrates independent international reporting, primary-source research, and contemporary arts journalism.",
+        "ko": "2026년 12월 한국 매체 DCN에 기사가 게재되었습니다. 작가들로부터 총 7개 질문에 대한 상세한 답변과 작품 이미지 자료를 직접 확보했습니다. 기사 게재 후 작가들은 Cloud Face와 Nonfacial Portrait를 깊이 있게 다룬 기사에 감사의 뜻을 전했습니다. 본 프로젝트는 독립적인 국제 취재 역량, 1차 자료 활용 능력 및 현대미술 분야의 저널리즘 경험을 보여 줍니다."
+      },
       "cover": null,
       "versions": {
         "ru": {
@@ -2851,5 +2871,16 @@
       "en": "Studio",
       "ko": "스튜디오"
     }
-  }
+  },
+  "sectionOrder": [
+    "experience",
+    "recommendations",
+    "publications",
+    "cases",
+    "education",
+    "awards",
+    "achievements",
+    "contacts",
+    "downloads"
+  ]
 }
