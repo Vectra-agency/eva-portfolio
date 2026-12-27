@@ -690,40 +690,40 @@
         "ko": "기계가 발견한 얼굴들: 상트페테르부르크에서 만난 한국 미디어아트"
       },
       "outlet": {
-        "ru": "DCN/TWK",
-        "en": "DCN/TWK",
-        "ko": "DCN/TWK"
+        "ru": "Diplomatic Culture News (DCN)",
+        "en": "Diplomatic Culture News (DCN)",
+        "ko": "외교문화뉴스(DCN)"
       },
       "date": "2026-12",
       "summary": {
-        "ru": "Международный журналистский проект о современном корейском медиаискусстве, основанный на личном посещении выставки «Пока собирается мир» в Цифергаузе и авторском интервью с южнокорейским художественным дуэтом Shinseungback Kimyonghun. В центре материала находятся проекты Cloud Face и Nonfacial Portrait, машинное зрение и особенности человеческого восприятия.",
-        "en": "An international journalism project exploring contemporary Korean media art through a firsthand visit to the exhibition at the Tsifergaus art space in St. Petersburg and an original interview with the South Korean artistic duo Shinseungback Kimyonghun. The feature examines Cloud Face and Nonfacial Portrait, machine vision, and human perception.",
-        "ko": "상트페테르부르크의 치페르가우스(Tsifergaus) 전시 공간을 직접 방문하고 한국 미디어아트 듀오 신승백 김용훈과의 인터뷰를 바탕으로 진행한 국제 저널리즘 프로젝트입니다. Cloud Face와 Nonfacial Portrait를 중심으로 기계 시각과 인간의 지각, 현대 미디어아트의 관계를 조명했습니다."
+        "ru": "Авторский репортаж и письменное интервью с южнокорейским дуэтом медиахудожников Shinseungback Kimyonghun. Поводом стала выставка «Пока собирается мир» в галерее цифрового искусства «Цифергауз» в Санкт-Петербурге. В материале сопоставлены проект Cloud Face (2012), представленный на выставке, и связанный с ним проект Nonfacial Portrait (с 2018 года).",
+        "en": "An original feature and written interview with the South Korean media art duo Shinseungback Kimyonghun. The project began with a visit to While the World Is in Making at the Zifergauz digital art gallery in Saint Petersburg. It compares Cloud Face (2012), featured in the exhibition, with the related project Nonfacial Portrait (2018–ongoing).",
+        "ko": "한국 미디어아트 듀오 신승백 김용훈과의 서면 인터뷰를 바탕으로 작성한 현장 르포입니다. 상트페테르부르크 디지털아트 갤러리 치페르가우즈(Zifergauz)의 국제전 《세계가 형성되는 동안》(While the World Is in Making)을 계기로 기획했습니다. 전시작 〈구름 얼굴〉(Cloud Face, 2012)과 관련 프로젝트 〈넌페이셜 포트레이트〉(Nonfacial Portrait, 2018년~현재)를 비교해 살펴봤습니다."
       },
       "task": {
-        "ru": "Подготовить оригинальный журналистский материал для южнокорейского издания DCN, раскрывающий присутствие современного корейского медиаискусства в российском культурном пространстве. Представить произведения художников в международном контексте и познакомить читателей с авторским замыслом через прямой диалог с создателями.",
-        "en": "To produce an original journalistic feature for the South Korean publication DCN, exploring the presence of contemporary Korean media art within the Russian cultural landscape. The project aimed to contextualize the artworks internationally and introduce readers to the artists’ intentions through direct dialogue with their creators.",
-        "ko": "러시아의 문화적 맥락 속에서 한국 현대 미디어아트를 소개하는 독창적인 기사를 한국 매체 DCN에 기고하는 것을 목표로 했습니다. 작품의 국제적 의미를 살펴보고 작가들과의 직접적인 소통을 통해 작품의 창작 의도와 예술적 관점을 독자들에게 전달하고자 했습니다."
+        "ru": "Подготовить материал о современном искусстве для южнокорейского издания Diplomatic Culture News (DCN), объяснив, как корейские художники исследуют различия между человеческим восприятием и машинным зрением. Связать международную выставку в Санкт-Петербурге с более широким контекстом творчества дуэта.",
+        "en": "To produce a cultural feature for South Korean outlet Diplomatic Culture News (DCN), explaining how Korean artists explore the differences between human perception and machine vision. The aim was to connect the international exhibition in Saint Petersburg with the duo’s broader artistic practice.",
+        "ko": "한국 매체 외교문화뉴스(DCN)에 기고할 문화예술 기사를 작성하고, 한국 작가들이 인간의 지각과 기계 시각의 차이를 어떻게 탐구하는지 독자에게 소개하는 것이 목표였습니다. 상트페테르부르크 국제전을 두 작가의 폭넓은 작품 활동과 연결해 조명하고자 했습니다."
       },
       "research": {
-        "ru": "Личное посещение выставки и изучение представленных произведений, исследование творческой практики художественного дуэта, принципов машинного распознавания лиц и взаимодействия искусства с цифровыми технологиями. Подготовка семи вопросов для письменного интервью, установление прямого контакта с художниками и дополнительные запросы представителям выставочного проекта.",
-        "en": "Firsthand exhibition research, examination of the artworks, and background research into the duo’s artistic practice, machine-based facial recognition, and the relationship between art and digital technologies. The research process included developing seven written interview questions, establishing direct contact with the artists, and reaching out to additional exhibition representatives.",
-        "ko": "전시 현장을 직접 방문하여 작품을 관찰하고, 작가들의 예술적 작업과 기계 기반 얼굴 인식 기술, 예술과 디지털 기술의 관계를 조사했습니다. 총 7개의 서면 인터뷰 질문을 구성하고 작가들에게 직접 연락했으며, 추가 자료 확보를 위해 전시 관계자들에게도 문의했습니다."
+        "ru": "28 ноября 2026 года посетила выставку, изучила экспозицию и сделала собственные фотографии. Исследовала историю проектов, принципы автоматического обнаружения лиц и контекст их международных показов. Направила художникам семь вопросов и запросила материалы у представителей выставки.",
+        "en": "I visited the exhibition on 28 November 2026, examined the installation and took my own photographs. I researched the projects’ histories, automated face detection and their international exhibition contexts, sent seven questions to the artists, and requested materials from exhibition representatives.",
+        "ko": "2026년 11월 28일 전시장을 직접 방문해 작품을 살펴보고 사진을 촬영했습니다. 프로젝트의 제작 배경과 얼굴 검출 기술, 해외 전시 이력을 조사했습니다. 작가들에게 서면 인터뷰 질문 7개를 보냈으며 전시 관계자에게도 자료를 요청했습니다."
       },
       "sources": {
-        "ru": "Первичные источники: письменное интервью с Shinseungback Kimyonghun (Shin Seung Back и Kim Yong Hun), предоставленные художниками изображения произведений и авторские подписи, собственные наблюдения и фотографии с выставки. Дополнительные источники: официальные материалы о выставке и творческой деятельности художников.",
-        "en": "Primary sources included a written interview with Shinseungback Kimyonghun (Shin Seung Back and Kim Yong Hun), artwork images and captions supplied by the artists, and firsthand observations and original exhibition photography. Additional sources included official materials on the exhibition and the artists’ practice.",
-        "ko": "주요 1차 자료는 신승백 김용훈(신승백, 김용훈)과의 서면 인터뷰, 작가들이 직접 제공한 작품 이미지와 사진 설명, 전시 현장에서의 직접 관찰 및 자체 촬영 사진입니다. 전시와 작가들의 활동에 관한 공식 자료도 참고했습니다."
+        "ru": "Письменное интервью с участниками дуэта, предоставленные ими изображения Cloud Face и подписи к ним, собственные наблюдения и фотографии. Дополнительные источники: официальные материалы галереи и документация проектов художников.",
+        "en": "A written interview with the duo, Cloud Face images and captions supplied by the artists, and my own observations and photographs. Additional sources included official gallery materials and the artists’ project documentation.",
+        "ko": "신승백 김용훈과의 서면 인터뷰, 작가들이 제공한 〈구름 얼굴〉 작품 이미지와 캡션, 현장 관찰 및 직접 촬영한 사진을 1차 자료로 활용했습니다. 갤러리 공식 자료와 작가들의 프로젝트 소개 자료도 참고했습니다."
       },
       "contribution": {
-        "ru": "Самостоятельный выбор темы и разработка концепции материала, посещение выставки, фотосъёмка, поиск источников, организация международной переписки, подготовка вопросов и проведение письменного интервью. Анализ полученных ответов, написание и структурирование статьи, подготовка англоязычной и корейскоязычной редакционных версий, подбор визуальных материалов и сопровождение публикации.",
-        "en": "Independent topic selection and editorial concept development, on-site exhibition research, photography, source identification, international correspondence, interview preparation, and conducting a written interview. Responsibilities also included analyzing the artists’ responses, writing and structuring the feature, preparing English and Korean editorial versions, selecting visual materials, and coordinating publication-related communication.",
-        "ko": "기사 주제 선정과 기획, 전시 현장 취재 및 사진 촬영, 취재원 발굴, 국제 서신 교환, 인터뷰 질문 작성 및 서면 인터뷰 진행을 담당했습니다. 또한 인터뷰 답변 분석, 기사 집필 및 구성, 영어·한국어 원고 준비, 시각 자료 선정과 기사 게재 관련 소통을 진행했습니다."
+        "ru": "Самостоятельно выбрала тему, разработала концепцию, провела репортажную работу на выставке и письменное интервью. Сопоставила авторские ответы с контекстом выставки, написала статью, подготовила английскую и корейскую версии для редакции, отобрала семь изображений и указала их источники.",
+        "en": "I independently selected and developed the story, conducted on-site reporting and a written interview, and contextualised the artists’ answers. I wrote the feature, prepared English and Korean versions for the editors, selected seven images and documented their sources.",
+        "ko": "기사 주제 선정과 기획, 현장 취재, 서면 인터뷰를 독립적으로 진행했습니다. 작가들의 답변을 전시 맥락과 연결해 분석하고 기사를 집필했으며, 편집부에 제출할 영어·한국어 원고를 준비했습니다. 이미지 7장을 선정하고 출처를 표기했습니다."
       },
       "result": {
-        "ru": "Материал опубликован в южнокорейском издании DCN в декабре 2026 года. Получены подробные авторские ответы на семь вопросов и визуальные материалы непосредственно от художников. После публикации художественный дуэт выразил благодарность за содержательное освещение проектов Cloud Face и Nonfacial Portrait. Кейс демонстрирует опыт самостоятельной международной журналистской работы, взаимодействия с первичными источниками и освещения современного искусства.",
-        "en": "The feature was published by the South Korean publication DCN in December 2026. Detailed responses to seven interview questions and visual materials were obtained directly from the artists. Following publication, the duo expressed appreciation for the thoughtful coverage of Cloud Face and Nonfacial Portrait. The project demonstrates independent international reporting, primary-source research, and contemporary arts journalism.",
-        "ko": "2026년 12월 한국 매체 DCN에 기사가 게재되었습니다. 작가들로부터 총 7개 질문에 대한 상세한 답변과 작품 이미지 자료를 직접 확보했습니다. 기사 게재 후 작가들은 Cloud Face와 Nonfacial Portrait를 깊이 있게 다룬 기사에 감사의 뜻을 전했습니다. 본 프로젝트는 독립적인 국제 취재 역량, 1차 자료 활용 능력 및 현대미술 분야의 저널리즘 경험을 보여 줍니다."
+        "ru": "13 декабря 2026 года статья с моей подписью опубликована в DCN на корейском языке. Получены ответы на семь вопросов и изображения непосредственно от художников. После публикации дуэт поблагодарил меня за анализ работ и включение Nonfacial Portrait, позволившее представить их практику в более широком контексте.",
+        "en": "The Korean-language feature appeared under my byline in DCN on 13 December 2026. The artists responded to all seven questions and supplied images. After publication, the duo thanked me for the analysis and for including Nonfacial Portrait, which placed their work in a broader context.",
+        "ko": "2026년 12월 13일 외교문화뉴스에 제 이름으로 한국어 기사가 게재되었습니다. 작가들로부터 7개 질문에 대한 답변과 작품 이미지를 직접 받았습니다. 게재 후 두 작가는 작품 분석과 〈넌페이셜 포트레이트〉를 함께 소개해 자신들의 작업을 더 넓은 맥락에서 다룬 점에 감사를 전했습니다."
       },
       "cover": null,
       "versions": {
@@ -2743,34 +2743,34 @@
       "ko": "전체 프로젝트 사례"
     },
     "casesIntro": {
-      "ru": "Как устроена работа над материалами: задача, исследование, источники, личный вклад и результат.",
-      "en": "How the work was done: the task, the research, the sources, my part and the result.",
-      "ko": "과제, 리서치, 취재원, 나의 역할과 결과까지 작업 과정을 소개합니다."
+      "ru": "Цель материала, методы работы, источники, личный вклад и результат.",
+      "en": "The objective, reporting methods, sources, my contribution and the outcome.",
+      "ko": "취재 목표, 취재 방법, 취재원 및 자료, 담당 역할과 취재 결과를 소개합니다."
     },
     "caseTask": {
       "ru": "Задача",
-      "en": "Task",
-      "ko": "과제"
+      "en": "Objective",
+      "ko": "취재 목표"
     },
     "caseResearch": {
-      "ru": "Исследование",
-      "en": "Research",
-      "ko": "리서치"
+      "ru": "Методы работы",
+      "en": "Reporting methods",
+      "ko": "취재 방법"
     },
     "caseSources": {
       "ru": "Источники",
       "en": "Sources",
-      "ko": "취재원과 자료"
+      "ko": "취재원 및 자료"
     },
     "caseContribution": {
       "ru": "Личный вклад",
-      "en": "My role",
-      "ko": "나의 역할"
+      "en": "My contribution",
+      "ko": "담당 역할"
     },
     "caseResult": {
       "ru": "Результат",
-      "en": "Result",
-      "ko": "결과"
+      "en": "Outcome",
+      "ko": "취재 결과"
     },
     "educationLink": {
       "ru": "Всё образование",
