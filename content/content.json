@@ -1938,6 +1938,60 @@
             "image": "/uploads/certificates/cert-26-1it5vj.jpg"
           }
         }
+      },
+      {
+        "id": "cert-4wafufd",
+        "title": {
+          "ko": "취재원 보호",
+          "en": "Source protection",
+          "ru": "Защита источников информации"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/source-protection-84a29f.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/source-protection-sfal47.pdf"
+      },
+      {
+        "id": "cert-ckap75h",
+        "title": {
+          "ko": "모바일 저널리즘: 첫걸음",
+          "en": "Mobile Journalism: Getting Started",
+          "ru": "Мобильная журналистика: первые шаги"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/mobile-journalism-getting-started-rwf7qd.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/mobile-journalism-getting-started-r4rnxh.pdf"
+      },
+      {
+        "id": "cert-4rhdict",
+        "title": {
+          "ko": "허위정보에 대한 재고: 심리학, 프리벙킹 및 확산 방지를 위한 기타 전략",
+          "en": "Rethinking Disinformation: psychology, prebunking and other tactics to halt the spread",
+          "ru": "Переосмысление дезинформации: психология, превентивное опровержение и другие методы борьбы с её распространением"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--5yvngu.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
       }
     ]
   },
