@@ -245,6 +245,40 @@
     ],
     "items": [
       {
+        "id": "pub-0bpboof",
+        "category": "articles",
+        "title": {
+          "ru": "Рождество по-корейски: как Сеул встречает самый романтичный праздник зимы",
+          "en": "Christmas, Korean Style: How Seoul Celebrates the Most Romantic Holiday of Winter",
+          "ko": "한국의 크리스마스: 서울은 겨울의 가장 로맨틱한 날을 어떻게 맞이할까?"
+        },
+        "outlet": {
+          "ru": "KANTORE",
+          "en": "KANTORE",
+          "ko": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Рождественские традиции, праздничные огни и романтическая атмосфера зимнего Сеула.",
+          "en": "Christmas traditions, festive lights and the romantic atmosphere of winter in Seoul.",
+          "ko": "크리스마스 전통과 화려한 조명, 겨울 서울의 로맨틱한 분위기를 소개합니다."
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover06-4728t5.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover06-cmja8t.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover06-o5esjz.webp"
+          }
+        }
+      },
+      {
         "id": "pub-4yag7by",
         "category": "reports",
         "title": {
@@ -302,7 +336,8 @@
         "cover": null,
         "links": {
           "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
-          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358"
+          "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358",
+          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2855"
         },
         "featured": true,
         "versions": {
@@ -407,7 +442,8 @@
         "cover": null,
         "links": {
           "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264&utm_source=chatgpt.com",
-          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com"
+          "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com",
+          "ru": "https://www.twk.co.kr/news/articleView.html?idxno=2782&utm_source=chatgpt.com"
         },
         "versions": {
           "ru": {
