@@ -237,79 +237,13 @@
       {
         "id": "reviews",
         "label": {
-          "ru": "Обзоры выставок",
-          "en": "Exhibition Reviews",
-          "ko": "전시 리뷰"
+          "ru": "Культура и лайфстайл",
+          "en": "Culture & Lifestyle",
+          "ko": "문화와 라이프스타일"
         }
       }
     ],
     "items": [
-      {
-        "id": "pub-td3xxb3",
-        "category": "articles",
-        "title": {
-          "ru": "Корейские чаи, которые согреют в январе",
-          "en": "Korean Teas to Warm You Up in January",
-          "ko": "1월을 따뜻하게 해 줄 한국 전통차"
-        },
-        "outlet": {
-          "ru": "KANTORE"
-        },
-        "date": "2026-12",
-        "description": {
-          "ru": "Знакомство с традиционными корейскими чаями, которые дарят тепло и уют в холодные зимние дни.",
-          "en": "Discover traditional Korean teas that bring warmth and comfort to cold winter days.",
-          "ko": "추운 겨울날 몸과 마음에 온기를 더해 주는 한국 전통차를 소개합니다."
-        },
-        "cover": null,
-        "links": {},
-        "featured": false,
-        "versions": {
-          "ru": {
-            "cover": "/uploads/covers/articlecover07-r41v01.webp"
-          },
-          "en": {
-            "cover": "/uploads/covers/engarticlecover07-9ponev.webp"
-          },
-          "ko": {
-            "cover": "/uploads/covers/koarticlecover07-vujj21.webp"
-          }
-        }
-      },
-      {
-        "id": "pub-0bpboof",
-        "category": "articles",
-        "title": {
-          "ru": "Рождество по-корейски: как Сеул встречает самый романтичный праздник зимы",
-          "en": "Christmas, Korean Style: How Seoul Celebrates the Most Romantic Holiday of Winter",
-          "ko": "한국의 크리스마스: 서울은 겨울의 가장 로맨틱한 날을 어떻게 맞이할까?"
-        },
-        "outlet": {
-          "ru": "KANTORE",
-          "en": "KANTORE",
-          "ko": "KANTORE"
-        },
-        "date": "2026-12",
-        "description": {
-          "ru": "Рождественские традиции, праздничные огни и романтическая атмосфера зимнего Сеула.",
-          "en": "Christmas traditions, festive lights and the romantic atmosphere of winter in Seoul.",
-          "ko": "크리스마스 전통과 화려한 조명, 겨울 서울의 로맨틱한 분위기를 소개합니다."
-        },
-        "cover": null,
-        "links": {},
-        "featured": false,
-        "versions": {
-          "ru": {
-            "cover": "/uploads/covers/articlecover06-4728t5.webp"
-          },
-          "en": {
-            "cover": "/uploads/covers/engarticlecover06-cmja8t.webp"
-          },
-          "ko": {
-            "cover": "/uploads/covers/koarticlecover06-o5esjz.webp"
-          }
-        }
-      },
       {
         "id": "pub-ln43b3j",
         "category": "interviews",
@@ -420,7 +354,7 @@
       },
       {
         "id": "pub-d0yw9mf",
-        "category": "reviews",
+        "category": "reports",
         "title": {
           "ko": "서울에서 모스크바와 상트페테르부르크로: 한·러 예술 교류의 새로운 단계",
           "ru": "Из Сеула в Москву и Санкт-Петербург: следующий этап российско-корейского художественного обмена",
@@ -491,8 +425,74 @@
         "featured": true
       },
       {
+        "id": "pub-td3xxb3",
+        "category": "reviews",
+        "title": {
+          "ru": "Корейские чаи, которые согреют в январе",
+          "en": "Korean Teas to Warm You Up in January",
+          "ko": "1월을 따뜻하게 해 줄 한국 전통차"
+        },
+        "outlet": {
+          "ru": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Знакомство с традиционными корейскими чаями, которые дарят тепло и уют в холодные зимние дни.",
+          "en": "Discover traditional Korean teas that bring warmth and comfort to cold winter days.",
+          "ko": "추운 겨울날 몸과 마음에 온기를 더해 주는 한국 전통차를 소개합니다."
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover07-r41v01.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover07-9ponev.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover07-vujj21.webp"
+          }
+        }
+      },
+      {
+        "id": "pub-0bpboof",
+        "category": "reviews",
+        "title": {
+          "ru": "Рождество по-корейски: как Сеул встречает самый романтичный праздник зимы",
+          "en": "Christmas, Korean Style: How Seoul Celebrates the Most Romantic Holiday of Winter",
+          "ko": "한국의 크리스마스: 서울은 겨울의 가장 로맨틱한 날을 어떻게 맞이할까?"
+        },
+        "outlet": {
+          "ru": "KANTORE",
+          "en": "KANTORE",
+          "ko": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "Рождественские традиции, праздничные огни и романтическая атмосфера зимнего Сеула.",
+          "en": "Christmas traditions, festive lights and the romantic atmosphere of winter in Seoul.",
+          "ko": "크리스마스 전통과 화려한 조명, 겨울 서울의 로맨틱한 분위기를 소개합니다."
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover06-4728t5.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover06-cmja8t.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover06-o5esjz.webp"
+          }
+        }
+      },
+      {
         "id": "pub-nzw1r1v",
-        "category": "articles",
+        "category": "reviews",
         "title": {
           "ru": "Сеул: необычные музеи и арт-пространства. Часть 1",
           "en": "Seoul: Unusual Museums and Art Spaces. Part 1",
@@ -519,11 +519,12 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecover05-eofkob.webp"
           }
-        }
+        },
+        "featured": true
       },
       {
         "id": "pub-a0qs163",
-        "category": "articles",
+        "category": "reviews",
         "title": {
           "ru": "Корейская мода: 5 брендов, в которые легко влюбиться",
           "ko": "한국 패션: 사랑에 빠질 만한 브랜드 5곳",
@@ -555,7 +556,7 @@
       },
       {
         "id": "pub-p5n79dt",
-        "category": "articles",
+        "category": "reviews",
         "title": {
           "ru": "Сеул после заката: город, который сложно забыть",
           "ko": "해가 진 서울: 쉽게 잊을 수 없는 도시",
@@ -587,7 +588,7 @@
       },
       {
         "id": "pub-0qo6cy7",
-        "category": "articles",
+        "category": "reviews",
         "title": {
           "ru": "Вкус корейской зимы: 5 лакомств и места, где их попробовать",
           "ko": "한국 겨울의 맛: 겨울 별미 5가지와 맛볼 수 있는 곳",
@@ -619,7 +620,7 @@
       },
       {
         "id": "pub-craft",
-        "category": "articles",
+        "category": "reviews",
         "title": {
           "ru": "Корейская красота: 3 нежных макияжа, которые легко повторить дома",
           "en": "Korean Beauty: 3 Soft Makeup Looks You Can Easily Recreate at Home",
