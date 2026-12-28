@@ -94,6 +94,8 @@ export interface CaseStudy {
   date: string;
   /** One or two sentences: what the case is about. */
   summary: L;
+  /** Professional skills it shows, separated by "·" as the tags of the first screen. */
+  skills?: L;
   task: L;
   research: L;
   sources: L;
@@ -220,6 +222,9 @@ export const UI_KEYS = [
   "caseSources",
   "caseContribution",
   "caseResult",
+  // The button that opens and closes the parts of a case.
+  "caseMore",
+  "caseLess",
   "educationLink",
   "educationTitle",
   "educationIntro",

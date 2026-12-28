@@ -700,6 +700,11 @@
         "en": "An original feature and written interview with the South Korean media art duo Shinseungback Kimyonghun. The project began with a visit to While the World Is in Making at the Zifergauz digital art gallery in Saint Petersburg. It compares Cloud Face (2012), featured in the exhibition, with the related project Nonfacial Portrait (2018–ongoing).",
         "ko": "한국 미디어아트 듀오 신승백 김용훈과의 서면 인터뷰를 바탕으로 작성한 현장 르포입니다. 상트페테르부르크 디지털아트 갤러리 치페르가우즈(Zifergauz)의 국제전 《세계가 형성되는 동안》(While the World Is in Making)을 계기로 기획했습니다. 전시작 〈구름 얼굴〉(Cloud Face, 2012)과 관련 프로젝트 〈넌페이셜 포트레이트〉(Nonfacial Portrait, 2018년~현재)를 비교해 살펴봤습니다."
       },
+      "skills": {
+        "ru": "Международная журналистика · Интервью · Культурная журналистика · Первичные источники · Выездная журналистика · Фотография",
+        "en": "International Journalism · Interviewing · Arts & Culture Journalism · Primary-Source Research · Field Reporting · Photography",
+        "ko": "국제 저널리즘 · 인터뷰 · 문화예술 저널리즘 · 1차 자료 조사 · 현장 취재 · 사진 촬영"
+      },
       "task": {
         "ru": "Подготовить материал о современном искусстве для южнокорейского издания Diplomatic Culture News (DCN), объяснив, как корейские художники исследуют различия между человеческим восприятием и машинным зрением. Связать международную выставку в Санкт-Петербурге с более широким контекстом творчества дуэта.",
         "en": "To produce a cultural feature for South Korean outlet Diplomatic Culture News (DCN), explaining how Korean artists explore the differences between human perception and machine vision. The aim was to connect the international exhibition in Saint Petersburg with the duo’s broader artistic practice.",
@@ -2786,6 +2791,16 @@
       "ru": "Результат",
       "en": "Outcome",
       "ko": "취재 결과"
+    },
+    "caseMore": {
+      "ru": "Развернуть",
+      "en": "Expand",
+      "ko": "펼치기"
+    },
+    "caseLess": {
+      "ru": "Свернуть",
+      "en": "Collapse",
+      "ko": "접기"
     },
     "educationLink": {
       "ru": "Всё образование",

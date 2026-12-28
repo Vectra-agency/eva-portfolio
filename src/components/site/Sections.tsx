@@ -13,6 +13,7 @@ import {
   hasDownloadFile,
   onHome,
   prettyValue,
+  splitTags,
   uid,
   type SitePage,
 } from "@/lib/content";
@@ -465,6 +466,7 @@ export function newCase(featured: boolean): CaseStudy {
     outlet: {},
     date: new Date().toISOString().slice(0, 7),
     summary: {},
+    skills: {},
     task: {},
     research: {},
     sources: {},
@@ -476,13 +478,21 @@ export function newCase(featured: boolean): CaseStudy {
   };
 }
 
+/**
+ * A case: the cover, title, summary and skills always; the parts (task, research…) once the visitor
+ * presses "Expand". The editor opens with them shown, so they can be filled in.
+ */
 function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; order: number[]; style?: React.CSSProperties }) {
   const { content, locale, edit } = useSite();
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? !!edit;
   const base = ["cases", index];
   const cover = coverFor(c, locale);
   const primary = c.links?.[locale] || Object.values(c.links ?? {}).find(Boolean) || "";
   const parts = CASE_PARTS.filter(([key]) => edit || t(c[key], locale));
+  const skills = splitTags(t(c.skills, locale));
   const ownCovers = edit ? LOCALES.filter((l) => hasCover(c.versions?.[l])) : [];
+  const moreId = `${c.id}-parts`;
 
   return (
     <article className={`case${edit ? " ed-item" : ""}${!edit && !cover.cover ? " case--text" : ""}`} data-reveal style={s}>
@@ -516,15 +526,19 @@ function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; 
           )}
         </h3>
         <T path={[...base, "summary"]} as="p" className="case__summary" multiline placeholder="Коротко: о чём кейс" />
-        {parts.length > 0 && (
-          <dl className="case__parts">
-            {parts.map(([key, label, prompt]) => (
-              <div key={key} className="case__part">
-                <T path={["ui", label]} as="dt" className="case__label" />
-                <T path={[...base, key]} as="dd" className="case__text" multiline placeholder={prompt} />
-              </div>
-            ))}
-          </dl>
+        {edit ? (
+          <div className="case__skills">
+            <T path={[...base, "skills"]} placeholder="Компетенции через « · »" />
+            <span className="ed-hint">Профессиональные компетенции: разделяйте точкой «·»</span>
+          </div>
+        ) : (
+          skills.length > 0 && (
+            <ul className="case__skills">
+              {skills.map((skill, i) => (
+                <li key={i}>{skill}</li>
+              ))}
+            </ul>
+          )
         )}
         <MaterialLinks links={c.links} files={c.files} title={c.title} />
         {(edit && !onHome(c)) || ownCovers.length > 0 ? (
@@ -537,6 +551,35 @@ function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; 
             )}
           </span>
         ) : null}
+        {parts.length > 0 && (
+          <>
+            <button
+              type="button"
+              className={`case__toggle${open ? " is-open" : ""}`}
+              aria-expanded={open}
+              aria-controls={moreId}
+              onClick={() => setToggled(!open)}
+              title={edit ? "Стрелка открывает и закрывает части кейса; текст кнопки можно поправить" : undefined}
+            >
+              {edit ? (
+                <T path={["ui", open ? "caseLess" : "caseMore"]} placeholder={open ? "Свернуть" : "Развернуть"} />
+              ) : (
+                <span>{t(content.ui[open ? "caseLess" : "caseMore"], locale)}</span>
+              )}
+              <ChevronIcon />
+            </button>
+            <div className="case__more" id={moreId} hidden={!open}>
+              <dl className="case__parts">
+                {parts.map(([key, label, prompt]) => (
+                  <div key={key} className="case__part">
+                    <T path={["ui", label]} as="dt" className="case__label" />
+                    <T path={[...base, key]} as="dd" className="case__text" multiline placeholder={prompt} />
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </>
+        )}
       </div>
       <FeaturedTools
         section="cases"

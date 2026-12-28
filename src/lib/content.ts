@@ -196,6 +196,14 @@ export function looksLikeContent(value: unknown): value is Content {
   );
 }
 
+/** "Interviewing · Field Reporting" → ["Interviewing", "Field Reporting"]: tags typed in one line. */
+export function splitTags(line: string): string[] {
+  return line
+    .split("·")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export function contactHref(type: string, value: string): string {
   const v = value.trim();
   if (!v) return "";

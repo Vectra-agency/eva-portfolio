@@ -1,5 +1,6 @@
 "use client";
 
+import { splitTags } from "@/lib/content";
 import { formatMonth, t } from "@/lib/i18n";
 import { EditableImage, T } from "@/components/edit/Editable";
 import { useSite } from "./SiteContext";
@@ -46,10 +47,7 @@ export function UpdatedNote({ className }: { className?: string }) {
 export function Hero() {
   const { content, locale, edit } = useSite();
   const name = t(content.hero.name, locale);
-  const tags = t(content.hero.tags, locale)
-    .split("·")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const tags = splitTags(t(content.hero.tags, locale));
 
   return (
     <section className="hero" id="home">
