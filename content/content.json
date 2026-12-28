@@ -926,24 +926,6 @@
     ],
     "items": [
       {
-        "id": "cert-korean-course",
-        "title": {
-          "ru": "Курс корейского языка 1A",
-          "en": "Korean Language Course 1A",
-          "ko": "한국어 과정 1A"
-        },
-        "issuer": {
-          "ru": "King Sejong Institute",
-          "en": "King Sejong Institute",
-          "ko": "세종학당"
-        },
-        "date": "2026-08",
-        "theme": "korean",
-        "image": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-1sflkh.jpg",
-        "featured": true,
-        "file": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-wm0hi7.pdf"
-      },
-      {
         "id": "cert-korean-society",
         "title": {
           "ru": "Продвинутая журналистика: искусство повествования",
@@ -962,6 +944,24 @@
         "file": "/uploads/certificates/certificate-advanced-writing-the-art-of-storytel-ibs3to.pdf"
       },
       {
+        "id": "cert-korean-course",
+        "title": {
+          "ru": "Курс корейского языка 1A",
+          "en": "Korean Language Course 1A",
+          "ko": "한국어 과정 1A"
+        },
+        "issuer": {
+          "ru": "King Sejong Institute",
+          "en": "King Sejong Institute",
+          "ko": "세종학당"
+        },
+        "date": "2026-08",
+        "theme": "korean",
+        "image": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-1sflkh.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-wm0hi7.pdf"
+      },
+      {
         "id": "cert-8yy9er8",
         "title": {
           "ru": "Стратегия проверки контента",
@@ -978,6 +978,38 @@
         "image": "/uploads/certificates/content-verification-strategy-jy2fk6.jpg",
         "featured": false,
         "file": "/uploads/certificates/content-verification-strategy-f068h4.pdf"
+      },
+      {
+        "id": "cert-mta3kb8",
+        "title": {
+          "ru": "Культурное наследие Кореи в списке ЮНЕСКО",
+          "en": "UNESCO Cultural Heritage of Korea",
+          "ko": "한국의 유네스코 등재 문화유산"
+        },
+        "issuer": {
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/cert-24-khi38r.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/cert-24-xljyug.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-21-1m27xi.pdf",
+            "image": "/uploads/certificates/cert-21-e868e1.jpg"
+          },
+          "en": {
+            "file": "/uploads/certificates/cert-24-oooqsj.pdf",
+            "image": "/uploads/certificates/cert-24-edwmh2.jpg"
+          },
+          "ru": {
+            "file": "/uploads/certificates/cert-24-yiw2nm.pdf",
+            "image": "/uploads/certificates/cert-24-wms9es.jpg"
+          }
+        }
       },
       {
         "id": "cert-79yykjr",
@@ -2108,38 +2140,6 @@
           "ru": {
             "file": "/uploads/certificates/cert-23-287zod.pdf",
             "image": "/uploads/certificates/cert-23-hguokj.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-mta3kb8",
-        "title": {
-          "ru": "Культурное наследие Кореи в списке ЮНЕСКО",
-          "en": "UNESCO Cultural Heritage of Korea",
-          "ko": "한국의 유네스코 등재 문화유산"
-        },
-        "issuer": {
-          "ru": "Университет Корё",
-          "en": "Korea University",
-          "ko": "고려대학교"
-        },
-        "date": "2026-12",
-        "theme": "relations",
-        "image": "/uploads/certificates/cert-24-khi38r.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-24-xljyug.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-21-1m27xi.pdf",
-            "image": "/uploads/certificates/cert-21-e868e1.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-24-oooqsj.pdf",
-            "image": "/uploads/certificates/cert-24-edwmh2.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-24-yiw2nm.pdf",
-            "image": "/uploads/certificates/cert-24-wms9es.jpg"
           }
         }
       },
