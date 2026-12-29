@@ -2952,9 +2952,9 @@
     {
       "id": "dl-portfolio",
       "title": {
-        "ru": "Резюме — редактор, автор статей, контент-редактор",
-        "en": "Resume — Editor, Writer, Content Editor",
-        "ko": "이력서 — 에디터, 기사 작성자, 콘텐츠 에디터"
+        "ru": "Резюме · Редактор, Автор статей, Контент-редактор",
+        "en": "Resume · Editor, Writer, Content Editor",
+        "ko": "이력서 · 에디터, 기사 작성자, 콘텐츠 에디터"
       },
       "format": "DOCX",
       "kind": "file",
@@ -2978,9 +2978,9 @@
     {
       "id": "dl-kkqsagn",
       "title": {
-        "en": "Resume - Journalist & Overseas Correspondent",
-        "ru": "Резюме - журналист и зарубежный корреспондент",
-        "ko": "이력서 - 기자 및 해외통신원"
+        "en": "Resume · Journalist & Overseas Correspondent",
+        "ru": "Резюме · Журналист и зарубежный корреспондент",
+        "ko": "이력서 · 기자 및 해외통신원"
       },
       "format": "DOCX",
       "kind": "file",
