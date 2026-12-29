@@ -2403,6 +2403,78 @@
             "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-b9q82m.jpg"
           }
         }
+      },
+      {
+        "id": "cert-nizn15j",
+        "title": {
+          "ru": "Изучение корейской культуры через K-контент",
+          "en": "Korean Culture Learning with K-Content",
+          "ko": "K-콘텐츠로 배우는 한국문화"
+        },
+        "issuer": {
+          "ru": "Университет Ённам",
+          "en": "Yeungnam University",
+          "ko": "영남대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-9b4obf.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-h80hz9.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-vdadku.pdf",
+            "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-xhzlk5.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-cy7w3yp",
+        "title": {
+          "ru": "Культура Халлю и индустрия K-контента",
+          "en": "Hallyu Culture and K-contents Industry",
+          "ko": "한류 문화와 K-콘텐츠 산업"
+        },
+        "issuer": {
+          "ru": "Университет иностранных языков Хангук",
+          "en": "Hankuk University of Foreign Studies",
+          "ko": "한국외국어대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-bqyxxw.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-vff06p.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-6tekk8.pdf",
+            "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-u26iuz.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-n530tly",
+        "title": {
+          "ru": "Корейский язык как мост в мир: средний уровень I (ИИ-дубляж)",
+          "en": "[AI Dubbing] A bridge to the world: Korean Language for Intermediate 1",
+          "ko": "[AI 더빙] 세계로 통하는 한국어 : 중급Ⅰ"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "University College SKKU (Sungkyunkwan University)",
+          "ko": "성균관대학교 학부대학"
+        },
+        "date": "2026-12",
+        "theme": "korean",
+        "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-332btv.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-bfcfeq.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hizo6y.pdf",
+            "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hwrqve.jpg"
+          }
+        }
       }
     ]
   },
