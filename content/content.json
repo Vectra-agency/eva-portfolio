@@ -2283,6 +2283,126 @@
         "image": "/uploads/certificates/europeana-ija20v.jpg",
         "featured": false,
         "file": "/uploads/certificates/europeana-li6rwt.pdf"
+      },
+      {
+        "id": "cert-p4p20qk",
+        "title": {
+          "ru": "Создание игровых историй с помощью ИИ",
+          "en": "Game Storytelling with AI",
+          "ko": "AI를 활용한 게임 스토리 창작"
+        },
+        "issuer": {
+          "ru": "Сеульский национальный университет",
+          "en": "Seoul National University",
+          "ko": "서울대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-sloda3.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-cxilko.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-nmvdas.pdf",
+            "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-zyvhn1.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-9nfu3q8",
+        "title": {
+          "ru": "Знакомство с корейскими дорамами через сторителлинг",
+          "en": "The K-drama that meets through storytelling",
+          "ko": "스토리텔링으로 만나는 K-드라마"
+        },
+        "issuer": {
+          "ru": "Университет Тэгу",
+          "en": "Daegu University",
+          "ko": "대구대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-1-zpnmps.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-1-sr03ln.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-6c39lq.pdf",
+            "image": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-moqcvp.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-kn8zk06",
+        "title": {
+          "ru": "Понимание цифрового сторителлинга",
+          "en": "Understanding of Digital Storytelling",
+          "ko": "디지털스토리텔링의 이해"
+        },
+        "issuer": {
+          "ru": "Университет Конкук · COSS Immersive Media",
+          "en": "Konkuk University · COSS Immersive Media",
+          "ko": "건국대학교 · 실감미디어 혁신융합대학"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-qdeybw.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-7aak93.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-t8rn48.pdf",
+            "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-x0eit0.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-826hft6",
+        "title": {
+          "ru": "Методика преподавания корейского языка как иностранного для преподавателей",
+          "en": "Teaching Korean as a Foreign Language for Korean Language Educators",
+          "ko": "한국어 교육자를 위한 외국어로서의 한국어 교수법"
+        },
+        "issuer": {
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-xgi9nfn",
+        "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-nf7p43.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-vndwbs.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-mowqkk.pdf",
+            "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-6hhopp.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-a72fbea",
+        "title": {
+          "ru": "K-культура: ханбок — от традиции к тренду",
+          "en": "K-Culture: Hanbok - Tradition to Trend",
+          "ko": "K-컬처 : 한복 패션 트렌드 역사 읽기"
+        },
+        "issuer": {
+          "ru": "Сеульский цифровой университет",
+          "en": "Seoul Digital University",
+          "ko": "서울디지털대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-42ujb5.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-v5ukee.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-eynfs2.pdf",
+            "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-b9q82m.jpg"
+          }
+        }
       }
     ]
   },
