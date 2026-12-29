@@ -2525,6 +2525,81 @@
       "featured": true
     },
     {
+      "id": "ach-dd37ip2",
+      "title": {
+        "ru": "Пресс-визит: Ким Бёнхо. Блеск",
+        "en": "Press visit: Byoungho Kim. Glitter",
+        "ko": "취재 방문: 김병호 개인전 《Glitter》"
+      },
+      "description": {
+        "ru": "Посещение персональной выставки южнокорейского художника в качестве корреспондента DCN для подготовки материала · музей Эрарта, Санкт-Петербург · 2 декабря 2026 г.",
+        "en": "Visited the South Korean artist’s solo exhibition as a DCN correspondent for editorial research · Erarta Museum, St Petersburg · 2 December 2026.",
+        "ko": "외교문화뉴스(DCN) 해외통신원으로 기사 취재를 위해 한국 작가 김병호의 개인전 관람 · 상트페테르부르크 에라르타 미술관 · 2026년 12월 2일."
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "ach-fxs2tyg",
+      "title": {
+        "ru": "Артист-ток Жюстин Эмар «Искусственный интеллект и живые системы»",
+        "en": "Artist talk: Justine Emard, “Artificial Intelligence and Living Systems”",
+        "ko": "쥐스틴 에마르 아티스트 토크: 인공지능과 살아 있는 시스템"
+      },
+      "description": {
+        "ru": "Встреча с французской медиахудожницей о взаимодействии ИИ, искусства и живых систем · Французский институт и Modal Field, Санкт-Петербург · 7 декабря 2026 г.",
+        "en": "Attended a talk by the French media artist on AI, art and living systems · French Institute and Modal Field, St Petersburg · 7 December 2026.",
+        "ko": "인공지능과 예술, 생명 시스템의 상호작용을 다룬 프랑스 미디어 아티스트의 강연 청강 · 상트페테르부르크 프랑스문화원 및 Modal Field · 2026년 12월 7일."
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "ach-laf9tc0",
+      "title": {
+        "ru": "Лекция «Тансэкхва: история, скрытая за монохромным холстом»",
+        "en": "Lecture: Dansaekhwa, the History Hidden Behind the Monochrome Canvas",
+        "ko": "강연: 단색화, 단색의 캔버스에 숨겨진 역사"
+      },
+      "description": {
+        "ru": "Лекция Эвелины Хакимовой об истории, философии и языке корейской монохромной живописи · Институт Седжона, Санкт-Петербург · 28 ноября 2026 г.",
+        "en": "Attended Evelina Khakimova’s lecture on the history, philosophy and visual language of Korean monochrome painting · King Sejong Institute, St Petersburg · 28 November 2026.",
+        "ko": "에벨리나 하키모바의 한국 단색화 역사와 철학, 조형 언어에 관한 강연 청강 · 상트페테르부르크 세종학당 · 2026년 11월 28일."
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "ach-i6hic90",
+      "title": {
+        "ru": "Лекция «Персонажи корейских дорам и легенд»",
+        "en": "Lecture: Characters from Korean Dramas and Legends",
+        "ko": "강연: 한국 드라마와 전설 속 인물들"
+      },
+      "description": {
+        "ru": "Лекция Марьям Ястремской о корейских мифологических образах в современной массовой культуре, от кумихо до токкэби · Институт Седжона, Санкт-Петербург · 31 октября 2026 г.",
+        "en": "Attended Maryam Yastremskaya’s lecture on Korean mythical figures in contemporary popular culture, from gumiho to dokkaebi · King Sejong Institute, St Petersburg · 31 October 2026.",
+        "ko": "구미호와 도깨비 등 한국의 신화적 인물이 현대 대중문화에서 재현되는 방식을 다룬 마리암 야스트렘스카야의 강연 청강 · 상트페테르부르크 세종학당 · 2026년 10월 31일."
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "ach-dgdkjrq",
+      "title": {
+        "ru": "Культурный праздник Чусок в Институте Седжона",
+        "en": "Chuseok Cultural Celebration at the King Sejong Institute",
+        "ko": "세종학당 추석 문화 행사"
+      },
+      "description": {
+        "ru": "Знакомство с традициями корейского праздника урожая, музыкой самульнори, народными играми и мастер-классами · Санкт-Петербург · 4 октября 2026 г.",
+        "en": "Attended a celebration of the Korean harvest festival featuring samulnori music, folk games and workshops · St Petersburg · 4 October 2026.",
+        "ko": "사물놀이 공연, 전통 놀이와 체험 프로그램을 통해 한국의 추석 문화를 접함 · 상트페테르부르크 · 2026년 10월 4일."
+      },
+      "year": "2026",
+      "featured": false
+    },
+    {
       "id": "ach-ivp64r0",
       "title": {
         "ru": "Очные курсы: Традиционная корейская живопись минхва",
