@@ -452,6 +452,40 @@
         "featured": true
       },
       {
+        "id": "pub-nbmiqkc",
+        "category": "reviews",
+        "title": {
+          "ru": "Сеул: необычные музеи и арт-пространства. Часть 2",
+          "en": "Seoul: Unusual Museums and Art Spaces. Part 2",
+          "ko": "서울의 이색 박물관과 예술 공간 · 2편"
+        },
+        "outlet": {
+          "ru": "KANTORE",
+          "en": "KANTORE",
+          "ko": "KANTORE"
+        },
+        "date": "2026-12",
+        "description": {
+          "ru": "От поэзии под открытым небом до мира роботов и медиаискусства",
+          "en": "From poetry under the open sky to the world of robots and media art",
+          "ko": "야외에서 만나는 시부터 로봇과 미디어아트의 세계까지"
+        },
+        "cover": null,
+        "links": {},
+        "featured": false,
+        "versions": {
+          "ru": {
+            "cover": "/uploads/covers/articlecover08-mtg2wm.webp"
+          },
+          "en": {
+            "cover": "/uploads/covers/engarticlecover08-4cplwu.webp"
+          },
+          "ko": {
+            "cover": "/uploads/covers/koarticlecover08-qfl1b5.webp"
+          }
+        }
+      },
+      {
         "id": "pub-td3xxb3",
         "category": "reviews",
         "title": {
