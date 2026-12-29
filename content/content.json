@@ -307,6 +307,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn05-7e3ono.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-4bkugq.pdf",
+          "en": "/uploads/files/en-8jt0hy.pdf",
+          "ko": "/uploads/files/ko-w6ksgv.pdf"
         }
       },
       {
@@ -343,6 +348,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn03-8ggffz.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-c977r2.pdf",
+          "en": "/uploads/files/en-ry1r8m.pdf",
+          "ko": "/uploads/files/ko-zmy216.pdf"
         }
       },
       {
@@ -377,6 +387,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecoverdcn04-9jxs7t.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-4whut7.pdf",
+          "en": "/uploads/files/en-gy33nw.pdf",
+          "ko": "/uploads/files/ko-uumy5o.pdf"
         }
       },
       {
@@ -411,7 +426,12 @@
             "cover": "/uploads/covers/koarticlecoverdcn01-54jizl.webp"
           }
         },
-        "featured": false
+        "featured": false,
+        "files": {
+          "ru": "/uploads/files/ru-lp7mhf.pdf",
+          "en": "/uploads/files/en-tlzqtb.pdf",
+          "ko": "/uploads/files/ko-sjedzl.pdf"
+        }
       },
       {
         "id": "pub-poetry",
@@ -449,7 +469,12 @@
             "cover": "/uploads/covers/koarticlecoverdcn02-nf5gh7.webp"
           }
         },
-        "featured": true
+        "featured": true,
+        "files": {
+          "ru": "/uploads/files/ru-3ha1uk.pdf",
+          "en": "/uploads/files/en-yo2hi9.pdf",
+          "ko": "/uploads/files/ko-xg0rxu.pdf"
+        }
       },
       {
         "id": "pub-nbmiqkc",
@@ -2998,6 +3023,32 @@
         },
         "ko": {
           "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-5klwn1.docx",
+          "url": ""
+        }
+      }
+    },
+    {
+      "id": "dl-c92r85i",
+      "title": {
+        "ru": "Резюме · Креативный маркетинг и контент",
+        "en": "Resume · Creative Marketing & Content",
+        "ko": "이력서 · 크리에이티브 마케팅 및 콘텐츠"
+      },
+      "format": "DOCX",
+      "kind": "file",
+      "file": null,
+      "url": "",
+      "versions": {
+        "ru": {
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ru-3oz0cj.docx",
+          "url": ""
+        },
+        "en": {
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-en-11p7h2.docx",
+          "url": ""
+        },
+        "ko": {
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ko-0ac62k.docx",
           "url": ""
         }
       }
