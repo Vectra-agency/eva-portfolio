@@ -508,6 +508,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecover08-qfl1b5.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-c37dzd.pdf",
+          "en": "/uploads/files/en-c8wq37.pdf",
+          "ko": "/uploads/files/ko-4te9dt.pdf"
         }
       },
       {
@@ -540,6 +545,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecover07-vujj21.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-a7hidj.pdf",
+          "en": "/uploads/files/en-dltnuv.pdf",
+          "ko": "/uploads/files/ko-us27ms.pdf"
         }
       },
       {
@@ -574,6 +584,11 @@
           "ko": {
             "cover": "/uploads/covers/koarticlecover06-o5esjz.webp"
           }
+        },
+        "files": {
+          "ru": "/uploads/files/ru-cqejfq.pdf",
+          "en": "/uploads/files/en-oiz8a9.pdf",
+          "ko": "/uploads/files/ko-11tw4o.pdf"
         }
       },
       {
@@ -606,7 +621,12 @@
             "cover": "/uploads/covers/koarticlecover05-eofkob.webp"
           }
         },
-        "featured": true
+        "featured": true,
+        "files": {
+          "ru": "/uploads/files/ru-ig36ky.pdf",
+          "en": "/uploads/files/en-i4nq9a.pdf",
+          "ko": "/uploads/files/ko-zwpbzc.pdf"
+        }
       },
       {
         "id": "pub-a0qs163",
@@ -638,7 +658,12 @@
             "cover": "/uploads/covers/koarticlecover04-8e61kw.webp"
           }
         },
-        "featured": false
+        "featured": false,
+        "files": {
+          "ru": "/uploads/files/ru-dhd9e1.pdf",
+          "en": "/uploads/files/en-hfvw1u.pdf",
+          "ko": "/uploads/files/ko-smlsyb.pdf"
+        }
       },
       {
         "id": "pub-p5n79dt",
@@ -670,7 +695,12 @@
             "cover": "/uploads/covers/koarticlecover03-ver1xm.webp"
           }
         },
-        "featured": false
+        "featured": false,
+        "files": {
+          "ru": "/uploads/files/ru-04q4cu.pdf",
+          "en": "/uploads/files/en-o75lnb.pdf",
+          "ko": "/uploads/files/ko-c35jqb.pdf"
+        }
       },
       {
         "id": "pub-0qo6cy7",
@@ -702,7 +732,12 @@
             "cover": "/uploads/covers/koarticlecover02-zp9vh7.webp"
           }
         },
-        "featured": false
+        "featured": false,
+        "files": {
+          "ru": "/uploads/files/ru-vfc7qt.pdf",
+          "en": "/uploads/files/en-aptgln.pdf",
+          "ko": "/uploads/files/ko-20z4ht.pdf"
+        }
       },
       {
         "id": "pub-craft",
@@ -736,7 +771,12 @@
             "cover": "/uploads/covers/koarticlecover01-qpev0r.webp"
           }
         },
-        "featured": false
+        "featured": false,
+        "files": {
+          "ru": "/uploads/files/ru-o4m374.pdf",
+          "en": "/uploads/files/en-bmfobp.pdf",
+          "ko": "/uploads/files/ko-4opmi8.pdf"
+        }
       }
     ]
   },
