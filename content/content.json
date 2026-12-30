@@ -834,13 +834,13 @@
       "cover": null,
       "versions": {
         "ru": {
-          "cover": "/uploads/covers/rucasecover01-1-a0gl87.webp"
+          "cover": "/uploads/covers/rucasecover01-2-we0b0v.webp"
         },
         "en": {
-          "cover": "/uploads/covers/encasecover01-1-x7djo4.webp"
+          "cover": "/uploads/covers/encasecover01-2-jfi4gl.webp"
         },
         "ko": {
-          "cover": "/uploads/covers/kocasecover01-1-m3pkzc.webp"
+          "cover": "/uploads/covers/kocasecover01-2-98yq5x.webp"
         }
       },
       "links": {
@@ -904,13 +904,13 @@
       "featured": true,
       "versions": {
         "ru": {
-          "cover": "/uploads/covers/rucasecover02-1-5rkuo7.webp"
+          "cover": "/uploads/covers/rucasecover02-2-s0w9iv.webp"
         },
         "en": {
-          "cover": "/uploads/covers/encasecover02-1-ulkrrp.webp"
+          "cover": "/uploads/covers/encasecover02-2-prkgox.webp"
         },
         "ko": {
-          "cover": "/uploads/covers/kocasecover02-1-cuc4bh.webp"
+          "cover": "/uploads/covers/kocasecover02-2-lw5yfz.webp"
         }
       }
     },
@@ -967,7 +967,18 @@
         "en": "https://www.twk.co.kr/news/articleView.html?idxno=2782",
         "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3264"
       },
-      "featured": true
+      "featured": true,
+      "versions": {
+        "ru": {
+          "cover": "/uploads/covers/rucasecover03-npddzl.webp"
+        },
+        "en": {
+          "cover": "/uploads/covers/encasecover03-d4tr7f.webp"
+        },
+        "ko": {
+          "cover": "/uploads/covers/kocasecover03-hwewck.webp"
+        }
+      }
     }
   ],
   "education": [
