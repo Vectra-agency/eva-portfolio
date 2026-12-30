@@ -1296,23 +1296,39 @@
         },
         "date": "2026-12",
         "theme": "relations",
-        "image": "/uploads/certificates/cert-24-khi38r.jpg",
+        "image": "/uploads/certificates/primary-37-1zkq86.jpg",
         "featured": true,
-        "file": "/uploads/certificates/cert-24-xljyug.pdf",
+        "file": "/uploads/certificates/primary-37-9fz2ml.pdf",
         "versions": {
           "ko": {
             "file": "/uploads/certificates/cert-21-1m27xi.pdf",
             "image": "/uploads/certificates/cert-21-e868e1.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-24-oooqsj.pdf",
-            "image": "/uploads/certificates/cert-24-edwmh2.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-24-yiw2nm.pdf",
-            "image": "/uploads/certificates/cert-24-wms9es.jpg"
           }
         }
+      },
+      {
+        "id": "cert-r68oebi",
+        "title": {
+          "ko": "미디어리터러시",
+          "ru": "Медиаграмотность",
+          "en": "Media Literacy"
+        },
+        "issuer": {
+          "ru": "Университет Конкук",
+          "en": "Konkuk University",
+          "ko": "건국대학교"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/primary-26-6yjfhi.jpg",
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-1fbdid.pdf",
+            "image": "/uploads/certificates/ko-bcqqt6.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-26-at3tyr.pdf"
       },
       {
         "id": "cert-79yykjr",
@@ -1351,40 +1367,46 @@
         "file": "/uploads/certificates/news-analysis-the-art-of-storytelling-n8xmka.pdf"
       },
       {
-        "id": "cert-bswanos",
+        "id": "cert-journalism",
         "title": {
-          "ru": "Новостная журналистика: искусство повествования",
-          "en": "News Writing: The Art of Storytelling",
-          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+          "ru": "Искусственный интеллект в журналистике: этический подход",
+          "en": "AI in the Newsroom: The Ethical Approach",
+          "ko": "저널리즘에서의 인공지능: 윤리적 접근"
         },
         "issuer": {
           "ru": "Thomson Foundation",
           "en": "Thomson Foundation",
           "ko": "Thomson Foundation"
         },
-        "date": "2026-12",
+        "date": "2026-11",
         "theme": "journalism",
-        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
         "featured": false,
-        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+        "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
       },
       {
-        "id": "cert-hrmtkg9",
+        "id": "cert-25apdu8",
         "title": {
-          "ru": "Как создавать увлекательные истории",
-          "en": "How to tell great stories",
-          "ko": "흥미로운 이야기를 만들고"
+          "ru": "Журналистское образование в эпоху искусственного интеллекта",
+          "en": "Journalism Education in the Age of Artificial Intelligence",
+          "ko": "인공지능 시대의 미디어 교육"
         },
         "issuer": {
-          "ru": "Europeana Foundation",
-          "en": "Europeana Foundation",
-          "ko": "Europeana Foundation"
+          "ko": "인천대학교",
+          "en": "Incheon National University",
+          "ru": "Инчхонский национальный университет"
         },
         "date": "2026-12",
         "theme": "journalism",
-        "image": "/uploads/certificates/europeana-ija20v.jpg",
+        "image": "/uploads/certificates/primary-25-3sopjs.jpg",
         "featured": false,
-        "file": "/uploads/certificates/europeana-li6rwt.pdf"
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-xgdgrt.pdf",
+            "image": "/uploads/certificates/ko-yvpgpr.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-25-ix5jzp.pdf"
       },
       {
         "id": "cert-m225cqb",
@@ -1423,22 +1445,22 @@
         "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
       },
       {
-        "id": "cert-journalism",
+        "id": "cert-bswanos",
         "title": {
-          "ru": "Искусственный интеллект в журналистике: этический подход",
-          "en": "AI in the Newsroom: The Ethical Approach",
-          "ko": "저널리즘에서의 인공지능: 윤리적 접근"
+          "ru": "Новостная журналистика: искусство повествования",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
         },
         "issuer": {
           "ru": "Thomson Foundation",
           "en": "Thomson Foundation",
           "ko": "Thomson Foundation"
         },
-        "date": "2026-11",
+        "date": "2026-12",
         "theme": "journalism",
-        "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
+        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
         "featured": false,
-        "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
+        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
       },
       {
         "id": "cert-xo8duhi",
@@ -1601,6 +1623,96 @@
         "image": "/uploads/certificates/growing-and-engaging-your-audience-m636zi.jpg",
         "featured": false,
         "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
+      },
+      {
+        "id": "cert-t55ut96",
+        "title": {
+          "ru": "Методы цифровых расследований - продвинутый уровень",
+          "en": "Digital Investigation Techniques - Advanced",
+          "ko": "디지털 조사 기법 - 고급"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-4-fk615i.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/cert-4-coohzb.pdf"
+      },
+      {
+        "id": "cert-sxyxhx3",
+        "title": {
+          "ru": "Проверка утверждений о климате",
+          "en": "Verifying climate claims",
+          "ko": "기후 관련 주장 검증"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-0-4e4avp.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-0-quhtis.pdf"
+      },
+      {
+        "id": "cert-5yxfa49",
+        "title": {
+          "ru": "Использование карт и решение сложных задач геолокации",
+          "en": "Use different mapping tools and learn how to tackle advanced geolocation challenges",
+          "ko": "다양한 지도 도구 활용 및 고급 위치 확인 기법"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-1-pxrza7.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-1-4qve48.pdf"
+      },
+      {
+        "id": "cert-gpearp4",
+        "title": {
+          "ru": "Поиск очевидцев срочных новостных событий, получение и проверка изображений",
+          "en": "Find witnesses to breaking news events and obtain, check and vet images",
+          "ko": "속보 사건의 목격자 찾기 및 이미지 확보·검증"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-2-55bclu.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-2-hx2ocn.pdf"
+      },
+      {
+        "id": "cert-v9dpbr9",
+        "title": {
+          "ru": "Поиск надёжных источников по вопросам здоровья и оценка исследований",
+          "en": "Identify trustworthy sources on health topics and evaluate studies",
+          "ko": "건강 관련 신뢰할 수 있는 정보원 파악 및 연구 평가"
+        },
+        "issuer": {
+          "ru": "AFP & Google News Initiative",
+          "en": "AFP & Google News Initiative",
+          "ko": "AFP & Google News Initiative"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/cert-3-hldm2p.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-3-w815au.pdf"
       },
       {
         "id": "cert-3ijgxuh",
@@ -1855,64 +1967,50 @@
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
       },
       {
-        "id": "cert-25apdu8",
+        "id": "cert-826hft6",
         "title": {
-          "ru": "Журналистское образование в эпоху искусственного интеллекта",
-          "en": "Journalism Education in the Age of Artificial Intelligence",
-          "ko": "인공지능 시대의 미디어 교육"
+          "ru": "Методика преподавания корейского языка как иностранного для преподавателей",
+          "en": "Teaching Korean as a Foreign Language for Korean Language Educators",
+          "ko": "한국어 교육자를 위한 외국어로서의 한국어 교수법"
         },
         "issuer": {
-          "ko": "인천대학교",
-          "en": "Incheon National University",
-          "ru": "Инчхонский национальный университет"
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
         },
         "date": "2026-12",
-        "theme": "journalism",
-        "image": null,
+        "theme": "theme-xgi9nfn",
+        "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-nf7p43.jpg",
         "featured": false,
+        "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-vndwbs.pdf",
         "versions": {
-          "en": {
-            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-i03yg3.pdf",
-            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-io8t0s.jpg"
-          },
           "ko": {
-            "file": "/uploads/certificates/ko-xgdgrt.pdf",
-            "image": "/uploads/certificates/ko-yvpgpr.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-g6pdzl.pdf",
-            "image": "/uploads/certificates/en-journalism-education-in-the-age-of-artificial-s773qu.jpg"
+            "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-mowqkk.pdf",
+            "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-6hhopp.jpg"
           }
         }
       },
       {
-        "id": "cert-r68oebi",
+        "id": "cert-iipgb6w",
         "title": {
-          "ko": "미디어리터러시",
-          "ru": "Медиаграмотность",
-          "en": "Media Literacy"
+          "ru": "Теория преподавания корейской грамматики для преподавателей корейского языка",
+          "en": "Korean Grammar Education Theory for Korean Language Educators",
+          "ko": "한국어 교육자를 위한 한국어 문법교육론"
         },
         "issuer": {
-          "ru": "Университет Конкук",
-          "en": "Konkuk University",
-          "ko": "건국대학교"
+          "ru": "Университет Корё",
+          "en": "Korea University",
+          "ko": "고려대학교"
         },
         "date": "2026-12",
-        "theme": "journalism",
-        "image": null,
+        "theme": "theme-xgi9nfn",
+        "image": "/uploads/certificates/primary-67-y9h4y2.jpg",
         "featured": false,
+        "file": "/uploads/certificates/primary-67-u8wp6i.pdf",
         "versions": {
           "ko": {
-            "file": "/uploads/certificates/ko-1fbdid.pdf",
-            "image": "/uploads/certificates/ko-bcqqt6.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-media-literacy-rwq29v.pdf",
-            "image": "/uploads/certificates/en-media-literacy-8ez5f0.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-media-literacy-92xc8j.pdf",
-            "image": "/uploads/certificates/en-media-literacy-liqj0h.jpg"
+            "file": "/uploads/certificates/cert-6-5kdi9f.pdf",
+            "image": "/uploads/certificates/cert-6-vrczdt.jpg"
           }
         }
       },
@@ -1930,22 +2028,15 @@
         },
         "date": "2026-12",
         "theme": "theme-xgi9nfn",
-        "image": null,
+        "image": "/uploads/certificates/primary-66-t19kzw.jpg",
         "featured": false,
         "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-ai-based-learning-content-development-buhmpd.pdf",
-            "image": "/uploads/certificates/en-ai-based-learning-content-development-zf9vl8.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-ai-based-learning-content-development-3js2hn.pdf",
-            "image": "/uploads/certificates/en-ai-based-learning-content-development-6myrnc.jpg"
-          },
           "ko": {
             "file": "/uploads/certificates/ko-ai-3fcc44.pdf",
             "image": "/uploads/certificates/ko-ai-68vd5i.jpg"
           }
-        }
+        },
+        "file": "/uploads/certificates/primary-66-houjc4.pdf"
       },
       {
         "id": "cert-2f90kyr",
@@ -1961,20 +2052,109 @@
         },
         "date": "2026-12",
         "theme": "theme-mkm0kby",
-        "image": null,
+        "image": "/uploads/certificates/primary-65-5sv200.jpg",
         "featured": false,
         "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-market-and-consumer-isl2yl.pdf",
-            "image": "/uploads/certificates/en-market-and-consumer-mpuab7.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-market-and-consumer-0e9imf.pdf",
-            "image": "/uploads/certificates/en-market-and-consumer-gd4eiq.jpg"
-          },
           "ko": {
             "file": "/uploads/certificates/ko-jq124h.pdf",
             "image": "/uploads/certificates/ko-fiaope.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-65-zdi92v.pdf"
+      },
+      {
+        "id": "cert-cjva8fc",
+        "title": {
+          "ru": "Концептуальный дизайн игр",
+          "en": "Game concept design",
+          "ko": "게임컨셉디자인"
+        },
+        "issuer": {
+          "ru": "Университет Кемён",
+          "en": "Keimyung University",
+          "ko": "계명대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/primary-56-bjlwxt.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/primary-56-5lzl0f.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-15-dzckkw.pdf",
+            "image": "/uploads/certificates/cert-15-hsht0o.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-kn8zk06",
+        "title": {
+          "ru": "Понимание цифрового сторителлинга",
+          "en": "Understanding of Digital Storytelling",
+          "ko": "디지털스토리텔링의 이해"
+        },
+        "issuer": {
+          "ru": "Университет Конкук · COSS Immersive Media",
+          "en": "Konkuk University · COSS Immersive Media",
+          "ko": "건국대학교 · 실감미디어 혁신융합대학"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-qdeybw.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-7aak93.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-t8rn48.pdf",
+            "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-x0eit0.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-p4p20qk",
+        "title": {
+          "ru": "Создание игровых историй с помощью ИИ",
+          "en": "Game Storytelling with AI",
+          "ko": "AI를 활용한 게임 스토리 창작"
+        },
+        "issuer": {
+          "ru": "Сеульский национальный университет",
+          "en": "Seoul National University",
+          "ko": "서울대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-sloda3.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-cxilko.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-nmvdas.pdf",
+            "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-zyvhn1.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-tzvbmy0",
+        "title": {
+          "ru": "Создание дизайнерского контента с помощью генеративного ИИ",
+          "en": "Create design content with generative AI",
+          "ko": "AI 기반의 디자인 콘텐츠 제작"
+        },
+        "issuer": {
+          "ru": "Пусанский цифровой университет",
+          "en": "Busan Digital University",
+          "ko": "부산디지털대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/primary-55-hl0x1z.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/primary-55-j8k4c2.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-14-mhqfa9.pdf",
+            "image": "/uploads/certificates/cert-14-un0ync.jpg"
           }
         }
       },
@@ -1992,51 +2172,37 @@
         },
         "date": "2026-12",
         "theme": "theme-jo2kubf",
-        "image": null,
+        "image": "/uploads/certificates/primary-54-paru4n.jpg",
         "featured": false,
         "versions": {
           "ko": {
             "file": "/uploads/certificates/ko-feat-ai-i0bu7c.pdf",
             "image": "/uploads/certificates/ko-feat-ai-b0js77.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-uvpgmh.pdf",
-            "image": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-v70i5a.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-xxpk4s.pdf",
-            "image": "/uploads/certificates/en-don-t-play-let-s-start-a-business-with-design-bsalcq.jpg"
           }
-        }
+        },
+        "file": "/uploads/certificates/primary-54-5op8fm.pdf"
       },
       {
-        "id": "cert-oudpcea",
+        "id": "cert-n530tly",
         "title": {
-          "ru": "Корейский язык как мост в мир: начальный уровень I",
-          "en": "A bridge to the world: Korean Language for Beginners 1",
-          "ko": "세계로 통하는 한국어 : 초급Ⅰ"
+          "ru": "Корейский язык как мост в мир: средний уровень I (ИИ-дубляж)",
+          "en": "[AI Dubbing] A bridge to the world: Korean Language for Intermediate 1",
+          "ko": "[AI 더빙] 세계로 통하는 한국어 : 중급Ⅰ"
         },
         "issuer": {
-          "ko": "성균관대학교",
-          "en": "Sungkyunkwan University",
-          "ru": "Университет Сонгюнгван"
+          "ru": "Университет Сонгюнгван",
+          "en": "University College SKKU (Sungkyunkwan University)",
+          "ko": "성균관대학교 학부대학"
         },
-        "date": "2026-09",
+        "date": "2026-12",
         "theme": "korean",
-        "image": null,
+        "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-332btv.jpg",
         "featured": false,
+        "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-bfcfeq.pdf",
         "versions": {
-          "en": {
-            "file": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-b3sy81.pdf",
-            "image": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-n2q4yg.jpg"
-          },
           "ko": {
-            "file": "/uploads/certificates/ko-ai-ojvu2m.pdf",
-            "image": "/uploads/certificates/ko-ai-259wr4.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-lbzrqa.pdf",
-            "image": "/uploads/certificates/en-ai-dubbing-a-bridge-to-the-world-korean-langu-gjtu4n.jpg"
+            "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hizo6y.pdf",
+            "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hwrqve.jpg"
           }
         }
       },
@@ -2054,23 +2220,39 @@
         },
         "date": "2026-10",
         "theme": "korean",
-        "image": null,
+        "image": "/uploads/certificates/primary-52-2q5blt.jpg",
         "featured": false,
-        "file": null,
+        "file": "/uploads/certificates/primary-52-xpxpxh.pdf",
         "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-m66n8r.pdf",
-            "image": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-8yyqgc.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-rqq1c2.pdf",
-            "image": "/uploads/certificates/en-a-bridge-to-the-world-korean-language-for-beg-y04qnp.jpg"
-          },
           "ko": {
             "file": "/uploads/certificates/ko-bcjurh.pdf",
             "image": "/uploads/certificates/ko-qpmq48.jpg"
           }
         }
+      },
+      {
+        "id": "cert-oudpcea",
+        "title": {
+          "ru": "Корейский язык как мост в мир: начальный уровень I",
+          "en": "A bridge to the world: Korean Language for Beginners 1",
+          "ko": "세계로 통하는 한국어 : 초급Ⅰ"
+        },
+        "issuer": {
+          "ko": "성균관대학교",
+          "en": "Sungkyunkwan University",
+          "ru": "Университет Сонгюнгван"
+        },
+        "date": "2026-09",
+        "theme": "korean",
+        "image": "/uploads/certificates/primary-51-j8gg9f.jpg",
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-ai-ojvu2m.pdf",
+            "image": "/uploads/certificates/ko-ai-259wr4.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-51-atbtyc.pdf"
       },
       {
         "id": "cert-9vdz1sb",
@@ -2086,53 +2268,15 @@
         },
         "date": "2026-12",
         "theme": "relations",
-        "image": null,
+        "image": "/uploads/certificates/primary-38-1t81xc.jpg",
         "featured": false,
         "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-5nrsez.pdf",
-            "image": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-sj4k1x.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-mdqjcx.pdf",
-            "image": "/uploads/certificates/en-the-history-and-cultural-space-of-seoul-smrz3x.jpg"
-          },
           "ko": {
             "file": "/uploads/certificates/ko-3ayfny.pdf",
             "image": "/uploads/certificates/ko-b16ed8.jpg"
           }
-        }
-      },
-      {
-        "id": "cert-lbtnjm9",
-        "title": {
-          "ko": "한국 콘텐츠를 위한 배경지식",
-          "ru": "Энциклопедия базовых знаний о корейском контенте",
-          "en": "Background Knowledge Encyclopedia for Korean Content"
         },
-        "issuer": {
-          "ko": "고려대학교",
-          "en": "Korea University",
-          "ru": "Университет Корё"
-        },
-        "date": "2026-11",
-        "theme": "relations",
-        "image": null,
-        "featured": false,
-        "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--123i00.pdf",
-            "image": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--gjypla.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--ct8jn8.pdf",
-            "image": "/uploads/certificates/en-background-knowledge-encyclopedia-for-korean--vcoiu2.jpg"
-          },
-          "ko": {
-            "file": "/uploads/certificates/ko-atavg0.pdf",
-            "image": "/uploads/certificates/ko-2zhiyj.jpg"
-          }
-        }
+        "file": "/uploads/certificates/primary-38-5yt39h.pdf"
       },
       {
         "id": "cert-5tpyh4z",
@@ -2148,20 +2292,61 @@
         },
         "date": "2026-12",
         "theme": "relations",
-        "image": null,
+        "image": "/uploads/certificates/primary-40-clarb8.jpg",
         "featured": true,
         "versions": {
-          "ru": {
-            "file": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-pa1w85.pdf",
-            "image": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-6lndwo.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-6eirp1.pdf",
-            "image": "/uploads/certificates/en-contemporary-korean-philosophy-philosophizing-eqzhts.jpg"
-          },
           "ko": {
             "file": "/uploads/certificates/ko-contemporary-korean-philosophy-philosophizing-9lsjg2.pdf",
             "image": "/uploads/certificates/ko-contemporary-korean-philosophy-philosophizing-1roqjz.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-40-g65cxi.pdf"
+      },
+      {
+        "id": "cert-lbtnjm9",
+        "title": {
+          "ko": "한국 콘텐츠를 위한 배경지식",
+          "ru": "Энциклопедия базовых знаний о корейском контенте",
+          "en": "Background Knowledge Encyclopedia for Korean Content"
+        },
+        "issuer": {
+          "ko": "고려대학교",
+          "en": "Korea University",
+          "ru": "Университет Корё"
+        },
+        "date": "2026-11",
+        "theme": "relations",
+        "image": "/uploads/certificates/primary-39-o7kc95.jpg",
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-atavg0.pdf",
+            "image": "/uploads/certificates/ko-2zhiyj.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-39-190iix.pdf"
+      },
+      {
+        "id": "cert-cy7w3yp",
+        "title": {
+          "ru": "Культура Халлю и индустрия K-контента",
+          "en": "Hallyu Culture and K-contents Industry",
+          "ko": "한류 문화와 K-콘텐츠 산업"
+        },
+        "issuer": {
+          "ru": "Университет иностранных языков Хангук",
+          "en": "Hankuk University of Foreign Studies",
+          "ko": "한국외국어대학교"
+        },
+        "date": "2026-12",
+        "theme": "relations",
+        "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-bqyxxw.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-vff06p.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-6tekk8.pdf",
+            "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-u26iuz.jpg"
           }
         }
       },
@@ -2179,112 +2364,15 @@
         },
         "date": "2026-12",
         "theme": "relations",
-        "image": null,
+        "image": "/uploads/certificates/primary-41-g5pd0x.jpg",
         "featured": false,
         "versions": {
           "ko": {
             "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
             "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--ogcj3c.pdf",
-            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--52iszf.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--09uk2w.pdf",
-            "image": "/uploads/certificates/en-from-k-drama-to-webtoons-korea-in-the-age-of--9gd08u.jpg"
           }
-        }
-      },
-      {
-        "id": "cert-t55ut96",
-        "title": {
-          "ru": "Методы цифровых расследований - продвинутый уровень",
-          "en": "Digital Investigation Techniques - Advanced",
-          "ko": "디지털 조사 기법 - 고급"
         },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-4-fk615i.jpg",
-        "featured": true,
-        "file": "/uploads/certificates/cert-4-coohzb.pdf"
-      },
-      {
-        "id": "cert-sxyxhx3",
-        "title": {
-          "ru": "Проверка утверждений о климате",
-          "en": "Verifying climate claims",
-          "ko": "기후 관련 주장 검증"
-        },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-0-4e4avp.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-0-quhtis.pdf"
-      },
-      {
-        "id": "cert-5yxfa49",
-        "title": {
-          "ru": "Использование карт и решение сложных задач геолокации",
-          "en": "Use different mapping tools and learn how to tackle advanced geolocation challenges",
-          "ko": "다양한 지도 도구 활용 및 고급 위치 확인 기법"
-        },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-1-pxrza7.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-1-4qve48.pdf"
-      },
-      {
-        "id": "cert-gpearp4",
-        "title": {
-          "ru": "Поиск очевидцев срочных новостных событий, получение и проверка изображений",
-          "en": "Find witnesses to breaking news events and obtain, check and vet images",
-          "ko": "속보 사건의 목격자 찾기 및 이미지 확보·검증"
-        },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-2-55bclu.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-2-hx2ocn.pdf"
-      },
-      {
-        "id": "cert-v9dpbr9",
-        "title": {
-          "ru": "Поиск надёжных источников по вопросам здоровья и оценка исследований",
-          "en": "Identify trustworthy sources on health topics and evaluate studies",
-          "ko": "건강 관련 신뢰할 수 있는 정보원 파악 및 연구 평가"
-        },
-        "issuer": {
-          "ru": "AFP & Google News Initiative",
-          "en": "AFP & Google News Initiative",
-          "ko": "AFP & Google News Initiative"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-3-hldm2p.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-3-w815au.pdf"
+        "file": "/uploads/certificates/primary-41-n40gq4.pdf"
       },
       {
         "id": "cert-zjuuakr",
@@ -2305,34 +2393,26 @@
         "file": "/uploads/certificates/cert-5-haw0il.pdf"
       },
       {
-        "id": "cert-iipgb6w",
+        "id": "cert-nizn15j",
         "title": {
-          "ru": "Теория преподавания корейской грамматики для преподавателей корейского языка",
-          "en": "Korean Grammar Education Theory for Korean Language Educators",
-          "ko": "한국어 교육자를 위한 한국어 문법교육론"
+          "ru": "Изучение корейской культуры через K-контент",
+          "en": "Korean Culture Learning with K-Content",
+          "ko": "K-콘텐츠로 배우는 한국문화"
         },
         "issuer": {
-          "ru": "Университет Корё",
-          "en": "Korea University",
-          "ko": "고려대학교"
+          "ru": "Университет Ённам",
+          "en": "Yeungnam University",
+          "ko": "영남대학교"
         },
         "date": "2026-12",
-        "theme": "theme-xgi9nfn",
-        "image": "/uploads/certificates/cert-7-fmvwrn.jpg",
+        "theme": "relations",
+        "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-9b4obf.jpg",
         "featured": false,
-        "file": "/uploads/certificates/cert-7-4iwx22.pdf",
+        "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-h80hz9.pdf",
         "versions": {
           "ko": {
-            "file": "/uploads/certificates/cert-6-5kdi9f.pdf",
-            "image": "/uploads/certificates/cert-6-vrczdt.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-7-jxcl71.pdf",
-            "image": "/uploads/certificates/cert-7-i0la6x.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-7-sm93rp.pdf",
-            "image": "/uploads/certificates/cert-7-zb5550.jpg"
+            "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-vdadku.pdf",
+            "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-xhzlk5.jpg"
           }
         }
       },
@@ -2350,85 +2430,13 @@
         },
         "date": "2026-12",
         "theme": "relations",
-        "image": "/uploads/certificates/cert-34-4o5zvj.jpg",
+        "image": "/uploads/certificates/primary-42-sazr70.jpg",
         "featured": false,
-        "file": "/uploads/certificates/cert-34-mkstjy.pdf",
+        "file": "/uploads/certificates/primary-42-qywn7r.pdf",
         "versions": {
           "ko": {
             "file": "/uploads/certificates/cert-11-5h1sch.pdf",
             "image": "/uploads/certificates/cert-11-epy30n.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-34-qhtr9z.pdf",
-            "image": "/uploads/certificates/cert-34-tqpeyn.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-34-gkrr9n.pdf",
-            "image": "/uploads/certificates/cert-34-wq68i6.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-tzvbmy0",
-        "title": {
-          "ru": "Создание дизайнерского контента с помощью генеративного ИИ",
-          "en": "Create design content with generative AI",
-          "ko": "AI 기반의 디자인 콘텐츠 제작"
-        },
-        "issuer": {
-          "ru": "Пусанский цифровой университет",
-          "en": "Busan Digital University",
-          "ko": "부산디지털대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-jo2kubf",
-        "image": "/uploads/certificates/cert-31-3vyovm.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-31-tkv3oi.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-14-mhqfa9.pdf",
-            "image": "/uploads/certificates/cert-14-un0ync.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-31-ejb11l.pdf",
-            "image": "/uploads/certificates/cert-31-90fjy3.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-31-0j1ida.pdf",
-            "image": "/uploads/certificates/cert-31-9torrv.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-cjva8fc",
-        "title": {
-          "ru": "Концептуальный дизайн игр",
-          "en": "Game concept design",
-          "ko": "게임컨셉디자인"
-        },
-        "issuer": {
-          "ru": "Университет Кемён",
-          "en": "Keimyung University",
-          "ko": "계명대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-jo2kubf",
-        "image": "/uploads/certificates/cert-30-9e8by0.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-30-n3yyy0.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-15-dzckkw.pdf",
-            "image": "/uploads/certificates/cert-15-hsht0o.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-30-ew8vxl.pdf",
-            "image": "/uploads/certificates/cert-30-gfx32p.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-30-ryqqaa.pdf",
-            "image": "/uploads/certificates/cert-30-edxkpd.jpg"
           }
         }
       },
@@ -2446,21 +2454,13 @@
         },
         "date": "2026-12",
         "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/cert-23-cmeyph.jpg",
+        "image": "/uploads/certificates/primary-46-361190.jpg",
         "featured": false,
-        "file": "/uploads/certificates/cert-23-soy74e.pdf",
+        "file": "/uploads/certificates/primary-46-epfv85.pdf",
         "versions": {
           "ko": {
             "file": "/uploads/certificates/cert-22-0yjqgk.pdf",
             "image": "/uploads/certificates/cert-22-rd3v6k.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-23-283e5a.pdf",
-            "image": "/uploads/certificates/cert-23-5f7e8m.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-23-287zod.pdf",
-            "image": "/uploads/certificates/cert-23-hguokj.jpg"
           }
         }
       },
@@ -2478,21 +2478,13 @@
         },
         "date": "2026-12",
         "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/cert-37-lgvrot.jpg",
+        "image": "/uploads/certificates/primary-47-xx59m8.jpg",
         "featured": false,
-        "file": "/uploads/certificates/cert-37-7oze2c.pdf",
+        "file": "/uploads/certificates/primary-47-2ch307.pdf",
         "versions": {
           "ko": {
             "file": "/uploads/certificates/cert-38-03s96l.pdf",
             "image": "/uploads/certificates/cert-38-fixzkw.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-37-5nqffd.pdf",
-            "image": "/uploads/certificates/cert-37-xkhav8.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-37-c1k30v.pdf",
-            "image": "/uploads/certificates/cert-37-drvbbk.jpg"
           }
         }
       },
@@ -2510,21 +2502,13 @@
         },
         "date": "2026-12",
         "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/cert-26-eor6je.jpg",
+        "image": "/uploads/certificates/primary-48-wmmdh1.jpg",
         "featured": true,
-        "file": "/uploads/certificates/cert-26-ds1j85.pdf",
+        "file": "/uploads/certificates/primary-48-f8g9ei.pdf",
         "versions": {
           "ko": {
             "file": "/uploads/certificates/cert-19-q47wma.pdf",
             "image": "/uploads/certificates/cert-19-y7osrh.jpg"
-          },
-          "en": {
-            "file": "/uploads/certificates/cert-26-7kcait.pdf",
-            "image": "/uploads/certificates/cert-26-qbqxy1.jpg"
-          },
-          "ru": {
-            "file": "/uploads/certificates/cert-26-na2oub.pdf",
-            "image": "/uploads/certificates/cert-26-1it5vj.jpg"
           }
         }
       },
@@ -2583,28 +2567,22 @@
         "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
       },
       {
-        "id": "cert-p4p20qk",
+        "id": "cert-hrmtkg9",
         "title": {
-          "ru": "Создание игровых историй с помощью ИИ",
-          "en": "Game Storytelling with AI",
-          "ko": "AI를 활용한 게임 스토리 창작"
+          "ru": "Как создавать увлекательные истории",
+          "en": "How to tell great stories",
+          "ko": "흥미로운 이야기를 만들고"
         },
         "issuer": {
-          "ru": "Сеульский национальный университет",
-          "en": "Seoul National University",
-          "ko": "서울대학교"
+          "ru": "Europeana Foundation",
+          "en": "Europeana Foundation",
+          "ko": "Europeana Foundation"
         },
         "date": "2026-12",
-        "theme": "theme-jo2kubf",
-        "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-sloda3.jpg",
+        "theme": "journalism",
+        "image": "/uploads/certificates/europeana-ija20v.jpg",
         "featured": false,
-        "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-1-cxilko.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-nmvdas.pdf",
-            "image": "/uploads/certificates/c30c34717da729bd6b77c1cad91e0c33-zyvhn1.jpg"
-          }
-        }
+        "file": "/uploads/certificates/europeana-li6rwt.pdf"
       },
       {
         "id": "cert-9nfu3q8",
@@ -2631,54 +2609,6 @@
         }
       },
       {
-        "id": "cert-kn8zk06",
-        "title": {
-          "ru": "Понимание цифрового сторителлинга",
-          "en": "Understanding of Digital Storytelling",
-          "ko": "디지털스토리텔링의 이해"
-        },
-        "issuer": {
-          "ru": "Университет Конкук · COSS Immersive Media",
-          "en": "Konkuk University · COSS Immersive Media",
-          "ko": "건국대학교 · 실감미디어 혁신융합대학"
-        },
-        "date": "2026-12",
-        "theme": "theme-jo2kubf",
-        "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-qdeybw.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-1-7aak93.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-t8rn48.pdf",
-            "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-x0eit0.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-826hft6",
-        "title": {
-          "ru": "Методика преподавания корейского языка как иностранного для преподавателей",
-          "en": "Teaching Korean as a Foreign Language for Korean Language Educators",
-          "ko": "한국어 교육자를 위한 외국어로서의 한국어 교수법"
-        },
-        "issuer": {
-          "ru": "Университет Корё",
-          "en": "Korea University",
-          "ko": "고려대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-xgi9nfn",
-        "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-nf7p43.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-1-vndwbs.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-mowqkk.pdf",
-            "image": "/uploads/certificates/e2a8854a01dddd227af22e2a4b5e2009-6hhopp.jpg"
-          }
-        }
-      },
-      {
         "id": "cert-a72fbea",
         "title": {
           "ru": "K-культура: ханбок — от традиции к тренду",
@@ -2699,78 +2629,6 @@
           "ko": {
             "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-eynfs2.pdf",
             "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-b9q82m.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-nizn15j",
-        "title": {
-          "ru": "Изучение корейской культуры через K-контент",
-          "en": "Korean Culture Learning with K-Content",
-          "ko": "K-콘텐츠로 배우는 한국문화"
-        },
-        "issuer": {
-          "ru": "Университет Ённам",
-          "en": "Yeungnam University",
-          "ko": "영남대학교"
-        },
-        "date": "2026-12",
-        "theme": "relations",
-        "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-9b4obf.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-1-h80hz9.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-vdadku.pdf",
-            "image": "/uploads/certificates/f171489793e0ddfd076f2c8fdd51132b-xhzlk5.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-cy7w3yp",
-        "title": {
-          "ru": "Культура Халлю и индустрия K-контента",
-          "en": "Hallyu Culture and K-contents Industry",
-          "ko": "한류 문화와 K-콘텐츠 산업"
-        },
-        "issuer": {
-          "ru": "Университет иностранных языков Хангук",
-          "en": "Hankuk University of Foreign Studies",
-          "ko": "한국외국어대학교"
-        },
-        "date": "2026-12",
-        "theme": "relations",
-        "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-bqyxxw.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-1-vff06p.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-6tekk8.pdf",
-            "image": "/uploads/certificates/8570c4a817f11599bb1e9924162aac5a-u26iuz.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-n530tly",
-        "title": {
-          "ru": "Корейский язык как мост в мир: средний уровень I (ИИ-дубляж)",
-          "en": "[AI Dubbing] A bridge to the world: Korean Language for Intermediate 1",
-          "ko": "[AI 더빙] 세계로 통하는 한국어 : 중급Ⅰ"
-        },
-        "issuer": {
-          "ru": "Университет Сонгюнгван",
-          "en": "University College SKKU (Sungkyunkwan University)",
-          "ko": "성균관대학교 학부대학"
-        },
-        "date": "2026-12",
-        "theme": "korean",
-        "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-332btv.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-1-bfcfeq.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hizo6y.pdf",
-            "image": "/uploads/certificates/683cf50bf395469fe2083e463b09e384-hwrqve.jpg"
           }
         }
       }
