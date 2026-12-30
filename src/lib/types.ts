@@ -213,6 +213,8 @@ export const UI_KEYS = [
   "publicationsLink",
   "publicationsTitle",
   "publicationsIntro",
+  // On the page of all publications: the group of those with no outlet given.
+  "otherOutlets",
   "casesLink",
   "casesTitle",
   "casesIntro",
@@ -244,8 +246,13 @@ export const UI_KEYS = [
   "empty",
   "menu",
   "close",
+  // The "Sections" menu of the minimal design.
+  "sectionsMenu",
   "toTop",
   "contactMe",
+  // The two buttons on the first screen of the minimal design: to the résumés and to the contacts.
+  "heroResume",
+  "heroContact",
   "designMinimal",
   "designEditorial",
   "designStudio",

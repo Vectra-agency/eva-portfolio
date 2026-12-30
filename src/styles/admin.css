@@ -475,9 +475,18 @@ html[data-design="studio"] .xp__badge {
   gap: 6px;
 }
 
-.ed-section-bar__order .ed-btn:disabled {
+.ed-section-bar__order .ed-btn:disabled,
+.ed-group-order .ed-btn:disabled {
   opacity: 0.35;
   pointer-events: none;
+}
+
+/* ↑ / ↓ next to a certificate topic: its place on the page */
+.ed-group-order {
+  display: inline-flex;
+  align-self: center;
+  gap: 6px;
+  margin-left: auto;
 }
 
 .is-hidden-section .section__body,

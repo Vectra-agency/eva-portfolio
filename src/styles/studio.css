@@ -15,7 +15,8 @@ html[data-design="studio"] {
   --line-strong: rgba(215, 226, 234, 0.32);
   --accent: #b600a8;
   --accent-soft: rgba(182, 0, 168, 0.18);
-  --serif: "Kanit", "Montserrat", "Noto Sans KR", system-ui, sans-serif;
+  /* Kanit for Latin, Montserrat for Cyrillic (--font-kanit-face: see fontVars in lib/fonts.ts) */
+  --serif: var(--font-kanit-face, "Kanit"), var(--font-montserrat), "Noto Sans KR", system-ui, sans-serif;
   --sans: var(--serif);
   --grad: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
   --pill: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
@@ -172,6 +173,8 @@ html[data-design="studio"] .mobile-menu__link {
 }
 
 .studio-hero__heading {
+  /* Sizes the first paint of the heading (.fit-line) from its width, before the script fits it. */
+  container-type: inline-size;
   width: 100%;
   overflow: hidden;
   padding: 0 1.5vw;
@@ -182,13 +185,17 @@ html[data-design="studio"] .mobile-menu__link {
   --y: 40px;
 }
 
+/* What FitLine computes, estimated from the text's width in em (--fit-em) until the script runs:
+   98% of the box (padding included), at most a share of the screen height (--fit-max). */
 .fit-line {
   display: inline-block;
-  font-size: 15vw;
+  font-size: calc(0.98 * min((100cqw + 3vw) / var(--fit-em, 6), 100svh * var(--fit-max, 0.6)));
 }
 
 .studio-hero__heading .hero-heading {
   display: inline-block;
+  /* The h1's usual size, for the editor's text too: FitLine's first-paint estimate counts on it. */
+  font-size: 2em;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.02em;
@@ -271,6 +278,10 @@ html[data-design="studio"] .mobile-menu__link {
   position: relative;
   --d: 0.6s;
   --y: 30px;
+}
+
+.portrait-inner picture {
+  display: block;
 }
 
 .portrait-fallback {

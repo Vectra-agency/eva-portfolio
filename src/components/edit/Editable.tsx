@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
+import Image from "next/image";
 import { LOCALE_NAMES, fallbackFor, t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
 import { isPdf, pdfFirstPage } from "@/lib/pdf";
@@ -152,11 +153,30 @@ function EditableText({
 
 /* ───────────────────────── Images ───────────────────────── */
 
-export function Img({ src, alt, className }: { src: string | null | undefined; alt: string; className?: string }) {
+export function Img({
+  src,
+  alt,
+  className,
+  priority,
+}: {
+  src: string | null | undefined;
+  alt: string;
+  className?: string;
+  /**
+   * The picture of the first screen: loaded at once and first, in the size it is shown (`sizes`, as
+   * for <img>) and a format the browser reads best, instead of lazily at full size.
+   */
+  priority?: { sizes: string };
+}) {
   const { asset, edit } = useSite();
   const resolved = asset(src);
   const [failed, setFailed] = useState<string | null>(null);
   if (!src) return null;
+  if (priority && !edit && resolved.startsWith("/uploads/")) {
+    return (
+      <Image src={resolved} alt={alt} className={className} fill sizes={priority.sizes} loading="eager" fetchPriority="high" />
+    );
+  }
   // In the editor a just-published file may not be deployed yet: fetch it from the repo instead.
   const url =
     edit && failed === resolved && src.startsWith("/uploads/")
@@ -211,6 +231,7 @@ export function EditableImage({
   empty,
   removable = true,
   pdfPath,
+  priority,
 }: {
   path: Path;
   kind: UploadKind;
@@ -221,6 +242,8 @@ export function EditableImage({
   removable?: boolean;
   /** A certificate: a PDF can be picked too, and its original is kept here. */
   pdfPath?: Path;
+  /** See Img. */
+  priority?: { sizes: string };
 }) {
   const { content, edit } = useSite();
   const src = getAt<string | null>(content, path);
@@ -244,7 +267,7 @@ export function EditableImage({
 
   return (
     <div className={[className, edit ? "ed-image" : ""].filter(Boolean).join(" ")}>
-      {src ? <Img src={src} alt={alt} className={imgClassName} /> : empty}
+      {src ? <Img src={src} alt={alt} className={imgClassName} priority={priority} /> : empty}
       {edit && (
         <div className="ed-image__bar" onClick={(e) => e.stopPropagation()}>
           <button type="button" className="ed-btn" onClick={() => input.current?.click()} disabled={busy}>

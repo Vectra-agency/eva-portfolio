@@ -170,6 +170,55 @@ img {
   display: flex;
   gap: clamp(16px, 2.2vw, 30px);
   margin-left: auto;
+  /* Until the script has checked that the links fit (Header), they give way to the switches;
+     the margin keeps the underline and the keyboard focus ring visible. */
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  padding-block: 6px;
+  margin-block: -6px;
+}
+
+.brand,
+.site-header__end {
+  flex: none;
+}
+
+/* An invisible copy of the links, measured to tell whether they fit in the row (Header). Its box
+   has no size and clips, so the copy never widens the page. */
+.site-nav-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-nav.site-nav--probe {
+  display: flex !important;
+  width: max-content !important;
+  margin: 0;
+  overflow: visible;
+}
+
+.site-nav__link {
+  white-space: nowrap;
+}
+
+/* The links don't fit next to the name and the switches: they move into the menu. */
+.site-header.is-crowded .site-nav {
+  display: none;
+}
+
+.site-header.is-crowded .site-header__end {
+  margin-left: auto;
+}
+
+.site-header.is-crowded .menu-btn {
+  display: grid;
 }
 
 .site-nav__link,
@@ -296,6 +345,12 @@ img {
   transform: none;
 }
 
+/* "Sections ▾" and the list beside the column: minimal design only (minimal.css). */
+.sections-menu,
+.side-nav {
+  display: none;
+}
+
 /* ───────────────────────── Layout ───────────────────────── */
 
 .page {
@@ -377,6 +432,43 @@ img {
   line-height: 1.2;
   color: var(--ink-2);
   animation: fade-up 1s 0.55s var(--ease) both;
+}
+
+/* "Résumé" and "Contact": to the résumés and the contacts further down */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 3.5vh, 34px);
+}
+
+.hero__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.hero__action .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.hero__action:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* separators that start a wrapped line are clipped away */
@@ -648,6 +740,17 @@ div.hero__tags {
 
 .pubs__empty {
   grid-column: 1 / -1;
+}
+
+/* The page of all publications: a group per outlet, its name and count over its cards. */
+.pub-group + .pub-group {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+
+.pub-group__head {
+  margin-bottom: clamp(18px, 2.5vw, 28px);
 }
 
 .pub {
@@ -1652,18 +1755,17 @@ button.dl[aria-busy="true"] .dl__action .icon {
 
 /* ───────────────────────── Motion ───────────────────────── */
 
+/* Blocks below the first screen wait out of sight until they scroll into view (useReveal). */
 .js [data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
   transition:
     opacity 1s var(--ease),
     transform 1s var(--ease);
   transition-delay: calc(var(--i, 0) * 80ms);
 }
 
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+.js [data-reveal].reveal-wait {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 @keyframes rise {
@@ -1736,7 +1838,7 @@ button.dl[aria-busy="true"] .dl__action .icon {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .js [data-reveal] {
+  .js [data-reveal].reveal-wait {
     opacity: 1;
     transform: none;
   }
@@ -1885,7 +1987,7 @@ button.dl[aria-busy="true"] .dl__action .icon {
   .lightbox {
     display: none;
   }
-  .js [data-reveal] {
+  .js [data-reveal].reveal-wait {
     opacity: 1;
     transform: none;
   }

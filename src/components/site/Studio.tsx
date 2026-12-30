@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "@/lib/i18n";
 import { EditableImage, T } from "@/components/edit/Editable";
 import { UpdatedNote } from "./Hero";
@@ -10,8 +10,38 @@ import { useSite } from "./SiteContext";
 
 const delay = (d: string, y = "20px") => ({ "--d": d, "--y": y }) as React.CSSProperties;
 
+/**
+ * About how wide `text` is, in em, set in capitals as the big heading. Lets the first paint size the
+ * heading close to its final width before the fonts arrive and the script measures it exactly.
+ */
+function emWidth(text: string) {
+  // Average widths in the heading's black capitals, letter-spacing included (measured in Kanit,
+  // Montserrat and Noto Sans KR); the heading is 2em of the line FitLine sizes (studio.css).
+  let w = 0;
+  for (const ch of text.toUpperCase()) {
+    if (/\s/.test(ch)) w += 0.15;
+    else if (/[,.'’!?:;]/.test(ch)) w += 0.25;
+    else if (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(ch)) w += 0.89;
+    else if (/[А-ЯЁ]/.test(ch)) w += 0.74;
+    else w += 0.6;
+  }
+  // 4% to spare: the fallback fonts shown first run a little wider.
+  return Math.max(1, Math.round(w * 2 * 1.04 * 100) / 100);
+}
+
 /** Scales a single line of text so it spans the full width of its container. */
-function FitLine({ children, className, max = 0.6 }: { children: ReactNode; className?: string; max?: number }) {
+function FitLine({
+  children,
+  className,
+  max = 0.6,
+  text,
+}: {
+  children: ReactNode;
+  className?: string;
+  max?: number;
+  /** The text, to size the first paint (see emWidth). */
+  text: string;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLSpanElement>(null);
 
@@ -32,11 +62,16 @@ function FitLine({ children, className, max = 0.6 }: { children: ReactNode; clas
     const ro = new ResizeObserver(fit);
     if (box.current) ro.observe(box.current);
     document.fonts?.ready.then(fit);
-    return () => ro.disconnect();
+    // Fonts that arrive later (the Korean ones load without holding the page) change the width too.
+    document.fonts?.addEventListener("loadingdone", fit);
+    return () => {
+      ro.disconnect();
+      document.fonts?.removeEventListener("loadingdone", fit);
+    };
   }, [fit]);
 
   return (
-    <div ref={box} className={className}>
+    <div ref={box} className={className} style={{ "--fit-em": emWidth(text), "--fit-max": max } as React.CSSProperties}>
       <span ref={line} className="fit-line">
         {children}
       </span>
@@ -62,7 +97,7 @@ export function StudioHero() {
 
   return (
     <section className="studio-hero" id="home">
-      <FitLine className="studio-hero__heading studio-in" max={0.36}>
+      <FitLine className="studio-hero__heading studio-in" max={0.36} text={greeting}>
         {edit ? (
           <T path={["hero", "greeting"]} as="span" className="hero-heading" placeholder={name} />
         ) : (
@@ -145,11 +180,23 @@ export function Marquee() {
   const ref = useRef<HTMLDivElement>(null);
   const row1 = useRef<HTMLDivElement>(null);
   const row2 = useRef<HTMLDivElement>(null);
+  // The pictures load once the strip is about to scroll into view, not along with the first screen.
+  const [near, setNear] = useState(false);
 
   const images = [
     ...content.publications.items.map((p) => p.cover),
     ...content.certificates.items.map((c) => c.image),
   ].filter((x): x is string => !!x);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), {
+      rootMargin: "300px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
     let raf = 0;
@@ -183,10 +230,14 @@ export function Marquee() {
     <div className="marquee" ref={ref} aria-hidden="true">
       {rows.map((row, r) => (
         <div key={r} className="marquee__row" ref={r === 0 ? row1 : row2}>
-          {[...row, ...row, ...row].map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={asset(src)} alt="" loading="lazy" decoding="async" className="marquee__item" />
-          ))}
+          {[...row, ...row, ...row].map((src, i) =>
+            near ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={asset(src)} alt="" loading="lazy" decoding="async" className="marquee__item" />
+            ) : (
+              <span key={i} className="marquee__item" />
+            ),
+          )}
         </div>
       ))}
     </div>

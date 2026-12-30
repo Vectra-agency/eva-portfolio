@@ -293,13 +293,39 @@ function PublicationCard({
   );
 }
 
+type Indexed<X> = { x: X; index: number };
+
+/**
+ * The page of all publications groups them by outlet, from the outlets given in the publications
+ * themselves: a new outlet makes a new group. Outlets match whatever the case or spacing, in the first
+ * language filled in; groups come in the order of their first publication, each keeping the list's
+ * order; publications without an outlet go last.
+ */
+function byOutlet(list: Indexed<Publication>[], locale: Locale) {
+  const groups = new Map<string, Indexed<Publication>[]>();
+  for (const item of list) {
+    const name = LOCALES.map((l) => item.x.outlet?.[l]?.trim()).find(Boolean) ?? "";
+    const key = name.toLowerCase().replace(/\s+/g, " ");
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return [...groups]
+    .sort(([a], [b]) => Number(a === "") - Number(b === ""))
+    .map(([key, items]) => {
+      // The name as written in the visitor's language, if a publication of the group has it.
+      const named = items.find((i) => i.x.outlet?.[locale]?.trim()) ?? items[0];
+      return { key, name: key ? t(named.x.outlet, locale) : "", items };
+    });
+}
+
 export function PublicationList({ all = false }: { all?: boolean }) {
   const { content, locale, edit } = useSite();
   const { categories, items } = content.publications;
   const [active, setActive] = useState<string>("all");
   const { items: indexed, more } = useFeatured(items, all, (p) => !!t(p.title, locale));
   const shown = active === "all" ? indexed : indexed.filter((x) => x.x.category === active);
-  const order = shown.map((x) => x.index);
+  const groups = all ? byOutlet(shown, locale) : [];
+  // For the arrow keys on the drag handle: the order the cards are shown in.
+  const order = all ? groups.flatMap((g) => g.items.map((x) => x.index)) : shown.map((x) => x.index);
   const count = (id: string) => indexed.filter((x) => x.x.category === id).length;
 
   const removeCategory = (i: number) => {
@@ -380,12 +406,33 @@ export function PublicationList({ all = false }: { all?: boolean }) {
         />
       </div>
 
-      <div className="pubs" key={active}>
-        {shown.map(({ x, index }, i) => (
-          <PublicationCard key={x.id} p={x} index={index} order={order} style={style(i % 3)} />
-        ))}
-        {shown.length === 0 && <T path={["ui", "empty"]} as="p" className="muted pubs__empty" />}
-      </div>
+      {all && shown.length > 0 ? (
+        // The genre above filters every group; a group left empty isn't shown.
+        <div className="pub-groups" key={active}>
+          {groups.map(({ key, name, items: list }) => (
+            <section key={key || "-"} className="pub-group" aria-label={name || t(content.ui.otherOutlets, locale)}>
+              {(key || groups.length > 1) && (
+                <header className="archive-group__head pub-group__head" data-reveal>
+                  <h2 className="archive-group__title pub-group__title">{name || t(content.ui.otherOutlets, locale)}</h2>
+                  <span className="archive-group__count">{String(list.length).padStart(2, "0")}</span>
+                </header>
+              )}
+              <div className="pubs">
+                {list.map(({ x, index }, i) => (
+                  <PublicationCard key={x.id} p={x} index={index} order={order} style={style(i % 3)} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div className="pubs" key={active}>
+          {shown.map(({ x, index }, i) => (
+            <PublicationCard key={x.id} p={x} index={index} order={order} style={style(i % 3)} />
+          ))}
+          {shown.length === 0 && <T path={["ui", "empty"]} as="p" className="muted pubs__empty" />}
+        </div>
+      )}
       <AddButton label="Публикация" onClick={() => edit?.listAdd(["publications", "items"], add(), 0)} />
       {!all && <MoreLink section="publications" more={more} />}
     </>

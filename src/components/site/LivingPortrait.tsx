@@ -5,8 +5,10 @@ import { avatarUrl, mountPortrait } from "./portrait-engine";
 
 /** A soft disc with initials, used in photo mode until a photo is uploaded. */
 async function monogram(initials: string): Promise<HTMLCanvasElement> {
+  // The studio's faces, as the page's CSS sets them (next/font names them).
+  const face = getComputedStyle(document.documentElement).getPropertyValue("--serif") || "sans-serif";
   try {
-    await document.fonts.load('900 300px "Kanit"');
+    await document.fonts.load(`900 300px ${face}`);
   } catch {}
   const s = 1024;
   const cv = document.createElement("canvas");
@@ -25,7 +27,7 @@ async function monogram(initials: string): Promise<HTMLCanvasElement> {
   g.fillStyle = shine;
   g.fill();
   g.fillStyle = "#0c0c0c";
-  g.font = `900 ${s * 0.34}px Kanit, Montserrat, sans-serif`;
+  g.font = `900 ${s * 0.34}px ${face}`;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(initials, s / 2, s * 0.53);
@@ -100,9 +102,25 @@ export function LivingPortrait({
       style={{ "--ar": mode === "avatar" ? 1 : aspect } as React.CSSProperties}
     >
       <div className="portrait-inner studio-in">
-        {fallbackSrc ? (
+        {mode === "avatar" ? (
+          // The first picture of the page: loaded first, in the size the engine uses next (640 on phones).
+          <picture>
+            <source media="(max-width: 759px)" srcSet={avatarUrl("rest", 640)} width={640} height={640} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={fallbackRef}
+              src={avatarUrl("rest")}
+              width={1024}
+              height={1024}
+              alt={alt}
+              className="portrait-fallback"
+              fetchPriority="high"
+              draggable={false}
+            />
+          </picture>
+        ) : fallbackSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={fallbackRef} src={fallbackSrc} alt={alt} className="portrait-fallback" draggable={false} />
+          <img ref={fallbackRef} src={fallbackSrc} alt={alt} className="portrait-fallback" fetchPriority="high" draggable={false} />
         ) : (
           <div className="portrait-blank" aria-hidden="true" />
         )}

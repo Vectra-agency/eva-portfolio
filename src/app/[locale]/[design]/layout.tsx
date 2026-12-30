@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { LOCALES, isLocale, t } from "@/lib/i18n";
 import { DEFAULT_DESIGN_SEGMENT } from "@/lib/content";
 import { DESIGNS } from "@/lib/types";
-import { fontClasses, KOREAN_FONTS_HREF, STUDIO_FONTS_HREF, THEME_COLOR } from "@/lib/fonts";
+import { fontClasses, fontVars, KOREAN_FONTS_HREF, lateStylesheet, THEME_COLOR } from "@/lib/fonts";
 import { getSiteContent, pageDesign } from "@/lib/server/site-content";
+import { SITE_URL } from "@/lib/server/seo";
 import "@/styles/site.css";
 import "@/styles/minimal.css";
 import "@/styles/studio.css";
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]/[desig
   if (!isLocale(locale)) return {};
   const c = await getSiteContent();
   return {
+    // Canonical addresses, other languages and preview pictures become absolute links on this domain.
+    metadataBase: new URL(SITE_URL),
     title: t(c.meta.title, locale),
     description: t(c.meta.description, locale),
   };
@@ -34,20 +37,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const resolved = await pageDesign(segment);
   if (!isLocale(locale) || !resolved) notFound();
   const { design } = resolved;
-  const needsFonts = locale === "ko" || design === "studio";
   return (
-    <html lang={locale} className={fontClasses} data-design={design} suppressHydrationWarning>
+    <html style={fontVars} lang={locale} className={fontClasses} data-design={design} suppressHydrationWarning>
       <head>
         {/* Hide scroll-reveal blocks only when JS is available to show them again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        {needsFonts && (
+        {locale === "ko" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+            <script dangerouslySetInnerHTML={{ __html: lateStylesheet(KOREAN_FONTS_HREF) }} />
+            <noscript>
+              <link rel="stylesheet" href={KOREAN_FONTS_HREF} />
+            </noscript>
           </>
         )}
-        {locale === "ko" && <link rel="stylesheet" href={KOREAN_FONTS_HREF} />}
-        {design === "studio" && <link rel="stylesheet" href={STUDIO_FONTS_HREF} />}
       </head>
       <body>{children}</body>
     </html>

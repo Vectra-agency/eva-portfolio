@@ -27,36 +27,45 @@ import {
   RecordList,
 } from "./Sections";
 import { useSite } from "./SiteContext";
-import { isSectionVisible } from "./visibility";
-import { certificateFor, hasCertificateFile, sectionOrder, uid } from "@/lib/content";
+import { numberedSections } from "./visibility";
+import { certificateFor, hasCertificateFile, uid } from "@/lib/content";
 import { Marquee, StudioHero } from "./Studio";
 
-/** Fades blocks in as they scroll into view (including ones added later, e.g. after filtering). */
+/**
+ * Fades blocks in as they scroll into view, and ones added later (e.g. after filtering). Nothing is
+ * hidden before the script runs, and what is on screen by then stays as it is: the page is readable
+ * at once, only blocks further down wait for their turn.
+ */
 function useReveal() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      el.querySelectorAll("[data-reveal]").forEach((n) => n.classList.add("is-in"));
-      return;
-    }
+    if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
+            e.target.classList.remove("reveal-wait");
             io.unobserve(e.target);
           }
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
-    const watch = (scope: ParentNode) =>
-      scope.querySelectorAll("[data-reveal]:not(.is-in)").forEach((n) => io.observe(n));
-    watch(el);
+    const wait = (n: Element) => {
+      n.classList.add("reveal-wait");
+      io.observe(n);
+    };
+    el.querySelectorAll("[data-reveal]").forEach((n) => {
+      if (n.getBoundingClientRect().top > innerHeight) wait(n);
+    });
     const mo = new MutationObserver((records) => {
-      for (const r of records) r.addedNodes.forEach((n) => n instanceof Element && watch(n.parentNode ?? n));
+      for (const r of records)
+        r.addedNodes.forEach((n) => {
+          if (!(n instanceof Element)) return;
+          if (n.matches("[data-reveal]")) wait(n);
+          n.querySelectorAll("[data-reveal]").forEach(wait);
+        });
     });
     mo.observe(el, { childList: true, subtree: true });
     return () => {
@@ -99,11 +108,7 @@ export function HomePage() {
 
   // In the order set in the editor. Numbers follow the wireframe (01 is the hero) and skip
   // sections hidden from visitors.
-  let n = 1;
-  const numbered = sectionOrder(content).map((id) => {
-    const visible = isSectionVisible(content, id, locale);
-    return { id, number: visible ? String(++n).padStart(2, "0") : "—" };
-  });
+  const numbered = numberedSections(content, locale);
 
   return (
     <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
@@ -162,6 +167,16 @@ export function CertificatesPage() {
     edit.listRemove(["certificates", "themes"], ti);
   };
 
+  // The editor's arrows swap a topic with the one above or below it; the page follows it.
+  const moveTheme = (ti: number, d: -1 | 1) => {
+    if (!edit) return;
+    const id = themes[ti].id;
+    edit.listMove(["certificates", "themes"], ti, ti + d);
+    requestAnimationFrame(() =>
+      document.getElementById(`theme-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
+
   return (
     <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
       <Header />
@@ -197,6 +212,28 @@ export function CertificatesPage() {
                 placeholder="Название темы"
               />
               <span className="archive-group__count">{String(list.length).padStart(2, "0")}</span>
+              {edit && (
+                <span className="ed-group-order" role="group" aria-label="Место темы на странице">
+                  <button
+                    type="button"
+                    className="ed-btn ed-btn--ghost"
+                    disabled={ti === 0}
+                    onClick={() => moveTheme(ti, -1)}
+                    title="Поменять местами с темой выше"
+                  >
+                    ↑ Выше
+                  </button>
+                  <button
+                    type="button"
+                    className="ed-btn ed-btn--ghost"
+                    disabled={ti === themes.length - 1}
+                    onClick={() => moveTheme(ti, 1)}
+                    title="Поменять местами с темой ниже"
+                  >
+                    ↓ Ниже
+                  </button>
+                </span>
+              )}
               {edit && (
                 <button type="button" className="ed-x" title="Удалить тему" onClick={() => removeTheme(ti)}>
                   ✕

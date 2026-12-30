@@ -608,6 +608,9 @@ export function mountPortrait(el: PortraitElements, src: PortraitSource): () => 
     tStart = performance.now();
     raf = requestAnimationFrame(frame);
     if (!avatar) return;
+    // The other expressions wait until the page itself has loaded, so they don't slow it down.
+    if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true }));
+    if (disposed) return;
     const take = async (n: string) => { const img = await load(n); if (img) upload(n, img); };
     await take("closed");
     await take("half");

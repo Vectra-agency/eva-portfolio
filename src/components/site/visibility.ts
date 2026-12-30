@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n";
-import { certificateFor, downloadFor, hasCertificateFile, hasDownloadFile } from "@/lib/content";
+import { certificateFor, downloadFor, hasCertificateFile, hasDownloadFile, sectionOrder } from "@/lib/content";
 import type { Content, Locale, SectionId } from "@/lib/types";
 
 /** Whether a section has anything to show to visitors (empty sections are hidden automatically). */
@@ -35,4 +35,16 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
 
 export function isSectionVisible(c: Content, id: SectionId, locale: Locale): boolean {
   return !c.sections[id]?.hidden && sectionHasContent(c, id, locale);
+}
+
+/**
+ * The home page's sections in their order, numbered as on the page: 01 is the first screen, and
+ * sections hidden from visitors get "—" and don't take a number.
+ */
+export function numberedSections(c: Content, locale: Locale): { id: SectionId; number: string; visible: boolean }[] {
+  let n = 1;
+  return sectionOrder(c).map((id) => {
+    const visible = isSectionVisible(c, id, locale);
+    return { id, number: visible ? String(++n).padStart(2, "0") : "—", visible };
+  });
 }

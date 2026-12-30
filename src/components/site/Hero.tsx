@@ -2,8 +2,11 @@
 
 import { splitTags } from "@/lib/content";
 import { formatMonth, t } from "@/lib/i18n";
+import type { SectionId, UiKey } from "@/lib/types";
 import { EditableImage, T } from "@/components/edit/Editable";
+import { FileIcon, MailIcon } from "./Icons";
 import { useSite } from "./SiteContext";
+import { isSectionVisible } from "./visibility";
 
 function initials(name: string) {
   return name
@@ -44,8 +47,40 @@ export function UpdatedNote({ className }: { className?: string }) {
   );
 }
 
-export function Hero() {
+const QUICK: { to: SectionId; label: UiKey; icon: React.ReactNode }[] = [
+  { to: "downloads", label: "heroResume", icon: <FileIcon /> },
+  { to: "contacts", label: "heroContact", icon: <MailIcon /> },
+];
+
+/**
+ * "Résumé" and "Contact" under the roles: one press from the first screen to the résumés to download
+ * and to the contacts further down. A button goes away while its section isn't shown to visitors.
+ */
+function QuickActions() {
   const { content, locale, edit } = useSite();
+  const shown = QUICK.filter(({ to }) => edit || isSectionVisible(content, to, locale));
+  if (shown.length === 0) return null;
+  return (
+    <div className="hero__actions">
+      {shown.map(({ to, label, icon }) =>
+        edit ? (
+          <span key={to} className="hero__action">
+            {icon}
+            <T path={["ui", label]} />
+          </span>
+        ) : (
+          <a key={to} href={`#${to}`} className="hero__action">
+            {icon}
+            {t(content.ui[label], locale)}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function Hero() {
+  const { content, locale, design, edit } = useSite();
   const name = t(content.hero.name, locale);
   const tags = splitTags(t(content.hero.tags, locale));
 
@@ -86,6 +121,8 @@ export function Hero() {
             ))}
           </ul>
         )}
+
+        <QuickActions />
       </div>
 
       <figure className="hero__figure">
@@ -94,6 +131,7 @@ export function Hero() {
           kind="photo"
           alt={name}
           className="hero__photo"
+          priority={{ sizes: design === "minimal" ? "88px" : "(max-width: 900px) 92vw, 400px" }}
           empty={
             <div className="hero__monogram" aria-hidden="true">
               <span>{initials(name)}</span>

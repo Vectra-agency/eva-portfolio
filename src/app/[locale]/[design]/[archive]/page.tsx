@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LOCALES, isLocale, t } from "@/lib/i18n";
+import { isLocale, t } from "@/lib/i18n";
 import { isArchiveSection } from "@/lib/content";
 import { ARCHIVE_SECTIONS, type Locale } from "@/lib/types";
 import { getSiteContent, pageDesign } from "@/lib/server/site-content";
+import { pageMetadata } from "@/lib/server/seo";
 import { SiteProvider } from "@/components/site/SiteContext";
 import { ArchivePage } from "@/components/site/Pages";
 
@@ -23,14 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[design]
   if (!isLocale(locale) || !isArchiveSection(archive)) return {};
   const c = await getSiteContent();
   const title = t(c.ui[`${archive}Title`], locale) || t(c.sections[archive].title, locale);
-  return {
+  return pageMetadata(c, locale, `/${archive}`, {
     title: `${title} — ${t(c.hero.name, locale)}`,
-    description: t(c.ui[`${archive}Intro`], locale) || undefined,
-    alternates: {
-      canonical: `/${locale}/${archive}`,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/${archive}`])),
-    },
-  };
+    description: t(c.ui[`${archive}Intro`], locale) || t(c.meta.description, locale),
+  });
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/[design]/[archive]">) {
