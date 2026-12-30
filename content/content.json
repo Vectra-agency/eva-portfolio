@@ -1351,22 +1351,40 @@
         "file": "/uploads/certificates/news-analysis-the-art-of-storytelling-n8xmka.pdf"
       },
       {
-        "id": "cert-journalism",
+        "id": "cert-bswanos",
         "title": {
-          "ru": "Искусственный интеллект в журналистике: этический подход",
-          "en": "AI in the Newsroom: The Ethical Approach",
-          "ko": "저널리즘에서의 인공지능: 윤리적 접근"
+          "ru": "Новостная журналистика: искусство повествования",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
         },
         "issuer": {
           "ru": "Thomson Foundation",
           "en": "Thomson Foundation",
           "ko": "Thomson Foundation"
         },
-        "date": "2026-11",
+        "date": "2026-12",
         "theme": "journalism",
-        "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
+        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
         "featured": false,
-        "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
+        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+      },
+      {
+        "id": "cert-hrmtkg9",
+        "title": {
+          "ru": "Как создавать увлекательные истории",
+          "en": "How to tell great stories",
+          "ko": "흥미로운 이야기를 만들고"
+        },
+        "issuer": {
+          "ru": "Europeana Foundation",
+          "en": "Europeana Foundation",
+          "ko": "Europeana Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/europeana-ija20v.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/europeana-li6rwt.pdf"
       },
       {
         "id": "cert-m225cqb",
@@ -1405,22 +1423,22 @@
         "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
       },
       {
-        "id": "cert-bswanos",
+        "id": "cert-journalism",
         "title": {
-          "ru": "Новостная журналистика: искусство повествования",
-          "en": "News Writing: The Art of Storytelling",
-          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+          "ru": "Искусственный интеллект в журналистике: этический подход",
+          "en": "AI in the Newsroom: The Ethical Approach",
+          "ko": "저널리즘에서의 인공지능: 윤리적 접근"
         },
         "issuer": {
           "ru": "Thomson Foundation",
           "en": "Thomson Foundation",
           "ko": "Thomson Foundation"
         },
-        "date": "2026-12",
+        "date": "2026-11",
         "theme": "journalism",
-        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "image": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-uszxg2.jpg",
         "featured": false,
-        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+        "file": "/uploads/certificates/ai-in-the-newsroom-the-ethical-approach-zxgyu7.pdf"
       },
       {
         "id": "cert-xo8duhi",
@@ -2563,24 +2581,6 @@
         "image": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--5yvngu.jpg",
         "featured": false,
         "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
-      },
-      {
-        "id": "cert-hrmtkg9",
-        "title": {
-          "ru": "Как создавать увлекательные истории и писать для Europeana.eu",
-          "en": "How to tell great stories and write for Europeana.eu",
-          "ko": "흥미로운 이야기를 만들고 Europeana.eu에 글을 쓰는 방법"
-        },
-        "issuer": {
-          "ru": "Europeana Foundation",
-          "en": "Europeana Foundation",
-          "ko": "Europeana Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/europeana-ija20v.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/europeana-li6rwt.pdf"
       },
       {
         "id": "cert-p4p20qk",
