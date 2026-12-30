@@ -1171,6 +1171,14 @@
         }
       },
       {
+        "id": "theme-9xhj14y",
+        "label": {
+          "ru": "Исследования и аналитика",
+          "en": "Research & Analysis",
+          "ko": "조사 및 분석"
+        }
+      },
+      {
         "id": "relations",
         "label": {
           "ru": "Корееведение и культура",
@@ -1409,6 +1417,24 @@
         "file": "/uploads/certificates/primary-25-ix5jzp.pdf"
       },
       {
+        "id": "cert-zjuuakr",
+        "title": {
+          "ru": "Исследование медиааудитории",
+          "en": "Media Audience Research",
+          "ko": "미디어 수용자 조사"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/cert-5-sg5ivp.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-5-haw0il.pdf"
+      },
+      {
         "id": "cert-m225cqb",
         "title": {
           "en": "Data journalism: Take your first steps",
@@ -1421,7 +1447,7 @@
           "ko": "Thomson Foundation"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
         "featured": false,
         "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
@@ -2373,24 +2399,6 @@
           }
         },
         "file": "/uploads/certificates/primary-41-n40gq4.pdf"
-      },
-      {
-        "id": "cert-zjuuakr",
-        "title": {
-          "ru": "Исследование медиааудитории",
-          "en": "Media Audience Research",
-          "ko": "미디어 수용자 조사"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/cert-5-sg5ivp.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-5-haw0il.pdf"
       },
       {
         "id": "cert-nizn15j",
