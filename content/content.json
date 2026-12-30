@@ -784,71 +784,6 @@
   },
   "cases": [
     {
-      "id": "case-cloud-face",
-      "title": {
-        "ru": "Исследование современного медиаискусства: от выставки до диалога с художниками",
-        "en": "Research into Contemporary Media Art: From the Exhibition to Dialogue with the Artists",
-        "ko": "현대 미디어아트 연구: 전시에서 작가와의 대화까지"
-      },
-      "outlet": {
-        "ru": "Diplomatic Culture News (DCN)",
-        "en": "Diplomatic Culture News (DCN)",
-        "ko": "외교문화뉴스(DCN)"
-      },
-      "date": "2026-12",
-      "summary": {
-        "ru": "Полевое исследование современного медиаискусства, самостоятельный анализ художественных практик и технологий машинного зрения, собственная фотодокументация выставки, прямое интервью с корейскими художниками, изучение международного выставочного контекста и подготовка материала для публикации в зарубежном СМИ.",
-        "en": "Field research into contemporary media art, independent analysis of artistic practices and machine vision technologies, original photographic documentation of the exhibition, a direct interview with Korean artists, research into the international exhibition context, and preparation of an article for publication in an overseas media outlet.",
-        "ko": "현대 미디어아트 현장 조사, 예술적 실천과 머신 비전 기술에 대한 독자적 분석, 전시 현장 직접 촬영 및 기록, 한국 작가들과의 직접 인터뷰, 국제 전시 이력과 맥락 조사, 해외 언론사 게재용 기사 작성."
-      },
-      "skills": {
-        "ru": "Международная журналистика · Интервью · Культурная журналистика · Первичные источники · Выездная журналистика · Фотография",
-        "en": "International Journalism · Interviewing · Arts & Culture Journalism · Primary-Source Research · Field Reporting · Photography",
-        "ko": "국제 저널리즘 · 인터뷰 · 문화예술 저널리즘 · 1차 자료 조사 · 현장 취재 · 사진 촬영"
-      },
-      "task": {
-        "ru": "Замысел статьи возник из личного наблюдения на международной выставке «Пока собирается мир» в петербургской галерее «Цифергауз». Рассматривая Cloud Face, я пыталась найти в облаках лица, которые обнаружил компьютер, но в зале не смогла этого сделать. Позже на собственных фотографиях я всё же заметила очертания лица. Этот опыт стал отправной точкой исследовательского вопроса: почему человек и алгоритм обнаруживают разные образы в одном и том же изображении? Я хотела не просто познакомить читателей DCN с корейскими медиахудожниками, а объяснить, как ошибки машинного зрения становятся художественным методом и что это позволяет понять о восприятии.",
-        "en": "The story grew out of a personal observation at the international exhibition While the World Is in Making at the Zifergauz gallery in Saint Petersburg. Looking at Cloud Face, I tried to recognize the faces in clouds that the computer had detected, but could not find them in the gallery. Later, when reviewing my own photographs, I noticed facial features. That experience became the starting point for the research question: why do humans and algorithms discover different images in the same visual material? Rather than simply introducing Korean media artists to DCN’s readers, I wanted to explain how errors in machine vision become an artistic method and what they reveal about perception.",
-        "ko": "기사의 출발점은 상트페테르부르크 디지털아트 갤러리 치페르가우즈에서 열린 국제전 《세계가 형성되는 동안》을 직접 관람하며 얻은 개인적인 경험이었습니다. 〈구름 얼굴〉 속에서 컴퓨터가 검출한 얼굴을 찾아보려 했지만 전시장에서는 발견하지 못했습니다. 이후 직접 촬영한 사진을 살펴보니 얼굴처럼 보이는 부분이 눈에 들어왔습니다. 이 경험에서 인간과 알고리즘이 같은 이미지에서 왜 서로 다른 형상을 발견하는가라는 취재 질문을 도출했습니다. 한국 미디어 아티스트를 소개하는 데 그치지 않고 기계 시각의 오류가 어떻게 예술적 방법이 되며 지각에 대해 무엇을 보여 주는지 설명하고자 했습니다."
-      },
-      "research": {
-        "ru": "28 ноября 2026 года посетила выставку, изучила экспозицию, сопоставила общее кураторское высказывание с работами корейских участников и сделала собственные фотографии. В тот же день напрямую обратилась к художникам Shinseungback Kimyonghun на корейском языке, подготовив семь вопросов о замысле Cloud Face, выборе проекта для выставки, развитии ИИ, реакции зрителей разных культур и возможностях международного сотрудничества. Через четыре дня получила подробные ответы обоих авторов и предоставленные ими изображения. Дополнительно направила вопросы галерее и исследовала историю работ, технологии обнаружения лиц и контекст их международных показов. Особое внимание уделила неожиданному наблюдению, высказанному художниками: при значительном развитии ИИ современные алгоритмы могут хуже обнаруживать лица в облаках, чем системы 2012 года. В интервью выяснила, что дуэт участвовал в выставках в Москве и Владивостоке, но художники ещё не посещали Россию лично. Ким Ён Хун раскрыл историю приглашения куратора Кристины Отс, а Син Сын Бэк рассказал о своём интересе к русской научной фантастике, в частности к «Пикнику на обочине» братьев Стругацких.",
-        "en": "On November 28, 2026, I visited the exhibition, examined the installation, considered the Korean artists’ work within the curatorial concept, and took my own photographs. On the same day I contacted Shinseungback Kimyonghun directly in Korean, preparing seven questions about the origins of Cloud Face, the selection of the project, advances in AI, audiences from different cultural backgrounds, and international collaboration. Four days later, I received detailed responses from both artists and images they supplied. I also sent questions to the gallery and researched the history of the works, face detection technology, and the international contexts in which they had been exhibited. I focused in particular on an unexpected observation from the artists: despite substantial advances in AI, contemporary algorithms may have greater difficulty detecting faces in clouds than systems from 2012. The interview also established that the duo had exhibited in Moscow and Vladivostok but had never visited Russia in person. Kim Yonghun described curator Khristina Ots’s invitation, while Shin Seung Back shared his interest in Russian science fiction, particularly Roadside Picnic by the Strugatsky brothers.",
-        "ko": "2026년 11월 28일 전시장을 방문해 작품과 전시 기획의 맥락을 살피고 사진을 직접 촬영했습니다. 같은 날 신승백 김용훈에게 한국어로 직접 연락하여 〈구름 얼굴〉의 기획 배경, 전시작 선정 과정, 인공지능의 발전, 문화적 배경이 다른 관람객의 경험 및 국제 협력에 관한 질문 7개를 보냈습니다. 4일 후 두 작가의 상세한 답변과 작품 이미지를 받았습니다. 갤러리 관계자에게도 질문을 전달하고 작품의 제작 과정, 얼굴 검출 기술, 해외 전시 이력을 조사했습니다. 특히 인공지능이 크게 발전했음에도 오늘날의 알고리즘이 2012년의 기술보다 구름 속 얼굴을 찾는 데 어려움을 겪을 수 있다는 작가들의 흥미로운 지적에 주목했습니다. 인터뷰를 통해 두 작가가 모스크바와 블라디보스토크에서도 전시에 참여했지만 아직 러시아를 직접 방문한 적이 없다는 사실을 확인했습니다. 김용훈은 큐레이터 크리스티나 오츠의 초청 배경을 설명했고, 신승백은 스트루가츠키 형제의 소설 『노변의 피크닉』을 비롯한 러시아 과학소설에 대한 관심을 이야기했습니다."
-      },
-      "sources": {
-        "ru": "Основными источниками стали письменные ответы обоих участников дуэта, собственные наблюдения и фотографии с выставки, изображения Cloud Face и описания технических характеристик, полученные напрямую от художников. Для проверки исторического и художественного контекста изучила документацию проектов и сведения о международных выставках. Проследила путь Cloud Face от показа в Ars Electronica Center в Линце (2014-2021) до выставки Songs of the Sky. Photography & the Cloud в C/O Berlin (2021-2022). В статье связала берлинскую выставку с историей фотографии облаков Альфреда Стиглица, начавшего свою серию в 1922 году. Для Nonfacial Portrait изучила обстоятельства создания проекта по заказу Seoul Mediacity Biennale 2018 и принцип проверки портретов тремя алгоритмами обнаружения лиц.",
-        "en": "My primary sources were written responses from both artists, my own observations and photographs, and Cloud Face images and technical descriptions supplied directly by the duo. To verify the historical and artistic context, I examined project documentation and records of international exhibitions. I traced Cloud Face from its presentation at the Ars Electronica Center in Linz (2014-2021) to Songs of the Sky. Photography & the Cloud at C/O Berlin (2021-2022). In the article I connected the Berlin exhibition with the history of Alfred Stieglitz’s cloud photographs, a series he began in 1922. For Nonfacial Portrait, I researched the project commissioned by Seoul Mediacity Biennale in 2018 and its use of three face detection algorithms to test portraits.",
-        "ko": "두 작가의 서면 답변, 전시장에서 직접 관찰한 내용과 촬영한 사진, 작가들이 제공한 〈구름 얼굴〉 작품 이미지 및 기술적 설명을 1차 자료로 활용했습니다. 프로젝트 자료와 해외 전시 기록을 조사해 역사적·예술적 맥락을 확인했습니다. 〈구름 얼굴〉이 아르스 일렉트로니카 센터에서 전시된 기간(2014-2021년)과 C/O Berlin의 《Songs of the Sky. Photography & the Cloud》(2021-2022년) 전시를 추적했습니다. 베를린 전시를 1922년부터 앨프리드 스티글리츠가 촬영한 구름 사진의 역사와 연결해 설명했습니다. 〈넌페이셜 포트레이트〉에 대해서는 2018년 서울미디어시티비엔날레 의뢰로 시작된 제작 배경과 세 가지 얼굴 검출 알고리즘을 활용한 작업 방식을 조사했습니다."
-      },
-      "contribution": {
-        "ru": "Самостоятельно выбрала тему и разработала концепцию, сформулировала исследовательский вопрос, провела выездную репортажную работу и организовала письменное интервью с художниками из Сеула. Важной частью моего авторского подхода стало сопоставление двух противоположных художественных экспериментов: в Cloud Face алгоритм обнаруживает лицо там, где его нет, а в Nonfacial Portrait художники создают узнаваемые человеком портреты, которые не распознаются машиной. Так удалось связать зрительский опыт, инженерный эксперимент, феномен парейдолии и развитие ИИ в единое повествование, выходящее за рамки описания конкретной выставки. Подготовила оригинальный текст, английский и корейский варианты для редакции, отобрала семь изображений, пронумеровала их в порядке использования, подготовила подписи и атрибуцию собственных фотографий и материалов художников.",
-        "en": "I selected the topic, developed the concept and research question, conducted on-site reporting, and arranged a written interview with the Seoul-based artists. A central element of my editorial analysis was the comparison of two opposing artistic experiments: in Cloud Face the algorithm detects a face where none exists, while Nonfacial Portrait presents recognizable human portraits that evade machine detection. This brought together audience experience, engineering experiments, face pareidolia, and the development of AI in a single narrative that went beyond describing the exhibition. I wrote the original article, prepared English and Korean versions for the editors, selected seven images, numbered them in publication order, and prepared captions and credits for my own photographs and the artists’ material.",
-        "ko": "주제 선정, 기사 기획, 취재 질문 구성, 현장 취재 및 서울을 기반으로 활동하는 작가들과의 서면 인터뷰를 직접 진행했습니다. 분석의 핵심은 두 상반된 예술적 실험의 비교였습니다. 〈구름 얼굴〉에서는 얼굴이 없는 대상에서 알고리즘이 얼굴을 찾는 반면, 〈넌페이셜 포트레이트〉에서는 인간이 알아볼 수 있는 초상화를 기계가 얼굴로 검출하지 못합니다. 이를 통해 관람객의 경험, 공학적 실험, 얼굴 파레이돌리아 현상 및 인공지능의 발전을 하나의 기사로 연결하고 전시 소개를 넘어선 분석을 구성했습니다. 원고를 작성하고 편집부에 제출할 영어·한국어 버전을 준비했으며, 이미지 7장을 선정해 사용 순서대로 번호를 부여하고 직접 촬영한 사진과 작가 제공 이미지의 캡션 및 출처를 정리했습니다."
-      },
-      "result": {
-        "ru": "13 декабря 2026 года статья с моей подписью опубликована в DCN на корейском языке. 16 декабря художники лично поблагодарили меня за посещение выставки и глубокий анализ их работ с разных сторон, особо отметив включение Nonfacial Portrait: оно позволило представить их творчество в более широком контексте. Авторы также выразили надежду на новую встречу в будущем. Ещё во время интервью Син Сын Бэк выразил надежду, что письменные наблюдения зрителей когда-нибудь дойдут до самих художников. После публикации я направила авторам ссылку и получила содержательную обратную связь, тем самым замкнув этот диалог.",
-        "en": "The Korean-language feature was published under my byline in DCN on December 13, 2026. On December 16, the artists personally thanked me for visiting the exhibition and analyzing their work in depth from several perspectives. They particularly appreciated the inclusion of Nonfacial Portrait, which presented their practice in a broader context, and expressed hope that our paths would cross again. During the interview, Shin Seung Back had expressed the hope that visitors’ written reflections might reach the artists themselves. After publication, I sent the duo the article and received substantive feedback, completing that dialogue.",
-        "ko": "2026년 12월 13일 외교문화뉴스에 제 이름으로 한국어 기사가 게재되었습니다. 12월 16일 작가들은 전시장을 직접 방문하고 여러 측면에서 작품을 깊이 있게 분석한 점에 감사를 전했습니다. 특히 〈구름 얼굴〉뿐만 아니라 〈넌페이셜 포트레이트〉까지 소개하여 자신들의 작업을 폭넓은 맥락에서 조명한 점을 높이 평가했으며 다시 인연이 닿기를 바란다고 밝혔습니다. 인터뷰 당시 신승백은 관람객들이 작품에 대한 생각을 글로 남기고 그 글이 작가들에게도 닿기를 바란다고 밝혔습니다. 기사 게재 후 두 작가에게 링크를 전달하고 구체적인 소감을 받아 취재 과정에서 시작된 대화를 이어 갔습니다."
-      },
-      "cover": null,
-      "versions": {
-        "ru": {
-          "cover": "/uploads/covers/rucasecover01-2-we0b0v.webp"
-        },
-        "en": {
-          "cover": "/uploads/covers/encasecover01-2-jfi4gl.webp"
-        },
-        "ko": {
-          "cover": "/uploads/covers/kocasecover01-2-98yq5x.webp"
-        }
-      },
-      "links": {
-        "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
-      },
-      "featured": true
-    },
-    {
       "id": "case-729ag9u",
       "title": {
         "ru": "Российско-корейский литературный обмен: интервью, анализ данных и международное сотрудничество",
@@ -979,6 +914,71 @@
           "cover": "/uploads/covers/kocasecover03-hwewck.webp"
         }
       }
+    },
+    {
+      "id": "case-cloud-face",
+      "title": {
+        "ru": "Исследование современного медиаискусства: от выставки до диалога с художниками",
+        "en": "Research into Contemporary Media Art: From the Exhibition to Dialogue with the Artists",
+        "ko": "현대 미디어아트 연구: 전시에서 작가와의 대화까지"
+      },
+      "outlet": {
+        "ru": "Diplomatic Culture News (DCN)",
+        "en": "Diplomatic Culture News (DCN)",
+        "ko": "외교문화뉴스(DCN)"
+      },
+      "date": "2026-12",
+      "summary": {
+        "ru": "Полевое исследование современного медиаискусства, самостоятельный анализ художественных практик и технологий машинного зрения, собственная фотодокументация выставки, прямое интервью с корейскими художниками, изучение международного выставочного контекста и подготовка материала для публикации в зарубежном СМИ.",
+        "en": "Field research into contemporary media art, independent analysis of artistic practices and machine vision technologies, original photographic documentation of the exhibition, a direct interview with Korean artists, research into the international exhibition context, and preparation of an article for publication in an overseas media outlet.",
+        "ko": "현대 미디어아트 현장 조사, 예술적 실천과 머신 비전 기술에 대한 독자적 분석, 전시 현장 직접 촬영 및 기록, 한국 작가들과의 직접 인터뷰, 국제 전시 이력과 맥락 조사, 해외 언론사 게재용 기사 작성."
+      },
+      "skills": {
+        "ru": "Международная журналистика · Интервью · Культурная журналистика · Первичные источники · Выездная журналистика · Фотография",
+        "en": "International Journalism · Interviewing · Arts & Culture Journalism · Primary-Source Research · Field Reporting · Photography",
+        "ko": "국제 저널리즘 · 인터뷰 · 문화예술 저널리즘 · 1차 자료 조사 · 현장 취재 · 사진 촬영"
+      },
+      "task": {
+        "ru": "Замысел статьи возник из личного наблюдения на международной выставке «Пока собирается мир» в петербургской галерее «Цифергауз». Рассматривая Cloud Face, я пыталась найти в облаках лица, которые обнаружил компьютер, но в зале не смогла этого сделать. Позже на собственных фотографиях я всё же заметила очертания лица. Этот опыт стал отправной точкой исследовательского вопроса: почему человек и алгоритм обнаруживают разные образы в одном и том же изображении? Я хотела не просто познакомить читателей DCN с корейскими медиахудожниками, а объяснить, как ошибки машинного зрения становятся художественным методом и что это позволяет понять о восприятии.",
+        "en": "The story grew out of a personal observation at the international exhibition While the World Is in Making at the Zifergauz gallery in Saint Petersburg. Looking at Cloud Face, I tried to recognize the faces in clouds that the computer had detected, but could not find them in the gallery. Later, when reviewing my own photographs, I noticed facial features. That experience became the starting point for the research question: why do humans and algorithms discover different images in the same visual material? Rather than simply introducing Korean media artists to DCN’s readers, I wanted to explain how errors in machine vision become an artistic method and what they reveal about perception.",
+        "ko": "기사의 출발점은 상트페테르부르크 디지털아트 갤러리 치페르가우즈에서 열린 국제전 《세계가 형성되는 동안》을 직접 관람하며 얻은 개인적인 경험이었습니다. 〈구름 얼굴〉 속에서 컴퓨터가 검출한 얼굴을 찾아보려 했지만 전시장에서는 발견하지 못했습니다. 이후 직접 촬영한 사진을 살펴보니 얼굴처럼 보이는 부분이 눈에 들어왔습니다. 이 경험에서 인간과 알고리즘이 같은 이미지에서 왜 서로 다른 형상을 발견하는가라는 취재 질문을 도출했습니다. 한국 미디어 아티스트를 소개하는 데 그치지 않고 기계 시각의 오류가 어떻게 예술적 방법이 되며 지각에 대해 무엇을 보여 주는지 설명하고자 했습니다."
+      },
+      "research": {
+        "ru": "28 ноября 2026 года посетила выставку, изучила экспозицию, сопоставила общее кураторское высказывание с работами корейских участников и сделала собственные фотографии. В тот же день напрямую обратилась к художникам Shinseungback Kimyonghun на корейском языке, подготовив семь вопросов о замысле Cloud Face, выборе проекта для выставки, развитии ИИ, реакции зрителей разных культур и возможностях международного сотрудничества. Через четыре дня получила подробные ответы обоих авторов и предоставленные ими изображения. Дополнительно направила вопросы галерее и исследовала историю работ, технологии обнаружения лиц и контекст их международных показов. Особое внимание уделила неожиданному наблюдению, высказанному художниками: при значительном развитии ИИ современные алгоритмы могут хуже обнаруживать лица в облаках, чем системы 2012 года. В интервью выяснила, что дуэт участвовал в выставках в Москве и Владивостоке, но художники ещё не посещали Россию лично. Ким Ён Хун раскрыл историю приглашения куратора Кристины Отс, а Син Сын Бэк рассказал о своём интересе к русской научной фантастике, в частности к «Пикнику на обочине» братьев Стругацких.",
+        "en": "On November 28, 2026, I visited the exhibition, examined the installation, considered the Korean artists’ work within the curatorial concept, and took my own photographs. On the same day I contacted Shinseungback Kimyonghun directly in Korean, preparing seven questions about the origins of Cloud Face, the selection of the project, advances in AI, audiences from different cultural backgrounds, and international collaboration. Four days later, I received detailed responses from both artists and images they supplied. I also sent questions to the gallery and researched the history of the works, face detection technology, and the international contexts in which they had been exhibited. I focused in particular on an unexpected observation from the artists: despite substantial advances in AI, contemporary algorithms may have greater difficulty detecting faces in clouds than systems from 2012. The interview also established that the duo had exhibited in Moscow and Vladivostok but had never visited Russia in person. Kim Yonghun described curator Khristina Ots’s invitation, while Shin Seung Back shared his interest in Russian science fiction, particularly Roadside Picnic by the Strugatsky brothers.",
+        "ko": "2026년 11월 28일 전시장을 방문해 작품과 전시 기획의 맥락을 살피고 사진을 직접 촬영했습니다. 같은 날 신승백 김용훈에게 한국어로 직접 연락하여 〈구름 얼굴〉의 기획 배경, 전시작 선정 과정, 인공지능의 발전, 문화적 배경이 다른 관람객의 경험 및 국제 협력에 관한 질문 7개를 보냈습니다. 4일 후 두 작가의 상세한 답변과 작품 이미지를 받았습니다. 갤러리 관계자에게도 질문을 전달하고 작품의 제작 과정, 얼굴 검출 기술, 해외 전시 이력을 조사했습니다. 특히 인공지능이 크게 발전했음에도 오늘날의 알고리즘이 2012년의 기술보다 구름 속 얼굴을 찾는 데 어려움을 겪을 수 있다는 작가들의 흥미로운 지적에 주목했습니다. 인터뷰를 통해 두 작가가 모스크바와 블라디보스토크에서도 전시에 참여했지만 아직 러시아를 직접 방문한 적이 없다는 사실을 확인했습니다. 김용훈은 큐레이터 크리스티나 오츠의 초청 배경을 설명했고, 신승백은 스트루가츠키 형제의 소설 『노변의 피크닉』을 비롯한 러시아 과학소설에 대한 관심을 이야기했습니다."
+      },
+      "sources": {
+        "ru": "Основными источниками стали письменные ответы обоих участников дуэта, собственные наблюдения и фотографии с выставки, изображения Cloud Face и описания технических характеристик, полученные напрямую от художников. Для проверки исторического и художественного контекста изучила документацию проектов и сведения о международных выставках. Проследила путь Cloud Face от показа в Ars Electronica Center в Линце (2014-2021) до выставки Songs of the Sky. Photography & the Cloud в C/O Berlin (2021-2022). В статье связала берлинскую выставку с историей фотографии облаков Альфреда Стиглица, начавшего свою серию в 1922 году. Для Nonfacial Portrait изучила обстоятельства создания проекта по заказу Seoul Mediacity Biennale 2018 и принцип проверки портретов тремя алгоритмами обнаружения лиц.",
+        "en": "My primary sources were written responses from both artists, my own observations and photographs, and Cloud Face images and technical descriptions supplied directly by the duo. To verify the historical and artistic context, I examined project documentation and records of international exhibitions. I traced Cloud Face from its presentation at the Ars Electronica Center in Linz (2014-2021) to Songs of the Sky. Photography & the Cloud at C/O Berlin (2021-2022). In the article I connected the Berlin exhibition with the history of Alfred Stieglitz’s cloud photographs, a series he began in 1922. For Nonfacial Portrait, I researched the project commissioned by Seoul Mediacity Biennale in 2018 and its use of three face detection algorithms to test portraits.",
+        "ko": "두 작가의 서면 답변, 전시장에서 직접 관찰한 내용과 촬영한 사진, 작가들이 제공한 〈구름 얼굴〉 작품 이미지 및 기술적 설명을 1차 자료로 활용했습니다. 프로젝트 자료와 해외 전시 기록을 조사해 역사적·예술적 맥락을 확인했습니다. 〈구름 얼굴〉이 아르스 일렉트로니카 센터에서 전시된 기간(2014-2021년)과 C/O Berlin의 《Songs of the Sky. Photography & the Cloud》(2021-2022년) 전시를 추적했습니다. 베를린 전시를 1922년부터 앨프리드 스티글리츠가 촬영한 구름 사진의 역사와 연결해 설명했습니다. 〈넌페이셜 포트레이트〉에 대해서는 2018년 서울미디어시티비엔날레 의뢰로 시작된 제작 배경과 세 가지 얼굴 검출 알고리즘을 활용한 작업 방식을 조사했습니다."
+      },
+      "contribution": {
+        "ru": "Самостоятельно выбрала тему и разработала концепцию, сформулировала исследовательский вопрос, провела выездную репортажную работу и организовала письменное интервью с художниками из Сеула. Важной частью моего авторского подхода стало сопоставление двух противоположных художественных экспериментов: в Cloud Face алгоритм обнаруживает лицо там, где его нет, а в Nonfacial Portrait художники создают узнаваемые человеком портреты, которые не распознаются машиной. Так удалось связать зрительский опыт, инженерный эксперимент, феномен парейдолии и развитие ИИ в единое повествование, выходящее за рамки описания конкретной выставки. Подготовила оригинальный текст, английский и корейский варианты для редакции, отобрала семь изображений, пронумеровала их в порядке использования, подготовила подписи и атрибуцию собственных фотографий и материалов художников.",
+        "en": "I selected the topic, developed the concept and research question, conducted on-site reporting, and arranged a written interview with the Seoul-based artists. A central element of my editorial analysis was the comparison of two opposing artistic experiments: in Cloud Face the algorithm detects a face where none exists, while Nonfacial Portrait presents recognizable human portraits that evade machine detection. This brought together audience experience, engineering experiments, face pareidolia, and the development of AI in a single narrative that went beyond describing the exhibition. I wrote the original article, prepared English and Korean versions for the editors, selected seven images, numbered them in publication order, and prepared captions and credits for my own photographs and the artists’ material.",
+        "ko": "주제 선정, 기사 기획, 취재 질문 구성, 현장 취재 및 서울을 기반으로 활동하는 작가들과의 서면 인터뷰를 직접 진행했습니다. 분석의 핵심은 두 상반된 예술적 실험의 비교였습니다. 〈구름 얼굴〉에서는 얼굴이 없는 대상에서 알고리즘이 얼굴을 찾는 반면, 〈넌페이셜 포트레이트〉에서는 인간이 알아볼 수 있는 초상화를 기계가 얼굴로 검출하지 못합니다. 이를 통해 관람객의 경험, 공학적 실험, 얼굴 파레이돌리아 현상 및 인공지능의 발전을 하나의 기사로 연결하고 전시 소개를 넘어선 분석을 구성했습니다. 원고를 작성하고 편집부에 제출할 영어·한국어 버전을 준비했으며, 이미지 7장을 선정해 사용 순서대로 번호를 부여하고 직접 촬영한 사진과 작가 제공 이미지의 캡션 및 출처를 정리했습니다."
+      },
+      "result": {
+        "ru": "13 декабря 2026 года статья с моей подписью опубликована в DCN на корейском языке. 16 декабря художники лично поблагодарили меня за посещение выставки и глубокий анализ их работ с разных сторон, особо отметив включение Nonfacial Portrait: оно позволило представить их творчество в более широком контексте. Авторы также выразили надежду на новую встречу в будущем. Ещё во время интервью Син Сын Бэк выразил надежду, что письменные наблюдения зрителей когда-нибудь дойдут до самих художников. После публикации я направила авторам ссылку и получила содержательную обратную связь, тем самым замкнув этот диалог.",
+        "en": "The Korean-language feature was published under my byline in DCN on December 13, 2026. On December 16, the artists personally thanked me for visiting the exhibition and analyzing their work in depth from several perspectives. They particularly appreciated the inclusion of Nonfacial Portrait, which presented their practice in a broader context, and expressed hope that our paths would cross again. During the interview, Shin Seung Back had expressed the hope that visitors’ written reflections might reach the artists themselves. After publication, I sent the duo the article and received substantive feedback, completing that dialogue.",
+        "ko": "2026년 12월 13일 외교문화뉴스에 제 이름으로 한국어 기사가 게재되었습니다. 12월 16일 작가들은 전시장을 직접 방문하고 여러 측면에서 작품을 깊이 있게 분석한 점에 감사를 전했습니다. 특히 〈구름 얼굴〉뿐만 아니라 〈넌페이셜 포트레이트〉까지 소개하여 자신들의 작업을 폭넓은 맥락에서 조명한 점을 높이 평가했으며 다시 인연이 닿기를 바란다고 밝혔습니다. 인터뷰 당시 신승백은 관람객들이 작품에 대한 생각을 글로 남기고 그 글이 작가들에게도 닿기를 바란다고 밝혔습니다. 기사 게재 후 두 작가에게 링크를 전달하고 구체적인 소감을 받아 취재 과정에서 시작된 대화를 이어 갔습니다."
+      },
+      "cover": null,
+      "versions": {
+        "ru": {
+          "cover": "/uploads/covers/rucasecover01-2-we0b0v.webp"
+        },
+        "en": {
+          "cover": "/uploads/covers/encasecover01-2-jfi4gl.webp"
+        },
+        "ko": {
+          "cover": "/uploads/covers/kocasecover01-2-98yq5x.webp"
+        }
+      },
+      "links": {
+        "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
+      },
+      "featured": true
     },
     {
       "id": "case-jkhgci3",
