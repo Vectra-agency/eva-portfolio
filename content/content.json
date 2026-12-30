@@ -134,7 +134,11 @@
         "en": "References & Recommendations",
         "ko": "추천서 및 증빙 자료"
       },
-      "nav": {},
+      "nav": {
+        "ru": "Рекомендации и подтверждения",
+        "en": "References",
+        "ko": "추천 및 증빙"
+      },
       "hidden": false
     },
     "contacts": {
@@ -198,7 +202,7 @@
       "role": {
         "ru": "Автор статей, редактор и графический дизайнер",
         "en": "Writer, Editor & Graphic Designer",
-        "ko": "콘텐츠 필자, 에디터 및 그래픽 디자이너"
+        "ko": "기사 작성자, 에디터 및 그래픽 디자이너"
       },
       "period": {
         "en": "Nov 17, 2026 - Present",
@@ -257,7 +261,7 @@
         "id": "reports",
         "label": {
           "ru": "Репортажи",
-          "en": "Reportage",
+          "en": "Reports",
           "ko": "르포"
         }
       },
@@ -287,7 +291,7 @@
         "date": "2026-12",
         "description": {
           "ru": "Интервью с Надеждой Беловой о переводе корейской литературы и интересе российских читателей, дополненное данными Института литературного перевода Кореи. Благодаря работе над материалом российское издание романа «Госпожа Сим — киллер» было добавлено в официальный каталог института.",
-          "en": "An interview with Nadezhda Belova on translating Korean literature and its reception in Russia, supported by data from the Literature Translation Institute of Korea. As a result of the reporting, the Russian edition of Mrs. Shim Is a Killer was added to the institute’s official catalogue.",
+          "en": "An interview with Nadezhda Belova on translating Korean literature and its reception in Russia, supported by data from the Literature Translation Institute of Korea. As a result of the reporting, the Russian edition of Mrs. Shim Is a Killer was added to the institute’s official catalog.",
           "ko": "나데즈다 벨로바와의 인터뷰와 한국문학번역원 자료를 바탕으로 한국문학 번역과 러시아 독자들의 관심을 살펴봅니다. 취재를 계기로 『심여사는 킬러』 러시아어판이 한국문학번역원의 공식 도서 목록에 추가되었습니다."
         },
         "cover": null,
@@ -318,7 +322,7 @@
         "category": "reports",
         "title": {
           "ru": "Лица, которые увидела машина: корейское медиаискусство в Санкт-Петербурге",
-          "en": "Faces Seen by the Machine: Korean Media Art in Saint Petersburg",
+          "en": "Faces Seen by a Machine: Korean Media Art in St. Petersburg",
           "ko": "기계가 발견한 얼굴들: 상트페테르부르크에서 만난 한국 미디어아트"
         },
         "outlet": {
@@ -329,7 +333,7 @@
         "date": "2026-12",
         "description": {
           "ru": "Выставка «Пока собирается мир» в Цифергаузе и интервью с дуэтом Shinseungback Kimyonghun о проекте Cloud Face, машинном зрении и человеческом восприятии.",
-          "en": "The exhibition While the World Is in Making at the Tsifergaus Gallery and an interview with Shinseungback Kimyonghun about Cloud Face, machine vision and human perception.",
+          "en": "The exhibition While the World Is in Making at the Zifergauz Gallery and an interview with Shinseungback Kimyonghun about Cloud Face, machine vision and human perception.",
           "ko": "치페르가우즈에서 열린 《세계가 형성되는 동안》 전시와 신승백 김용훈의 인터뷰를 통해 〈구름 얼굴〉, 기계의 시각과 인간의 지각을 살펴봅니다."
         },
         "cover": null,
@@ -407,7 +411,7 @@
         "date": "2026-12",
         "description": {
           "ru": "Выставка российского и корейского современного искусства в Сеуле и планы проведения выставок в Москве и Санкт-Петербурге в 2027 году.",
-          "en": "An exhibition of contemporary Russian and Korean art in Seoul and plans for touring exhibitions in Moscow and St. Petersburg in 2027.",
+          "en": "An exhibition of contemporary Russian and Korean art in Seoul and plans for touring exhibitions in Moscow and Saint Petersburg in 2027.",
           "ko": "서울에서 열린 한·러 현대미술 교류전과 2027년 모스크바 및 상트페테르부르크 순회전 계획을 소개합니다."
         },
         "cover": null,
@@ -480,7 +484,7 @@
         "title": {
           "ru": "Сеул: необычные музеи и арт-пространства. Часть 2",
           "en": "Seoul: Unusual Museums and Art Spaces. Part 2",
-          "ko": "서울의 이색 박물관과 예술 공간 · 2편"
+          "ko": "서울의 이색 박물관과 예술 공간. 2부"
         },
         "outlet": {
           "ru": "KANTORE",
@@ -595,7 +599,7 @@
         "title": {
           "ru": "Сеул: необычные музеи и арт-пространства. Часть 1",
           "en": "Seoul: Unusual Museums and Art Spaces. Part 1",
-          "ko": "서울의 이색 박물관과 예술 공간. 1편"
+          "ko": "서울의 이색 박물관과 예술 공간. 1부"
         },
         "outlet": {
           "ru": "KANTORE"
@@ -752,7 +756,7 @@
         },
         "date": "2026-11",
         "description": {
-          "ru": "Сочные губы, нежный румянец и сияющая кожа. Собрали три любимых приёма корейского макияжа с косметикой, которую можно найти в России",
+          "ru": "Сочные губы, нежный румянец и сияющая кожа. Собрали три любимых приёма корейского макияжа с косметикой, которую можно найти в России.",
           "en": "Juicy lips, delicate blush and glowing skin. Discover three favorite Korean makeup techniques using beauty products available in Russia.",
           "ko": "촉촉하고 생기 있는 입술, 은은한 볼 터치, 빛나는 피부. 러시아에서도 구할 수 있는 화장품을 활용한 인기 한국 메이크업 기법 세 가지를 소개합니다."
         },
@@ -783,7 +787,7 @@
       "id": "case-cloud-face",
       "title": {
         "ru": "Лица, которые увидела машина: корейское медиаискусство в Санкт-Петербурге",
-        "en": "Faces Seen by the Machine: Korean Media Art in Saint Petersburg",
+        "en": "Faces Seen by a Machine: Korean Media Art in St. Petersburg",
         "ko": "기계가 발견한 얼굴들: 상트페테르부르크에서 만난 한국 미디어아트"
       },
       "outlet": {
@@ -793,9 +797,9 @@
       },
       "date": "2026-12",
       "summary": {
-        "ru": "Авторский репортаж и письменное интервью с южнокорейским дуэтом медиахудожников Shinseungback Kimyonghun. Поводом стала выставка «Пока собирается мир» в галерее цифрового искусства «Цифергауз» в Санкт-Петербурге. В материале сопоставлены проект Cloud Face (2012), представленный на выставке, и связанный с ним проект Nonfacial Portrait (с 2018 года). Cloud Face ранее демонстрировался в Ars Electronica Center (Линц, 2014–2021) и C/O Berlin (Берлин, 2021–2022).",
-        "en": "An original feature and written interview with the South Korean media art duo Shinseungback Kimyonghun. The project began with a visit to While the World Is in Making at the Zifergauz digital art gallery in Saint Petersburg. It compares Cloud Face (2012), featured in the exhibition, with the related project Nonfacial Portrait (2018–ongoing). Cloud Face was previously presented at the Ars Electronica Center (Linz, 2014–2021) and C/O Berlin (Berlin, 2021–2022).",
-        "ko": "한국 미디어아트 듀오 신승백 김용훈과의 서면 인터뷰를 바탕으로 작성한 현장 르포입니다. 상트페테르부르크 디지털아트 갤러리 치페르가우즈(Zifergauz)의 국제전 《세계가 형성되는 동안》(While the World Is in Making)을 계기로 기획했습니다. 전시작 〈구름 얼굴〉(Cloud Face, 2012)과 관련 프로젝트 〈넌페이셜 포트레이트〉(Nonfacial Portrait, 2018년~현재)를 비교해 살펴봤습니다. 〈구름 얼굴〉은 앞서 오스트리아 린츠의 아르스 일렉트로니카 센터(Ars Electronica Center, 2014~2021년)와 독일 베를린의 C/O Berlin(2021~2022년)에서 선보인 바 있습니다."
+        "ru": "Авторский репортаж и письменное интервью с южнокорейским дуэтом медиахудожников Shinseungback Kimyonghun. Поводом стала выставка «Пока собирается мир» в галерее цифрового искусства «Цифергауз» в Санкт-Петербурге. В материале сопоставлены проект Cloud Face (2012), представленный на выставке, и связанный с ним проект Nonfacial Portrait (с 2018 года). Cloud Face ранее демонстрировался в Ars Electronica Center (Линц, 2014-2021) и C/O Berlin (Берлин, 2021-2022).",
+        "en": "An original feature and written interview with the South Korean media art duo Shinseungback Kimyonghun. The project began with a visit to While the World Is in Making at the Zifergauz digital art gallery in Saint Petersburg. It compares Cloud Face (2012), featured in the exhibition, with the related project Nonfacial Portrait (2018-ongoing). Cloud Face was previously presented at the Ars Electronica Center (Linz, 2014-2021) and C/O Berlin (Berlin, 2021-2022).",
+        "ko": "한국 미디어아트 듀오 신승백 김용훈과의 서면 인터뷰를 바탕으로 작성한 현장 르포입니다. 상트페테르부르크 디지털아트 갤러리 치페르가우즈(Zifergauz)의 국제전 《세계가 형성되는 동안》(While the World Is in Making)을 계기로 기획했습니다. 전시작 〈구름 얼굴〉(Cloud Face, 2012)과 관련 프로젝트 〈넌페이셜 포트레이트〉(Nonfacial Portrait, 2018년-현재)를 비교해 살펴봤습니다. 〈구름 얼굴〉은 앞서 오스트리아 린츠의 아르스 일렉트로니카 센터(Ars Electronica Center, 2014-2021년)와 독일 베를린의 C/O Berlin(2021-2022년)에서 선보인 바 있습니다."
       },
       "skills": {
         "ru": "Международная журналистика · Интервью · Культурная журналистика · Первичные источники · Выездная журналистика · Фотография",
@@ -819,7 +823,7 @@
       },
       "contribution": {
         "ru": "Самостоятельно выбрала тему, разработала концепцию, провела репортажную работу на выставке и письменное интервью. Сопоставила авторские ответы с контекстом выставки, написала статью, подготовила английскую и корейскую версии для редакции, отобрала семь изображений и указала их источники.",
-        "en": "I independently selected and developed the story, conducted on-site reporting and a written interview, and contextualised the artists’ answers. I wrote the feature, prepared English and Korean versions for the editors, selected seven images and documented their sources.",
+        "en": "I independently selected and developed the story, conducted on-site reporting and a written interview, and contextualized the artists’ answers. I wrote the feature, prepared English and Korean versions for the editors, selected seven images and documented their sources.",
         "ko": "기사 주제 선정과 기획, 현장 취재, 서면 인터뷰를 독립적으로 진행했습니다. 작가들의 답변을 전시 맥락과 연결해 분석하고 기사를 집필했으며, 편집부에 제출할 영어·한국어 원고를 준비했습니다. 이미지 7장을 선정하고 출처를 표기했습니다."
       },
       "result": {
@@ -843,6 +847,72 @@
         "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3325"
       },
       "featured": true
+    },
+    {
+      "id": "case-729ag9u",
+      "title": {
+        "ru": "Путь к сердцам российских читателей: корейская литература глазами переводчика Надежды Беловой",
+        "en": "Finding a Way into Russian Readers’ Hearts: Korean Literature Through the Eyes of Translator Nadezhda Belova",
+        "ko": "러시아 독자의 마음을 향해: 번역가 나데즈다 벨로바가 바라본 한국문학"
+      },
+      "outlet": {
+        "ru": "Diplomatic Culture News (DCN) / The World Korea (TWK)",
+        "en": "Diplomatic Culture News (DCN) / The World Korea (TWK)",
+        "ko": "외교문화뉴스(DCN) / The World Korea(TWK)"
+      },
+      "date": "2026-12",
+      "summary": {
+        "ru": "Авторское интервью и исследовательский материал о переводе корейской литературы в России. Через опыт переводчика Надежды Беловой я рассмотрела путь корейской книги к российскому читателю, работу издательств и статистику переводов. В ходе подготовки материала удалось также помочь Институту литературного перевода Кореи пополнить официальный электронный каталог.",
+        "en": "An original interview and research-based feature on Korean literature in Russia. Through translator Nadezhda Belova’s experience, I examined how Korean books reach Russian readers, the role of publishers, and translation data. The reporting also helped the Literature Translation Institute of Korea expand its official online catalog.",
+        "ko": "러시아에서 한국문학이 어떻게 소개되고 읽히는지 살펴본 인터뷰 및 조사 기반 기사입니다. 번역가 나데즈다 벨로바의 경험을 중심으로 한국 도서의 러시아 출판 과정, 출판사의 역할, 번역 출간 통계를 다뤘습니다. 취재 과정에서 한국문학번역원의 공식 디지털 도서 목록에 러시아어판 도서가 추가되는 데에도 기여했습니다."
+      },
+      "skills": {
+        "ru": "Культурная журналистика · Интервью · Международное сотрудничество · Работа с первичными источниками · Анализ данных · Фактчекинг",
+        "en": "Cultural Journalism · Interviewing · International Collaboration · Primary-Source Research · Data Analysis · Fact-Checking",
+        "ko": "문화예술 저널리즘 · 인터뷰 · 국제 협력 · 1차 자료 조사 · 데이터 분석 · 사실 검증"
+      },
+      "task": {
+        "ru": "Подготовить материал для DCN и TWK о российском интересе к корейской литературе, опираясь на опыт профессионального переводчика, а не только на общие представления о популярности корейской культуры. Соединить личную историю с проверяемыми данными и контекстом книжного рынка.",
+        "en": "To produce a feature for DCN and TWK on Russian readers’ interest in Korean literature, grounded in a professional translator’s experience rather than broad assumptions about Korean culture. The aim was to connect a personal story with verifiable data and the publishing context.",
+        "ko": "한국 문화의 인기에 관한 일반적인 설명을 넘어 전문 번역가의 경험을 바탕으로 러시아 독자의 한국문학에 대한 관심을 조명하는 기사를 DCN과 TWK에 기고하는 것이 목표였습니다. 개인의 경험을 검증 가능한 자료 및 출판 시장의 맥락과 연결하고자 했습니다."
+      },
+      "research": {
+        "ru": "Провела письменное интервью с Надеждой Беловой и направила запросы российским и корейским организациям. Сопоставила комментарии переводчика и издателя с данными LTI Korea и проверила библиографические сведения о российских изданиях. Отдельно уточнила происхождение и условия использования иллюстраций.",
+        "en": "I conducted a written interview with Nadezhda Belova and contacted Russian and Korean organizations. I compared the translator’s and publisher’s comments with LTI Korea’s data, verified bibliographic details of Russian editions, and checked image sources and usage permissions.",
+        "ko": "나데즈다 벨로바와 서면 인터뷰를 진행하고 러시아와 한국의 관련 기관에 자료를 요청했습니다. 번역가와 출판사의 답변을 한국문학번역원 자료와 비교하고 러시아어판 도서의 서지 정보를 확인했습니다. 이미지 출처와 이용 허락도 별도로 확인했습니다."
+      },
+      "sources": {
+        "ru": "Интервью Надежды Беловой, письменный комментарий издателя «Гиперион», статистика и справочные материалы Института литературного перевода Кореи (LTI Korea), материалы Корейского культурного центра в Берлине, сведения об изданиях и открытые источники.",
+        "en": "A written interview with Nadezhda Belova; a written comment from Hyperion publishing house; statistics and reference material from the Literature Translation Institute of Korea (LTI Korea); material from the Korean Cultural Center in Berlin; edition records and public sources.",
+        "ko": "나데즈다 벨로바와의 서면 인터뷰, 기페리온 출판사의 서면 답변, 한국문학번역원(LTI Korea)의 통계와 참고 자료, 주독일한국문화원 자료, 도서 출판 정보 및 공개 자료를 활용했습니다."
+      },
+      "contribution": {
+        "ru": "Самостоятельно выбрала тему, сформулировала вопросы, организовала переписку с источниками, проверила данные, подготовила текст на английском и корейском языках и согласовала иллюстрации для публикации. Обнаружив отсутствие русского издания романа Кан Джиён «Госпожа Сим - киллер» в каталоге LTI Korea, передала институту проверенные библиографические сведения об издании.",
+        "en": "I selected the topic, developed the questions, coordinated correspondence with sources, verified the data, prepared English and Korean versions, and coordinated the illustrations for publication. When I found that the Russian edition of Kang Ji-young’s Mrs. Shim Is a Killer was missing from the LTI Korea catalog, I provided the institute with verified bibliographic information.",
+        "ko": "기사 주제와 질문을 직접 기획하고 취재원과의 연락, 자료 검증, 영어·한국어 원고 작성 및 게재용 이미지 협의를 진행했습니다. 강지영 작가의 소설 『심여사는 킬러』 러시아어판이 한국문학번역원 도서 목록에 누락된 사실을 확인하여 검증된 서지 정보를 전달했습니다."
+      },
+      "result": {
+        "ru": "26 декабря 2026 года материал опубликован под моим именем в DCN на корейском и TWK на английском языке. В процессе работы LTI Korea подтвердил добавление российского издания романа в свой официальный каталог. Это конкретный результат международного взаимодействия, возникший благодаря журналистскому исследованию.",
+        "en": "The feature was published under my byline on 26 December 2026 in Korean on DCN and in English on TWK. During the reporting process, LTI Korea confirmed that the Russian edition of the novel had been added to its official catalog. This was a tangible outcome of international collaboration arising directly from journalistic research.",
+        "ko": "2026년 12월 26일 제 이름으로 DCN에 한국어 기사가, TWK에 영어 기사가 게재되었습니다. 취재 과정에서 한국문학번역원은 해당 소설의 러시아어판을 공식 도서 목록에 추가했다고 확인했습니다. 저널리즘 조사를 통해 이루어진 구체적인 국제 협력의 성과입니다."
+      },
+      "cover": null,
+      "links": {
+        "en": "https://www.twk.co.kr/news/articleView.html?idxno=2855",
+        "ko": "https://www.dcnews.kr/news/articleView.html?idxno=3358"
+      },
+      "featured": true,
+      "versions": {
+        "ru": {
+          "cover": "/uploads/covers/belova-cover-ru-5fere0.webp"
+        },
+        "en": {
+          "cover": "/uploads/covers/belova-cover-en-9etq0y.webp"
+        },
+        "ko": {
+          "cover": "/uploads/covers/belova-cover-ko-va65ph.webp"
+        }
+      }
     }
   ],
   "education": [
@@ -2611,12 +2681,12 @@
       "title": {
         "ru": "Международная конференция по корееведению «Культурные коды и их выражения: традиции и трансформации в искусстве Кореи»",
         "en": "International Conference on Korean Studies “Cultural Codes and Their Expressions: Traditions and Transformations in Korean Arts”",
-        "ko": "국제한국학학술대회 「문화 코드와 그 표현: 한국 예술의 전통과 변용」"
+        "ko": "국제 한국학 학술대회 「문화 코드와 그 표현: 한국 예술의 전통과 변용」"
       },
       "description": {
-        "ru": "Зарубежный корреспондент Diplomatic Culture News (DCN) · НИУ ВШЭ, Санкт-Петербург · 10–11 декабря 2026 года",
-        "en": "Foreign Correspondent, Diplomatic Culture News (DCN) · HSE University, Saint Petersburg · December 10–11, 2026",
-        "ko": "외교문화뉴스(DCN) 해외통신원 · 상트페테르부르크 고등경제대학교 · 2026년 12월 10~11일"
+        "ru": "Зарубежный корреспондент Diplomatic Culture News (DCN) · НИУ ВШЭ, Санкт-Петербург · 10-11 декабря 2026 года",
+        "en": "Foreign Correspondent, Diplomatic Culture News (DCN) · HSE University, Saint Petersburg · December 10-11, 2026",
+        "ko": "외교문화뉴스(DCN) 해외통신원 · 상트페테르부르크 고등경제대학교 · 2026년 12월 10-11일"
       },
       "year": "2026",
       "featured": true
@@ -2630,7 +2700,7 @@
       },
       "description": {
         "ru": "Посещение персональной выставки южнокорейского художника в качестве корреспондента DCN для подготовки материала · музей Эрарта, Санкт-Петербург · 2 декабря 2026 г.",
-        "en": "Visited the South Korean artist’s solo exhibition as a DCN correspondent for editorial research · Erarta Museum, St Petersburg · 2 December 2026.",
+        "en": "Visited the South Korean artist’s solo exhibition as a DCN correspondent for editorial research · Erarta Museum, Saint Petersburg · 2 December 2026.",
         "ko": "외교문화뉴스(DCN) 해외통신원으로 기사 취재를 위해 한국 작가 김병호의 개인전 관람 · 상트페테르부르크 에라르타 미술관 · 2026년 12월 2일."
       },
       "year": "2026",
@@ -2645,7 +2715,7 @@
       },
       "description": {
         "ru": "Встреча с французской медиахудожницей о взаимодействии ИИ, искусства и живых систем · Французский институт и Modal Field, Санкт-Петербург · 7 декабря 2026 г.",
-        "en": "Attended a talk by the French media artist on AI, art and living systems · French Institute and Modal Field, St Petersburg · 7 December 2026.",
+        "en": "Attended a talk by the French media artist on AI, art and living systems · French Institute and Modal Field, Saint Petersburg · 7 December 2026.",
         "ko": "인공지능과 예술, 생명 시스템의 상호작용을 다룬 프랑스 미디어 아티스트의 강연 청강 · 상트페테르부르크 프랑스문화원 및 Modal Field · 2026년 12월 7일."
       },
       "year": "2026",
@@ -2660,7 +2730,7 @@
       },
       "description": {
         "ru": "Лекция Эвелины Хакимовой об истории, философии и языке корейской монохромной живописи · Институт Седжона, Санкт-Петербург · 28 ноября 2026 г.",
-        "en": "Attended Evelina Khakimova’s lecture on the history, philosophy and visual language of Korean monochrome painting · King Sejong Institute, St Petersburg · 28 November 2026.",
+        "en": "Attended Evelina Khakimova’s lecture on the history, philosophy and visual language of Korean monochrome painting · King Sejong Institute, Saint Petersburg · 28 November 2026.",
         "ko": "에벨리나 하키모바의 한국 단색화 역사와 철학, 조형 언어에 관한 강연 청강 · 상트페테르부르크 세종학당 · 2026년 11월 28일."
       },
       "year": "2026",
@@ -2675,7 +2745,7 @@
       },
       "description": {
         "ru": "Лекция Марьям Ястремской о корейских мифологических образах в современной массовой культуре, от кумихо до токкэби · Институт Седжона, Санкт-Петербург · 31 октября 2026 г.",
-        "en": "Attended Maryam Yastremskaya’s lecture on Korean mythical figures in contemporary popular culture, from gumiho to dokkaebi · King Sejong Institute, St Petersburg · 31 October 2026.",
+        "en": "Attended Maryam Yastremskaya’s lecture on Korean mythical figures in contemporary popular culture, from gumiho to dokkaebi · King Sejong Institute, Saint Petersburg · 31 October 2026.",
         "ko": "구미호와 도깨비 등 한국의 신화적 인물이 현대 대중문화에서 재현되는 방식을 다룬 마리암 야스트렘스카야의 강연 청강 · 상트페테르부르크 세종학당 · 2026년 10월 31일."
       },
       "year": "2026",
@@ -2690,7 +2760,7 @@
       },
       "description": {
         "ru": "Знакомство с традициями корейского праздника урожая, музыкой самульнори, народными играми и мастер-классами · Санкт-Петербург · 4 октября 2026 г.",
-        "en": "Attended a celebration of the Korean harvest festival featuring samulnori music, folk games and workshops · St Petersburg · 4 October 2026.",
+        "en": "Attended a celebration of the Korean harvest festival featuring samulnori music, folk games and workshops · Saint Petersburg · 4 October 2026.",
         "ko": "사물놀이 공연, 전통 놀이와 체험 프로그램을 통해 한국의 추석 문화를 접함 · 상트페테르부르크 · 2026년 10월 4일."
       },
       "year": "2026",
@@ -3015,7 +3085,7 @@
     {
       "id": "dl-portfolio",
       "title": {
-        "ru": "Резюме · Редактор, Автор статей, Контент-редактор",
+        "ru": "Резюме · Редактор, автор статей, контент-редактор",
         "en": "Resume · Editor, Writer, Content Editor",
         "ko": "이력서 · 에디터, 기사 작성자, 콘텐츠 에디터"
       },
@@ -3025,15 +3095,15 @@
       "url": "",
       "versions": {
         "ru": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-ru-cl8u2e.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-ru-0c6mhm.docx",
           "url": ""
         },
         "en": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-en-4f4lta.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-en-pk9mgx.docx",
           "url": ""
         },
         "ko": {
-          "file": "/uploads/files/eva-rovenskaia-editor-cv-ko-vunbik.docx",
+          "file": "/uploads/files/eva-rovenskaia-editor-cv-ko-nh5jzl.docx",
           "url": ""
         }
       }
@@ -3052,15 +3122,15 @@
       "featured": true,
       "versions": {
         "ru": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ru-cnczy1.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ru-w5rmbo.docx",
           "url": ""
         },
         "en": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-en-gt9dxd.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-en-wr3njx.docx",
           "url": ""
         },
         "ko": {
-          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-5klwn1.docx",
+          "file": "/uploads/files/eva-rovenskaia-journalism-cv-ko-ulg68j.docx",
           "url": ""
         }
       }
@@ -3078,15 +3148,15 @@
       "url": "",
       "versions": {
         "ru": {
-          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ru-3oz0cj.docx",
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ru-zr12xa.docx",
           "url": ""
         },
         "en": {
-          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-en-11p7h2.docx",
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-en-cubyk5.docx",
           "url": ""
         },
         "ko": {
-          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ko-0ac62k.docx",
+          "file": "/uploads/files/eva-rovenskaia-creative-marketing-cv-ko-rr4eih.docx",
           "url": ""
         }
       }
@@ -3257,7 +3327,7 @@
     },
     "awardsIntro": {
       "ru": "Премии, призы и победы в конкурсах — полный список.",
-      "en": "Prizes, honours and competition wins: the full list.",
+      "en": "Prizes, honors and competition wins: the full list.",
       "ko": "수상, 입상 및 대회 성과의 전체 목록입니다."
     },
     "downloadsLink": {
@@ -3322,7 +3392,7 @@
     },
     "heroResume": {
       "ru": "Резюме",
-      "en": "Résumé",
+      "en": "Resume",
       "ko": "이력서"
     },
     "heroContact": {
