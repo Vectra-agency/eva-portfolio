@@ -1291,24 +1291,6 @@
         "file": "/uploads/certificates/cert-5-haw0il.pdf"
       },
       {
-        "id": "cert-m225cqb",
-        "title": {
-          "en": "Data journalism: Take your first steps",
-          "ru": "Журналистика данных: первые шаги",
-          "ko": "데이터 저널리즘: 첫걸음"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "theme-9xhj14y",
-        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
-      },
-      {
         "id": "cert-ebxuq2b",
         "title": {
           "ru": "Расширение и вовлечение аудитории",
@@ -1369,30 +1351,6 @@
         }
       },
       {
-        "id": "cert-r68oebi",
-        "title": {
-          "ko": "미디어리터러시",
-          "ru": "Медиаграмотность",
-          "en": "Media Literacy"
-        },
-        "issuer": {
-          "ru": "Университет Конкук",
-          "en": "Konkuk University",
-          "ko": "건국대학교"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/primary-26-6yjfhi.jpg",
-        "featured": false,
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/ko-1fbdid.pdf",
-            "image": "/uploads/certificates/ko-bcqqt6.jpg"
-          }
-        },
-        "file": "/uploads/certificates/primary-26-at3tyr.pdf"
-      },
-      {
         "id": "cert-79yykjr",
         "title": {
           "ru": "Редакционные стандарты: что это такое и как их применять",
@@ -1411,6 +1369,42 @@
         "file": "/uploads/certificates/editorial-guidelines-what-are-they-and-how-to-us-38kirr.pdf"
       },
       {
+        "id": "cert-bswanos",
+        "title": {
+          "ru": "Новостная журналистика: искусство повествования",
+          "en": "News Writing: The Art of Storytelling",
+          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
+      },
+      {
+        "id": "cert-hrmtkg9",
+        "title": {
+          "ru": "Как создавать увлекательные истории",
+          "en": "How to tell great stories",
+          "ko": "흥미로운 이야기를 만들고"
+        },
+        "issuer": {
+          "ru": "Europeana Foundation",
+          "en": "Europeana Foundation",
+          "ko": "Europeana Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/europeana-ija20v.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/europeana-li6rwt.pdf"
+      },
+      {
         "id": "cert-ftszsc3",
         "title": {
           "ru": "Анализ новостей: искусство повествования",
@@ -1427,6 +1421,24 @@
         "image": "/uploads/certificates/news-analysis-the-art-of-storytelling-rf7t6e.jpg",
         "featured": false,
         "file": "/uploads/certificates/news-analysis-the-art-of-storytelling-n8xmka.pdf"
+      },
+      {
+        "id": "cert-jngttv7",
+        "title": {
+          "ru": "Практическое руководство по журналистской этике",
+          "en": "The Ethical Journalist's Toolkit",
+          "ko": "기자를 위한 언론윤리 실무 가이드"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/the-ethical-journalist-s-toolkit-lgdzz9.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
       },
       {
         "id": "cert-journalism",
@@ -1469,42 +1481,6 @@
           }
         },
         "file": "/uploads/certificates/primary-25-ix5jzp.pdf"
-      },
-      {
-        "id": "cert-jngttv7",
-        "title": {
-          "ru": "Практическое руководство по журналистской этике",
-          "en": "The Ethical Journalist's Toolkit",
-          "ko": "기자를 위한 언론윤리 실무 가이드"
-        },
-        "issuer": {
-          "ko": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ru": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/the-ethical-journalist-s-toolkit-lgdzz9.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/the-ethical-journalist-s-toolkit-6mtwj3.pdf"
-      },
-      {
-        "id": "cert-bswanos",
-        "title": {
-          "ru": "Новостная журналистика: искусство повествования",
-          "en": "News Writing: The Art of Storytelling",
-          "ko": "뉴스 기사 작성: 스토리텔링의 기술"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/news-writing-the-art-of-storytelling-t72yc8.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/news-writing-the-art-of-storytelling-zvgixn.pdf"
       },
       {
         "id": "cert-xo8duhi",
@@ -1729,6 +1705,30 @@
         "file": "/uploads/certificates/champagne-education-level-1-explorer-l320kc.pdf"
       },
       {
+        "id": "cert-r68oebi",
+        "title": {
+          "ko": "미디어리터러시",
+          "ru": "Медиаграмотность",
+          "en": "Media Literacy"
+        },
+        "issuer": {
+          "ru": "Университет Конкук",
+          "en": "Konkuk University",
+          "ko": "건국대학교"
+        },
+        "date": "2026-12",
+        "theme": "journalism",
+        "image": "/uploads/certificates/primary-26-6yjfhi.jpg",
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-1fbdid.pdf",
+            "image": "/uploads/certificates/ko-bcqqt6.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-26-at3tyr.pdf"
+      },
+      {
         "id": "cert-8nlp7i4",
         "title": {
           "ru": "Практическое руководство по профессиональной этике фотографа",
@@ -1763,6 +1763,24 @@
         "image": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--5yvngu.jpg",
         "featured": false,
         "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
+      },
+      {
+        "id": "cert-m225cqb",
+        "title": {
+          "en": "Data journalism: Take your first steps",
+          "ru": "Журналистика данных: первые шаги",
+          "ko": "데이터 저널리즘: 첫걸음"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
       },
       {
         "id": "cert-t55ut96",
@@ -2597,24 +2615,6 @@
         "image": "/uploads/certificates/mobile-journalism-getting-started-rwf7qd.jpg",
         "featured": false,
         "file": "/uploads/certificates/mobile-journalism-getting-started-r4rnxh.pdf"
-      },
-      {
-        "id": "cert-hrmtkg9",
-        "title": {
-          "ru": "Как создавать увлекательные истории",
-          "en": "How to tell great stories",
-          "ko": "흥미로운 이야기를 만들고"
-        },
-        "issuer": {
-          "ru": "Europeana Foundation",
-          "en": "Europeana Foundation",
-          "ko": "Europeana Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/europeana-ija20v.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/europeana-li6rwt.pdf"
       },
       {
         "id": "cert-9nfu3q8",
