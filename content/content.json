@@ -1173,9 +1173,9 @@
       {
         "id": "theme-9xhj14y",
         "label": {
-          "ru": "Исследования и аналитика",
-          "en": "Research & Analysis",
-          "ko": "조사 및 분석"
+          "ru": "Исследования, аналитика и фактчекинг",
+          "en": "Research, Analysis & Fact-Checking",
+          "ko": "조사·분석 및 팩트체크"
         }
       },
       {
@@ -1273,6 +1273,60 @@
         "file": "/uploads/certificates/king-sejong-institute-korean-language-course-lev-wm0hi7.pdf"
       },
       {
+        "id": "cert-zjuuakr",
+        "title": {
+          "ru": "Исследование медиааудитории",
+          "en": "Media Audience Research",
+          "ko": "미디어 수용자 조사"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/cert-5-sg5ivp.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/cert-5-haw0il.pdf"
+      },
+      {
+        "id": "cert-m225cqb",
+        "title": {
+          "en": "Data journalism: Take your first steps",
+          "ru": "Журналистика данных: первые шаги",
+          "ko": "데이터 저널리즘: 첫걸음"
+        },
+        "issuer": {
+          "ru": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ko": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
+      },
+      {
+        "id": "cert-ebxuq2b",
+        "title": {
+          "ru": "Расширение и вовлечение аудитории",
+          "en": "Growing and engaging your audience",
+          "ko": "미디어 이용자층 확대 및 참여 유도"
+        },
+        "issuer": {
+          "ko": "Thomson Foundation",
+          "en": "Thomson Foundation",
+          "ru": "Thomson Foundation"
+        },
+        "date": "2026-12",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/growing-and-engaging-your-audience-m636zi.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
+      },
+      {
         "id": "cert-8yy9er8",
         "title": {
           "ru": "Стратегия проверки контента",
@@ -1285,7 +1339,7 @@
           "ru": "Thomson Foundation"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/content-verification-strategy-jy2fk6.jpg",
         "featured": false,
         "file": "/uploads/certificates/content-verification-strategy-f068h4.pdf"
@@ -1417,42 +1471,6 @@
         "file": "/uploads/certificates/primary-25-ix5jzp.pdf"
       },
       {
-        "id": "cert-zjuuakr",
-        "title": {
-          "ru": "Исследование медиааудитории",
-          "en": "Media Audience Research",
-          "ko": "미디어 수용자 조사"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "theme-9xhj14y",
-        "image": "/uploads/certificates/cert-5-sg5ivp.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/cert-5-haw0il.pdf"
-      },
-      {
-        "id": "cert-m225cqb",
-        "title": {
-          "en": "Data journalism: Take your first steps",
-          "ru": "Журналистика данных: первые шаги",
-          "ko": "데이터 저널리즘: 첫걸음"
-        },
-        "issuer": {
-          "ru": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ko": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "theme-9xhj14y",
-        "image": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gdan5t.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/certificate-data-journalism-take-your-first-step-gn73u2.pdf"
-      },
-      {
         "id": "cert-jngttv7",
         "title": {
           "ru": "Практическое руководство по журналистской этике",
@@ -1543,6 +1561,102 @@
         "file": "/uploads/certificates/inside-lvmh-certificate-track-2-creation-brandin-h695rx.pdf"
       },
       {
+        "id": "cert-5ojlxu9",
+        "title": {
+          "ru": "Привлекательность корейского культурного контента через дизайн",
+          "en": "The Appeal of K-Cultural Content, with Design",
+          "ko": "K-문화콘텐츠의 매력, with 디자인"
+        },
+        "issuer": {
+          "ru": "Университет Чосон",
+          "en": "Chosun University",
+          "ko": "조선대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/primary-46-361190.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/primary-46-epfv85.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-22-0yjqgk.pdf",
+            "image": "/uploads/certificates/cert-22-rd3v6k.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-8c8dud4",
+        "title": {
+          "ru": "Искусство династии и империи",
+          "en": "Arts of the Dynasty and Empire",
+          "ko": "왕조와 제국의 예술"
+        },
+        "issuer": {
+          "ru": "Университет Сунсиль",
+          "en": "Soongsil University",
+          "ko": "숭실대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/primary-47-xx59m8.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/primary-47-2ch307.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-38-03s96l.pdf",
+            "image": "/uploads/certificates/cert-38-fixzkw.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-prk78eq",
+        "title": {
+          "ru": "Корейская эстетика в современном искусстве",
+          "en": "Korean Aesthetics in Contemporary Art",
+          "ko": "현대예술과 한국미학"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University",
+          "ko": "성균관대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/primary-48-wmmdh1.jpg",
+        "featured": true,
+        "file": "/uploads/certificates/primary-48-f8g9ei.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/cert-19-q47wma.pdf",
+            "image": "/uploads/certificates/cert-19-y7osrh.jpg"
+          }
+        }
+      },
+      {
+        "id": "cert-a72fbea",
+        "title": {
+          "ru": "K-культура: ханбок — от традиции к тренду",
+          "en": "K-Culture: Hanbok - Tradition to Trend",
+          "ko": "K-컬처 : 한복 패션 트렌드 역사 읽기"
+        },
+        "issuer": {
+          "ru": "Сеульский цифровой университет",
+          "en": "Seoul Digital University",
+          "ko": "서울디지털대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-1dw80pd",
+        "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-42ujb5.jpg",
+        "featured": false,
+        "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-v5ukee.pdf",
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-eynfs2.pdf",
+            "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-b9q82m.jpg"
+          }
+        }
+      },
+      {
         "id": "cert-k583s2v",
         "title": {
           "en": "Eco-design for Circularity in the Textile and Clothing Industry",
@@ -1555,7 +1669,7 @@
           "ko": "International Trade Centre"
         },
         "date": "2026-11",
-        "theme": "luxury",
+        "theme": "theme-1dw80pd",
         "image": "/uploads/certificates/global-textile-academy-eco-design-for-circularit-6d7ss7.jpg",
         "featured": false,
         "file": "/uploads/certificates/global-textile-academy-eco-design-for-circularit-h00zjf.pdf"
@@ -1633,11 +1747,11 @@
         "file": "/uploads/certificates/the-photographer-s-ethical-toolkit-hejwwl.pdf"
       },
       {
-        "id": "cert-ebxuq2b",
+        "id": "cert-4rhdict",
         "title": {
-          "ru": "Расширение и вовлечение аудитории",
-          "en": "Growing and engaging your audience",
-          "ko": "미디어 이용자층 확대 및 참여 유도"
+          "ko": "허위정보에 대한 재고: 심리학, 프리벙킹 및 확산 방지를 위한 기타 전략",
+          "en": "Rethinking Disinformation: psychology, prebunking and other tactics to halt the spread",
+          "ru": "Переосмысление дезинформации: психология, превентивное опровержение и другие методы борьбы с её распространением"
         },
         "issuer": {
           "ko": "Thomson Foundation",
@@ -1645,10 +1759,10 @@
           "ru": "Thomson Foundation"
         },
         "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/growing-and-engaging-your-audience-m636zi.jpg",
+        "theme": "theme-9xhj14y",
+        "image": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--5yvngu.jpg",
         "featured": false,
-        "file": "/uploads/certificates/growing-and-engaging-your-audience-av554m.pdf"
+        "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
       },
       {
         "id": "cert-t55ut96",
@@ -1663,7 +1777,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/cert-4-fk615i.jpg",
         "featured": true,
         "file": "/uploads/certificates/cert-4-coohzb.pdf"
@@ -1681,7 +1795,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/cert-0-4e4avp.jpg",
         "featured": false,
         "file": "/uploads/certificates/cert-0-quhtis.pdf"
@@ -1699,7 +1813,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/cert-1-pxrza7.jpg",
         "featured": false,
         "file": "/uploads/certificates/cert-1-4qve48.pdf"
@@ -1717,7 +1831,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/cert-2-55bclu.jpg",
         "featured": false,
         "file": "/uploads/certificates/cert-2-hx2ocn.pdf"
@@ -1735,7 +1849,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/cert-3-hldm2p.jpg",
         "featured": false,
         "file": "/uploads/certificates/cert-3-w815au.pdf"
@@ -1753,7 +1867,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-1tmdz7.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-6082dd.pdf"
@@ -1771,7 +1885,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-0uz6y4.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-3-ew8e9v.pdf"
@@ -1789,7 +1903,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-reamzg.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-bnvbsj.pdf"
@@ -1807,7 +1921,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-4rgbxd.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-09-1-b1t17k.pdf"
@@ -1825,7 +1939,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-2-fcbb3m.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-2-re84tf.pdf"
@@ -1843,7 +1957,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-12-1-zb920l.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-12-1-3xvsdb.pdf"
@@ -1861,7 +1975,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-11-3bkz1q.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-11-gf3z5d.pdf"
@@ -1879,7 +1993,7 @@
           "ko": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-4-xboctx.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-4-b37ncf.pdf"
@@ -1897,7 +2011,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-ux66ef.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-n77ds9.pdf"
@@ -1915,7 +2029,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-1-ta59l0.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-1-6dsynv.pdf"
@@ -1933,7 +2047,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-07-2-ia8q33.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-07-2-54re64.pdf"
@@ -1951,7 +2065,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-ofwuh4.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-mb6hl0.pdf"
@@ -1969,7 +2083,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-1-t16ox8.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-1-0a7aop.pdf"
@@ -1987,7 +2101,7 @@
           "ru": "AFP & Google News Initiative"
         },
         "date": "2026-12",
-        "theme": "journalism",
+        "theme": "theme-9xhj14y",
         "image": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-996ud0.jpg",
         "featured": false,
         "file": "/uploads/certificates/eva-rovenskaia-2026-12-08-2-4ecmx3.pdf"
@@ -2135,6 +2249,30 @@
             "image": "/uploads/certificates/ca48d6035e96d69288893d222a858b8a-x0eit0.jpg"
           }
         }
+      },
+      {
+        "id": "cert-g9c5ytg",
+        "title": {
+          "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
+          "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
+          "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
+        },
+        "issuer": {
+          "ru": "Университет Сонгюнгван",
+          "en": "Sungkyunkwan University",
+          "ko": "성균관대학교"
+        },
+        "date": "2026-12",
+        "theme": "theme-jo2kubf",
+        "image": "/uploads/certificates/primary-41-g5pd0x.jpg",
+        "featured": false,
+        "versions": {
+          "ko": {
+            "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
+            "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
+          }
+        },
+        "file": "/uploads/certificates/primary-41-n40gq4.pdf"
       },
       {
         "id": "cert-p4p20qk",
@@ -2377,30 +2515,6 @@
         }
       },
       {
-        "id": "cert-g9c5ytg",
-        "title": {
-          "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
-          "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
-          "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
-        },
-        "issuer": {
-          "ru": "Университет Сонгюнгван",
-          "en": "Sungkyunkwan University",
-          "ko": "성균관대학교"
-        },
-        "date": "2026-12",
-        "theme": "relations",
-        "image": "/uploads/certificates/primary-41-g5pd0x.jpg",
-        "featured": false,
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gykyws.pdf",
-            "image": "/uploads/certificates/ko-from-k-drama-to-webtoons-korea-in-the-age-of--gv423n.jpg"
-          }
-        },
-        "file": "/uploads/certificates/primary-41-n40gq4.pdf"
-      },
-      {
         "id": "cert-nizn15j",
         "title": {
           "ru": "Изучение корейской культуры через K-контент",
@@ -2449,78 +2563,6 @@
         }
       },
       {
-        "id": "cert-5ojlxu9",
-        "title": {
-          "ru": "Привлекательность корейского культурного контента через дизайн",
-          "en": "The Appeal of K-Cultural Content, with Design",
-          "ko": "K-문화콘텐츠의 매력, with 디자인"
-        },
-        "issuer": {
-          "ru": "Университет Чосон",
-          "en": "Chosun University",
-          "ko": "조선대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/primary-46-361190.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/primary-46-epfv85.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-22-0yjqgk.pdf",
-            "image": "/uploads/certificates/cert-22-rd3v6k.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-8c8dud4",
-        "title": {
-          "ru": "Искусство династии и империи",
-          "en": "Arts of the Dynasty and Empire",
-          "ko": "왕조와 제국의 예술"
-        },
-        "issuer": {
-          "ru": "Университет Сунсиль",
-          "en": "Soongsil University",
-          "ko": "숭실대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/primary-47-xx59m8.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/primary-47-2ch307.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-38-03s96l.pdf",
-            "image": "/uploads/certificates/cert-38-fixzkw.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-prk78eq",
-        "title": {
-          "ru": "Корейская эстетика в современном искусстве",
-          "en": "Korean Aesthetics in Contemporary Art",
-          "ko": "현대예술과 한국미학"
-        },
-        "issuer": {
-          "ru": "Университет Сонгюнгван",
-          "en": "Sungkyunkwan University",
-          "ko": "성균관대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/primary-48-wmmdh1.jpg",
-        "featured": true,
-        "file": "/uploads/certificates/primary-48-f8g9ei.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/cert-19-q47wma.pdf",
-            "image": "/uploads/certificates/cert-19-y7osrh.jpg"
-          }
-        }
-      },
-      {
         "id": "cert-4wafufd",
         "title": {
           "ko": "취재원 보호",
@@ -2555,24 +2597,6 @@
         "image": "/uploads/certificates/mobile-journalism-getting-started-rwf7qd.jpg",
         "featured": false,
         "file": "/uploads/certificates/mobile-journalism-getting-started-r4rnxh.pdf"
-      },
-      {
-        "id": "cert-4rhdict",
-        "title": {
-          "ko": "허위정보에 대한 재고: 심리학, 프리벙킹 및 확산 방지를 위한 기타 전략",
-          "en": "Rethinking Disinformation: psychology, prebunking and other tactics to halt the spread",
-          "ru": "Переосмысление дезинформации: психология, превентивное опровержение и другие методы борьбы с её распространением"
-        },
-        "issuer": {
-          "ko": "Thomson Foundation",
-          "en": "Thomson Foundation",
-          "ru": "Thomson Foundation"
-        },
-        "date": "2026-12",
-        "theme": "journalism",
-        "image": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--5yvngu.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/rethinking-disinformation-psychology-prebunking--dirvn3.pdf"
       },
       {
         "id": "cert-hrmtkg9",
@@ -2613,30 +2637,6 @@
           "ko": {
             "file": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-6c39lq.pdf",
             "image": "/uploads/certificates/fa1fd76e10343caa40d75e763ab713d6-moqcvp.jpg"
-          }
-        }
-      },
-      {
-        "id": "cert-a72fbea",
-        "title": {
-          "ru": "K-культура: ханбок — от традиции к тренду",
-          "en": "K-Culture: Hanbok - Tradition to Trend",
-          "ko": "K-컬처 : 한복 패션 트렌드 역사 읽기"
-        },
-        "issuer": {
-          "ru": "Сеульский цифровой университет",
-          "en": "Seoul Digital University",
-          "ko": "서울디지털대학교"
-        },
-        "date": "2026-12",
-        "theme": "theme-1dw80pd",
-        "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-42ujb5.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-1-v5ukee.pdf",
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/58d4f27992485373e92658bb623f696d-eynfs2.pdf",
-            "image": "/uploads/certificates/58d4f27992485373e92658bb623f696d-b9q82m.jpg"
           }
         }
       }
