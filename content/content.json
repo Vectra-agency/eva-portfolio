@@ -4423,8 +4423,8 @@
           "ko": "Founding Member — Studio Pro"
         },
         "description": {
-          "ru": "Признание раннего активного участия в сообществе Duomika: бесплатный подарок Studio Pro и первое место на Founding Members Wall.",
-          "en": "Recognition of early community participation: a free Studio Pro gift and the first place on the Founding Members Wall.",
+          "ru": "Признание раннего активного участия в сообществе Duomika: подарок Studio Pro и первое место на Founding Members Wall.",
+          "en": "Recognition of early community participation: a Studio Pro gift and the first place on the Founding Members Wall.",
           "ko": "초기 커뮤니티 활동에 대한 인정으로 Studio Pro를 선물받고 Founding Members Wall 첫 자리에 소개되었습니다."
         },
         "year": "2027",
@@ -4438,7 +4438,8 @@
           "ru": "Founding Members Wall",
           "en": "Founding Members Wall",
           "ko": "Founding Members Wall"
-        }
+        },
+        "url": "https://duomika.com/creator/evarovenskaia"
       },
       {
         "id": "award-j312kis",
@@ -4463,7 +4464,8 @@
           "ru": "Постоянный статус автора",
           "en": "Permanent creator badge",
           "ko": "영구 창작자 배지"
-        }
+        },
+        "url": "https://netcade.com/@dev_01MB1C000NF7N73F8DCAFCY0QY"
       },
       {
         "id": "award-jg3ergp",
