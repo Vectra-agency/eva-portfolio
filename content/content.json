@@ -4850,16 +4850,6 @@
         "value": "evarvnsk@gmail.com"
       },
       {
-        "id": "contact-journalism",
-        "type": "portfolio",
-        "label": {
-          "ru": "Профессиональное портфолио",
-          "en": "Professional portfolio",
-          "ko": "전문 활동 포트폴리오"
-        },
-        "value": "rovenskaia.online"
-      },
-      {
         "id": "contact-a9e0lqz",
         "type": "github",
         "label": {
