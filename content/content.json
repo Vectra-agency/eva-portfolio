@@ -4550,7 +4550,7 @@
           "ko": "Duomika Holiday AI Game Jam에서 첫 게임이 편집진 선정작으로 소개되었습니다."
         },
         "year": "2026",
-        "featured": true,
+        "featured": false,
         "organizer": {
           "ru": "Duomika",
           "en": "Duomika",
@@ -4576,7 +4576,7 @@
           "ko": "초기 커뮤니티 활동에 대한 인정으로 Studio Pro를 선물받고 Founding Members Wall 첫 자리에 소개되었습니다."
         },
         "year": "2027",
-        "featured": true,
+        "featured": false,
         "organizer": {
           "ru": "Duomika",
           "en": "Duomika",
@@ -4602,7 +4602,7 @@
           "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다."
         },
         "year": "2026",
-        "featured": true,
+        "featured": false,
         "organizer": {
           "ru": "Netcade",
           "en": "Netcade",
