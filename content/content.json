@@ -3498,9 +3498,9 @@
     "updated": "2027-01",
     "hero": {
       "eyebrow": {
-        "ru": "Игровое портфолио",
-        "en": "Game Portfolio",
-        "ko": "게임 포트폴리오"
+        "ru": "Творческое портфолио",
+        "en": "Creative portfolio",
+        "ko": "창작 포트폴리오"
       },
       "name": {
         "ru": "Ева Ровенская",
@@ -3508,14 +3508,14 @@
         "ko": "Eva Rovenskaia"
       },
       "title": {
-        "ru": "Независимый автор браузерных игр и цифрового искусства",
-        "en": "Independent browser game and digital art creator",
-        "ko": "독립 브라우저 게임 및 디지털 아트 창작자"
+        "ru": "Разработка игр, цифровое искусство и веб-дизайн",
+        "en": "Game development, digital art & web design",
+        "ko": "게임 개발, 디지털 아트 및 웹 디자인"
       },
       "tags": {
-        "ru": "Геймдизайн · Игровой нарратив · Визуальная концепция · Искусственный интеллект",
-        "en": "Game design · Game narrative · Visual concepts · Artificial intelligence",
-        "ko": "게임 디자인 · 게임 내러티브 · 시각 콘셉트 · 인공지능"
+        "ru": "Геймдизайн · Цифровое искусство · Веб-дизайн · Визуальная концепция · Искусственный интеллект",
+        "en": "Game design · Digital art · Web design · Visual concepts · Artificial intelligence",
+        "ko": "게임 디자인 · 디지털 아트 · 웹 디자인 · 시각 콘셉트 · 인공지능"
       },
       "greeting": {
         "ru": "Привет, я Ева",
@@ -3526,14 +3526,14 @@
     },
     "about": {
       "bio": {
-        "ru": "Создаю небольшие браузерные игры с разной механикой и атмосферой. Мне интересно, как из простого действия может возникнуть настроение, история или привычка возвращаться к игре. Разрабатываю концепции, правила, визуальное направление и тексты, тестирую игры и дорабатываю их по обратной связи игроков. Использую ИИ как инструмент разработки под моим творческим руководством.",
-        "en": "I create small browser games with different mechanics and moods. I enjoy exploring how a simple action can become an atmosphere, a story, or a reason to return. I develop the concepts, rules, visual direction and writing, test my games and improve them based on player feedback. I use AI as a development tool under my creative direction.",
-        "ko": "서로 다른 게임 방식과 분위기를 지닌 소규모 브라우저 게임을 만듭니다. 단순한 행동이 이야기와 분위기, 다시 게임을 찾는 이유가 되는 과정에 관심이 있습니다. 게임의 콘셉트와 규칙, 시각적 방향, 텍스트를 기획하고 직접 테스트하며 플레이어의 의견을 반영해 개선합니다. 인공지능은 제 창작 방향에 따라 개발 도구로 활용합니다."
+        "ru": "Создаю браузерные игры, цифровые произведения и визуальные решения для веб-проектов. Разрабатываю концепции, правила, тексты и визуальное направление, тестирую игры и дорабатываю их по обратной связи игроков. Использую ИИ как инструмент разработки под моим творческим руководством.",
+        "en": "I create browser games, digital artworks and visual concepts for web projects. I develop the concepts, rules, writing and visual direction, test my games and improve them based on player feedback. I use AI as a development tool under my creative direction.",
+        "ko": "브라우저 게임, 디지털 예술 작품과 웹 프로젝트의 시각 콘셉트를 창작합니다. 콘셉트, 규칙, 텍스트와 시각적 방향을 설계하고, 게임을 테스트하며 사용자 피드백을 반영해 개선합니다. 창작 방향을 직접 이끌며 AI를 개발 도구로 활용합니다."
       },
       "skills": {
-        "ru": "Геймдизайн · Нарратив · Дизайн головоломок · Арт-дирекшн · UX и тестирование · Локализация",
-        "en": "Game design · Narrative · Puzzle design · Art direction · UX and playtesting · Localisation",
-        "ko": "게임 디자인 · 내러티브 · 퍼즐 설계 · 아트 디렉션 · UX 및 플레이테스트 · 현지화"
+        "ru": "Геймдизайн · Нарратив · Дизайн головоломок · Арт-дирекшн · Веб-дизайн · UX и тестирование · Локализация",
+        "en": "Game design · Narrative · Puzzle design · Art direction · Web design · UX and playtesting · Localisation",
+        "ko": "게임 디자인 · 내러티브 · 퍼즐 디자인 · 아트 디렉션 · 웹 디자인 · UX 및 플레이 테스트 · 현지화"
       },
       "tools": {
         "ru": "ChatGPT · HTML5 · Браузерные игровые платформы · Генеративный ИИ",
@@ -3728,6 +3728,29 @@
           "ru": "3-е место в хакатоне.",
           "en": "Third place in the hackathon.",
           "ko": "해커톤 3위."
+        }
+      },
+      {
+        "id": "exp-2qflme9",
+        "org": {
+          "ru": "Фриланс (самозанятость)",
+          "en": "Freelance (self-employed)",
+          "ko": "프리랜서 (자영업)"
+        },
+        "role": {
+          "ru": "Веб-дизайнер",
+          "en": "Web designer",
+          "ko": "웹 디자이너"
+        },
+        "period": {
+          "ru": "2021-2026",
+          "en": "2021-2026",
+          "ko": "2021-2026"
+        },
+        "description": {
+          "ru": "Разработка дизайна сайтов, размещение и актуализация контента.",
+          "en": "Website design, content placement and updates.",
+          "ko": "웹사이트 디자인, 콘텐츠 게시 및 업데이트."
         }
       }
     ],
@@ -4312,9 +4335,9 @@
           "ko": "Midnight Meadow — 편집진 선정작"
         },
         "description": {
-          "ru": "Редакционное признание первой игры в подборке Duomika Holiday AI Game Jam. Это не итоговая конкурсная награда.",
-          "en": "Editorial recognition of my first game in the Duomika Holiday AI Game Jam selection, distinct from the final competition awards.",
-          "ko": "Duomika Holiday AI Game Jam에서 첫 게임이 편집진 선정작으로 소개되었습니다. 대회의 최종 수상과는 별개의 성과입니다."
+          "ru": "Редакционное признание первой игры в подборке Duomika Holiday AI Game Jam.",
+          "en": "Editorial recognition of my first game in the Duomika Holiday AI Game Jam selection.",
+          "ko": "Duomika Holiday AI Game Jam에서 첫 게임이 편집진 선정작으로 소개되었습니다."
         },
         "year": "2026",
         "featured": true,
@@ -4338,9 +4361,9 @@
           "ko": "Founding Creator 66번"
         },
         "description": {
-          "ru": "Один из первых авторов платформы. Значок Founding Creator отображается в профиле и на играх; это признание участия, не конкурсная награда.",
-          "en": "One of the platform’s early creators. The Founding Creator badge recognises participation; it is not a competition award.",
-          "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다. 대회 수상과는 구분되는 참여 인정입니다."
+          "ru": "Один из первых авторов платформы. Значок Founding Creator отображается в профиле и на играх.",
+          "en": "One of the platform’s early creators. The Founding Creator badge recognises participation.",
+          "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다."
         },
         "year": "2026",
         "featured": true,
@@ -4363,9 +4386,9 @@
           "ko": "Founding Member — Studio Pro"
         },
         "description": {
-          "ru": "Признание раннего активного участия в сообществе Duomika: бесплатный подарок Studio Pro и первое место на Founding Members Wall, не конкурсная победа.",
-          "en": "Recognition of early community participation: a free Studio Pro gift and the first place on the Founding Members Wall, not a contest win.",
-          "ko": "초기 커뮤니티 활동에 대한 인정으로 Studio Pro를 선물받고 Founding Members Wall 첫 자리에 소개되었습니다. 대회 수상과는 별개입니다."
+          "ru": "Признание раннего активного участия в сообществе Duomika: бесплатный подарок Studio Pro и первое место на Founding Members Wall.",
+          "en": "Recognition of early community participation: a free Studio Pro gift and the first place on the Founding Members Wall.",
+          "ko": "초기 커뮤니티 활동에 대한 인정으로 Studio Pro를 선물받고 Founding Members Wall 첫 자리에 소개되었습니다."
         },
         "year": "2027",
         "featured": true,
@@ -4413,9 +4436,48 @@
             "en": "Independent Reviews & Mentions",
             "ko": "외부 리뷰 및 언급"
           }
+        },
+        {
+          "id": "cat-4hverli",
+          "label": {
+            "ru": "Цифровое искусство и выставки",
+            "en": "Digital Art & Exhibitions",
+            "ko": "디지털 아트 및 전시"
+          }
         }
       ],
       "items": [
+        {
+          "id": "pub-ytqvjy0",
+          "category": "cat-4hverli",
+          "title": {
+            "ru": "Vasilisa and the Machine / Василиса и машина",
+            "en": "Vasilisa and the Machine",
+            "ko": "Vasilisa and the Machine"
+          },
+          "outlet": {
+            "ru": "THIRDPLAT",
+            "en": "THIRDPLAT",
+            "ko": "THIRDPLAT"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "Цифровая работа, созданная с помощью ИИ и представленная на онлайн-выставке Reflection: AI and Us платформы THIRDPLAT 28 декабря 2026 года.",
+            "en": "An AI-assisted digital artwork presented in THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026.",
+            "ko": "AI를 활용해 제작한 디지털 작품으로, 2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개되었습니다."
+          },
+          "cover": null,
+          "links": {
+            "en": "https://thirdplat.com/artwork/vasilisa-and-the-machine/"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Ева Ровенская",
+            "en": "Eva Rovenskaia",
+            "ko": "에바 로벤스카야"
+          },
+          "language": "EN"
+        },
         {
           "id": "pub-3yi733p",
           "category": "cat-own",
@@ -4627,6 +4689,26 @@
           "ko": "Duomika 창작자 프로필"
         },
         "value": "https://duomika.com/creator/evarovenskaia"
+      },
+      {
+        "id": "contact-ho7gkvt",
+        "type": "other",
+        "label": {
+          "ru": "DEV Community — профиль автора",
+          "en": "DEV Community — author profile",
+          "ko": "DEV Community 창작자 프로필"
+        },
+        "value": "https://dev.to/evarovenskaia"
+      },
+      {
+        "id": "contact-rlx2yu1",
+        "type": "other",
+        "label": {
+          "ru": "THIRDPLAT — портфолио художника",
+          "en": "THIRDPLAT — artist portfolio",
+          "ko": "THIRDPLAT 작가 포트폴리오"
+        },
+        "value": "https://thirdplat.com/artist/eva-rovenskaia/"
       }
     ],
     "footer": {
@@ -4642,6 +4724,18 @@
         "en": "Portfolio PDF",
         "ko": "포트폴리오 PDF"
       }
-    }
+    },
+    "sectionOrder": [
+      "about",
+      "games",
+      "experience",
+      "publications",
+      "cases",
+      "education",
+      "certificates",
+      "awards",
+      "contacts",
+      "downloads"
+    ]
   }
 }
