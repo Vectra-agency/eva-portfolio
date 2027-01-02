@@ -4464,6 +4464,26 @@
           "en": "Permanent creator badge",
           "ko": "영구 창작자 배지"
         }
+      },
+      {
+        "id": "award-jg3ergp",
+        "title": {
+          "ru": "Артист-ток Жюстин Эмар «Искусственный интеллект и живые системы»",
+          "en": "Artist talk: Justine Emard, “Artificial Intelligence and Living Systems”",
+          "ko": "쥐스틴 에마르 아티스트 토크: 인공지능과 살아 있는 시스템"
+        },
+        "description": {
+          "ru": "Встреча с французской медиахудожницей о взаимодействии ИИ, искусства и живых систем · Французский институт и Modal Field, Санкт-Петербург · 7 декабря 2026 г.",
+          "en": "Attended a talk by the French media artist on AI, art and living systems · French Institute and Modal Field, Saint Petersburg · 7 December 2026.",
+          "ko": "인공지능과 예술, 생명 시스템의 상호작용을 다룬 프랑스 미디어 아티스트의 강연 청강 · 상트페테르부르크 프랑스문화원 및 Modal Field · 2026년 12월 7일."
+        },
+        "year": "2026",
+        "featured": false,
+        "place": {
+          "ru": "Участие",
+          "en": "Participation",
+          "ko": "참여"
+        }
       }
     ],
     "publications": {
@@ -4892,6 +4912,11 @@
         "ru": "Авторские статьи, публикации об играх и цифровом искусстве.",
         "en": "Articles by the creator, game coverage and digital art publications.",
         "ko": "직접 작성한 글, 게임 관련 소개 및 디지털 아트 전시 소식."
+      },
+      "awardsTitle": {
+        "ru": "Все награды и достижения",
+        "en": "All Awards & Achievements",
+        "ko": "모든 수상 및 성과"
       }
     },
     "sectionOrder": [
