@@ -3738,9 +3738,9 @@
           "ko": "프리랜서 (자영업)"
         },
         "role": {
-          "ru": "Веб-дизайнер",
-          "en": "Web designer",
-          "ko": "웹 디자이너"
+          "ru": "Копирайтер, веб-дизайнер и контент-менеджер",
+          "en": "Copywriter, Web Designer & Content Manager",
+          "ko": "카피라이터, 웹 디자이너 및 콘텐츠 매니저"
         },
         "period": {
           "ru": "2021-2026",
@@ -3748,9 +3748,9 @@
           "ko": "2021-2026"
         },
         "description": {
-          "ru": "Разработка дизайна сайтов, размещение и актуализация контента.",
-          "en": "Website design, content placement and updates.",
-          "ko": "웹사이트 디자인, 콘텐츠 게시 및 업데이트."
+          "ru": "Создание коммерческих и информационных текстов, разработка дизайна сайтов, размещение и актуализация контента.",
+          "en": "Commercial and informational copywriting, website design, content publishing and maintenance.",
+          "ko": "상업용 및 정보성 콘텐츠 작성, 웹사이트 디자인, 콘텐츠 게시 및 업데이트."
         }
       }
     ],
@@ -4645,15 +4645,15 @@
         },
         "format": "PDF",
         "kind": "file",
-        "file": "/uploads/files/eva-rovenskaia-game-portfolio-en-xvfdus.pdf",
+        "file": "/uploads/files/eva-rovenskaia-game-portfolio-en-v2-hqqmv6.pdf",
         "url": "",
         "versions": {
           "ru": {
-            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ru-9j9446.pdf",
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ru-v2-egx7tg.pdf",
             "url": ""
           },
           "ko": {
-            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ko-m725fy.pdf",
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ko-v2-ex47tb.pdf",
             "url": ""
           }
         }
