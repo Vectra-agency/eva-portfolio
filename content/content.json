@@ -4173,6 +4173,14 @@
             "en": "Game Design & Development",
             "ko": "게임 디자인 및 개발"
           }
+        },
+        {
+          "id": "theme-2gvx6ue",
+          "label": {
+            "ru": "Бизнес и маркетинг",
+            "en": "Business & Marketing",
+            "ko": "비즈니스 및 마케팅"
+          }
         }
       ],
       "items": [
@@ -4293,6 +4301,48 @@
             "ko": {
               "file": "/uploads/certificates/06-ko-dnkdfu.pdf",
               "image": "/uploads/certificates/06-ko-6id20g.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-x3rc79f",
+          "title": {
+            "ru": "Глобальное предпринимательство и инновации: интенсив",
+            "en": "Global Entrepreneurship & Innovation Bootcamp",
+            "ko": "글로벌 기업가정신 및 혁신 부트캠프"
+          },
+          "issuer": {
+            "ru": "Arizona State University",
+            "en": "Arizona State University",
+            "ko": "Arizona State University"
+          },
+          "date": "2026-11",
+          "theme": "theme-2gvx6ue",
+          "image": "/uploads/certificates/business-asu-wd8opw.jpg",
+          "featured": false,
+          "file": "/uploads/certificates/business-asu-5nm06t.pdf"
+        },
+        {
+          "id": "cert-nuj36he",
+          "title": {
+            "ru": "Рынок и потребитель",
+            "en": "Market and Consumer",
+            "ko": "소비자와 시장"
+          },
+          "issuer": {
+            "ru": "Сеульский национальный университет",
+            "en": "Seoul National University",
+            "ko": "서울대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-2gvx6ue",
+          "image": "/uploads/certificates/business-snu-en-1tetvt.jpg",
+          "featured": false,
+          "file": "/uploads/certificates/business-snu-en-lxfx5g.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/business-snu-ko-laasni.pdf",
+              "image": "/uploads/certificates/business-snu-ko-k8dmac.jpg"
             }
           }
         }
