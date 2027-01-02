@@ -4093,14 +4093,14 @@
         "period": "2026",
         "featured": true,
         "program": {
-          "ru": "Сертификатные курсы K-MOOC",
-          "en": "K-MOOC certificate courses",
-          "ko": "K-MOOC 수료 과정"
+          "ru": "",
+          "en": "",
+          "ko": ""
         },
         "skills": {
-          "ru": "Геймдизайн · Нарратив · Генеративный ИИ",
-          "en": "Game design · Narrative · Generative AI",
-          "ko": "게임 디자인 · 내러티브 · 생성형 AI"
+          "ru": "",
+          "en": "",
+          "ko": ""
         }
       },
       {
@@ -4118,14 +4118,14 @@
         "period": "2026",
         "featured": true,
         "program": {
-          "ru": "Сертификатные курсы K-MOOC",
-          "en": "K-MOOC certificate courses",
-          "ko": "K-MOOC 수료 과정"
+          "ru": "",
+          "en": "",
+          "ko": ""
         },
         "skills": {
-          "ru": "Цифровой дизайн · Генеративный ИИ",
-          "en": "Digital design · Generative AI",
-          "ko": "디지털 디자인 · 생성형 AI"
+          "ru": "",
+          "en": "",
+          "ko": ""
         }
       },
       {
@@ -4143,14 +4143,14 @@
         "period": "2026",
         "featured": true,
         "program": {
-          "ru": "Сертификатный курс K-MOOC",
-          "en": "K-MOOC certificate course",
-          "ko": "K-MOOC 수료 과정"
+          "ru": "",
+          "en": "",
+          "ko": ""
         },
         "skills": {
-          "ru": "Цифровой сторителлинг",
-          "en": "Digital storytelling",
-          "ko": "디지털 스토리텔링"
+          "ru": "",
+          "en": "",
+          "ko": ""
         }
       },
       {
@@ -4168,14 +4168,14 @@
         "period": "2026",
         "featured": true,
         "program": {
-          "ru": "Дополнительное образование, сертификатные курсы",
-          "en": "Continuing education, certificate courses",
-          "ko": "평생교육 수료 과정"
+          "ru": "",
+          "en": "",
+          "ko": ""
         },
         "skills": {
-          "ru": "Предпринимательство · Маркетинг",
-          "en": "Entrepreneurship · Marketing",
-          "ko": "기업가정신 · 마케팅"
+          "ru": "",
+          "en": "",
+          "ko": ""
         }
       }
     ],
