@@ -4220,7 +4220,7 @@
           "date": "2026-12",
           "theme": "theme-game",
           "image": "/uploads/certificates/02-en-hsj84v.jpg",
-          "featured": false,
+          "featured": true,
           "file": "/uploads/certificates/02-en-ectqjt.pdf",
           "versions": {
             "ko": {
