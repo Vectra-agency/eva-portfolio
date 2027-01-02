@@ -251,6 +251,26 @@ const STATUS_KEYS: Record<(typeof GAME_STATUSES)[number], UiKey> = {
   concept: "statusConcept",
 };
 
+/** The names of the two tabs of the portfolio switch, in every language; common to both portfolios. */
+export const portfolioSwitchSettings: SettingsSpec = {
+  title: "Переключатель портфолио",
+  path: ["ui"],
+  fields: (): FieldSpec[] => [
+    {
+      type: "note",
+      key: "about",
+      text: "Названия двух вкладок над шапкой. Они общие для обоих портфолио и дизайнов («Минимал» и «Студия»), на всех страницах и в мобильной версии. Адреса страниц не меняются.",
+    },
+    { type: "l10n", key: "portfolioMain", label: "Первая вкладка (ведёт на /ru)", placeholder: "Название" },
+    { type: "l10n", key: "portfolioGame", label: "Вторая вкладка (ведёт на /ru/gamedev)", placeholder: "Название" },
+    {
+      type: "note",
+      key: "empty",
+      text: "Если язык оставить пустым, посетители на нём увидят название на другом языке.",
+    },
+  ],
+};
+
 const DESIGN_NAMES: Record<Design, string> = {
   minimal: "Минимал — белый, как в исходном макете",
   editorial: "Журнал — тёплая бумага, антиква",

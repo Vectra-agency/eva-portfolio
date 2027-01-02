@@ -3220,14 +3220,14 @@
       "ko": "스튜디오"
     },
     "portfolioMain": {
-      "ru": "Журналистика",
-      "en": "Journalism",
-      "ko": "저널리즘"
+      "ru": "Культура и медиа",
+      "en": "Culture & Media",
+      "ko": "문화와 미디어"
     },
     "portfolioGame": {
-      "ru": "Геймдев",
-      "en": "Game Dev",
-      "ko": "게임 개발"
+      "ru": "Дизайн и технологии",
+      "en": "Design & Technology",
+      "ko": "디자인과 기술"
     },
     "aboutSkills": {
       "ru": "Навыки",

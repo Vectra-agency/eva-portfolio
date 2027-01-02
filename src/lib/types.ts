@@ -542,6 +542,9 @@ export interface About {
 /** Settings common to both portfolios. */
 export const SHARED_KEYS = ["design", "designSwitch", "studio"] as const;
 
+/** Interface strings common to both portfolios: the names of the two tabs of the portfolio switch. */
+export const SHARED_UI_KEYS = ["portfolioMain", "portfolioGame"] as const;
+
 /**
  * The game portfolio (content.game): the same parts as the journalism one, its own section list, plus
  * "About me", the games and the case pages. `ui` holds only the strings it words differently.

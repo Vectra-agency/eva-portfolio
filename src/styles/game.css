@@ -55,7 +55,6 @@ html[data-design="studio"] .site[data-portfolio="game"] {
   gap: 8px;
   min-width: 0;
   padding: 8px 12px;
-  white-space: nowrap;
   transition:
     background-color 0.2s,
     color 0.2s,
@@ -67,18 +66,33 @@ html[data-design="studio"] .site[data-portfolio="game"] {
   height: 18px;
 }
 
+/* A long name ("Design & Technology") goes on to a second line on a phone rather than being cut. */
 .portfolio-switch__tab > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.portfolio-switch__vis {
-  display: block;
-  margin: 6px auto 0;
+.portfolio-switch__edit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+
+.portfolio-switch__vis,
+.portfolio-switch__cfg {
   font-size: 12px;
   color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.portfolio-switch__cfg:hover,
+.portfolio-switch__vis:hover {
+  color: var(--ink);
 }
 
 .portfolio-switch__vis.is-off {
@@ -140,12 +154,14 @@ html[data-design="studio"] .portfolio-switch {
 
 html[data-design="studio"] .portfolio-switch__tabs {
   display: inline-grid;
-  width: min(100%, 420px);
+  width: min(100%, 560px);
   border: 1px solid rgba(215, 226, 234, 0.35);
   border-radius: 999px;
 }
 
 html[data-design="studio"] .portfolio-switch__tab {
+  /* Room for two lines of a long name, so the header keeps its height whatever the names are. */
+  min-height: 36px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
@@ -178,6 +194,13 @@ html[data-design="studio"] .site:has(.portfolio-switch) .studio-hero {
   padding-top: 112px;
 }
 
+/* From 768px the heading tucks under the header row by 10px, as without the switch. */
+@media (min-width: 768px) {
+  html[data-design="studio"] .site:has(.portfolio-switch) .studio-hero {
+    padding-top: 124px;
+  }
+}
+
 html[data-design="studio"] .site-header:has(.portfolio-switch) .mobile-menu {
   top: 112px;
 }
@@ -186,14 +209,35 @@ html[data-design="studio"] .site:has(.portfolio-switch) .page--archive {
   padding-top: 88px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .portfolio-switch__tab {
     gap: 6px;
-    padding-inline: 8px;
+    padding: 6px 8px;
+  }
+
+  .portfolio-switch__tab .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  html[data-design="minimal"] .portfolio-switch__tab,
+  html[data-design="editorial"] .portfolio-switch__tab {
+    font-size: 13px;
+  }
+
+  html[data-design="studio"] .portfolio-switch {
+    padding-top: 12px;
   }
 
   html[data-design="studio"] .portfolio-switch__tab {
-    letter-spacing: 0.06em;
+    min-height: 40px;
+    padding-block: 3px;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+  }
+
+  html[data-design="studio"] .portfolio-switch__tab > span {
+    line-height: 1.15;
   }
 }
 

@@ -9,7 +9,7 @@ import type { Design, Locale, Portfolio, SectionId, UiKey } from "@/lib/types";
 import { T } from "@/components/edit/Editable";
 import { ChevronIcon, CloseIcon, GamepadIcon, MenuIcon, PenIcon } from "./Icons";
 import { useSite } from "./SiteContext";
-import { designSwitchSettings } from "./specs";
+import { designSwitchSettings, portfolioSwitchSettings } from "./specs";
 import { isSectionVisible, numberedSections } from "./visibility";
 
 function rememberLocale(l: Locale) {
@@ -113,12 +113,13 @@ const PORTFOLIO_TABS: { id: Portfolio; label: UiKey; icon: React.ReactNode }[] =
 ];
 
 /**
- * "Journalism | Game dev" at the very top of every page: the two portfolios are two tabs, the current
- * one highlighted. Visitors get it once the game portfolio is switched on in the editor (on its own
- * pages it is always there, to get back). In the editor it also switches the portfolio being edited.
+ * The two portfolios as two tabs at the very top of every page, the current one highlighted. Visitors
+ * get it once the game portfolio is switched on in the editor (on its own pages it is always there, to
+ * get back). In the editor it also switches the portfolio being edited; the tabs' names are common to
+ * both portfolios (the current one is edited in place, all languages at once under ⚙).
  */
 export function PortfolioSwitch() {
-  const { root, content, portfolio, locale, urlDesign, href, edit } = useSite();
+  const { root, portfolio, locale, urlDesign, href, edit } = useSite();
   const offered = gameOffered(root);
   if (!edit && !offered && portfolio === "main") return null;
   const hidden = !!root.game?.hidden;
@@ -128,7 +129,7 @@ export function PortfolioSwitch() {
       <nav className="portfolio-switch__tabs" aria-label="Portfolio">
         {PORTFOLIO_TABS.map(({ id, label, icon }) => {
           const active = id === portfolio;
-          const text = t(content.ui[label], locale);
+          const text = t(root.ui[label], locale);
           const cls = `portfolio-switch__tab portfolio-switch__tab--${id}${active ? " is-active" : ""}`;
           return edit ? (
             <button
@@ -140,8 +141,7 @@ export function PortfolioSwitch() {
               title={active ? "Это портфолио сейчас редактируется" : "Перейти к редактированию этого портфолио"}
             >
               {icon}
-              {/* The labels are common to both portfolios: edited on the journalism one. */}
-              {portfolio === "main" && active ? <T path={["ui", label]} /> : <span>{text}</span>}
+              {active ? <T path={["ui", label]} placeholder="Название вкладки" /> : <span>{text}</span>}
             </button>
           ) : (
             <a key={id} href={href("home", locale, urlDesign, id)} className={cls} aria-current={active ? "page" : undefined}>
@@ -152,21 +152,31 @@ export function PortfolioSwitch() {
         })}
       </nav>
       {edit && (
-        <button
-          type="button"
-          className={`portfolio-switch__vis${hidden ? " is-off" : ""}`}
-          onClick={() => {
-            edit.update(portfolio === "game" ? ["hidden"] : ["game", "hidden"], hidden ? undefined : true);
-            edit.notify(
-              hidden
-                ? "После публикации посетители увидят переключатель и игровое портфолио"
-                : "Игровое портфолио скрыто от посетителей: переключателя не будет, страницы открываются только по прямой ссылке",
-            );
-          }}
-          title="Показывать ли игровое портфолио посетителям"
-        >
-          {hidden ? "◌ Игровое портфолио скрыто от посетителей — показать" : "◉ Игровое портфолио видно посетителям — скрыть"}
-        </button>
+        <div className="portfolio-switch__edit">
+          <button
+            type="button"
+            className="portfolio-switch__cfg"
+            onClick={() => edit.openSettings(portfolioSwitchSettings)}
+            title="Названия вкладок на русском, английском и корейском"
+          >
+            ⚙ Названия вкладок (RU / EN / KO)
+          </button>
+          <button
+            type="button"
+            className={`portfolio-switch__vis${hidden ? " is-off" : ""}`}
+            onClick={() => {
+              edit.update(portfolio === "game" ? ["hidden"] : ["game", "hidden"], hidden ? undefined : true);
+              edit.notify(
+                hidden
+                  ? "После публикации посетители увидят переключатель и игровое портфолио"
+                  : "Игровое портфолио скрыто от посетителей: переключателя не будет, страницы открываются только по прямой ссылке",
+              );
+            }}
+            title="Показывать ли игровое портфолио посетителям"
+          >
+            {hidden ? "◌ Игровое портфолио скрыто от посетителей — показать" : "◉ Игровое портфолио видно посетителям — скрыть"}
+          </button>
+        </div>
       )}
     </div>
   );

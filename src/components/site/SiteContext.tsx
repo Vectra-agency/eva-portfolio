@@ -14,6 +14,8 @@ export type FieldSpec =
   | { type: "month"; key: string; label: string }
   | { type: "select"; key: string; label: string; options: { value: string; label: string }[] }
   | { type: "checkbox"; key: string; label: string }
+  /** A text in every language at once (RU, EN, KO), e.g. the name of a tab. */
+  | { type: "l10n"; key: string; label: string; placeholder?: string; hint?: string }
   /** Several values out of a list (the ids of related cases). */
   | { type: "multi"; key: string; label: string; options: { value: string; label: string }[]; hint?: string }
   /** `pdf`: a certificate, which may also be a PDF (its first page becomes the picture). */

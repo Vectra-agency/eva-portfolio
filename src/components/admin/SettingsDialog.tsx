@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { getAt, hasCertificateFile, hasCover, hasDownloadFile } from "@/lib/content";
-import type { CertificateVersion, DownloadVersion, Locale, LocaleFiles, Path, PublicationVersion } from "@/lib/types";
+import type { CertificateVersion, DownloadVersion, L, Locale, LocaleFiles, Path, PublicationVersion } from "@/lib/types";
 import { useSite, type FieldSpec, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
 import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, removeVersion, uploadCertificate } from "@/components/edit/Editable";
 
@@ -113,6 +113,28 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
           <span>{field.label}</span>
         </label>
       );
+    case "l10n": {
+      const texts = (value as L | undefined) ?? {};
+      return (
+        <fieldset className="field">
+          <legend className="field__label">{field.label}</legend>
+          {LOCALES.map((l) => (
+            <label key={l} className="field__row">
+              <span className="field__tag">{l.toUpperCase()}</span>
+              <input
+                className="field__input"
+                lang={l}
+                value={texts[l] ?? ""}
+                placeholder={field.placeholder ? `${field.placeholder} (${LOCALE_NAMES[l]})` : LOCALE_NAMES[l]}
+                onChange={(e) => set({ ...texts, [l]: e.target.value })}
+                onBlur={(e) => e.target.value !== e.target.value.trim() && set({ ...texts, [l]: e.target.value.trim() })}
+              />
+            </label>
+          ))}
+          {field.hint && <span className="field__hint">{field.hint}</span>}
+        </fieldset>
+      );
+    }
     case "multi": {
       const chosen = Array.isArray(value) ? (value as string[]) : [];
       return (
