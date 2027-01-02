@@ -3651,8 +3651,16 @@
         "en": "Eva Rovenskaia",
         "ko": "Eva Rovenskaia"
       },
-      "title": {},
-      "tags": {},
+      "title": {
+        "ru": "Независимый автор браузерных игр и цифрового искусства",
+        "en": "Independent browser game and digital art creator",
+        "ko": "독립 브라우저 게임 및 디지털 아트 창작자"
+      },
+      "tags": {
+        "ru": "Геймдизайн · Игровой нарратив · Визуальная концепция · Искусственный интеллект",
+        "en": "Game design · Game narrative · Visual concepts · Artificial intelligence",
+        "ko": "게임 디자인 · 게임 내러티브 · 시각 콘셉트 · 인공지능"
+      },
       "greeting": {
         "ru": "Привет, я Ева",
         "en": "Hi, I’m Eva",
@@ -3661,9 +3669,21 @@
       "photo": "/uploads/photo/11d536a7-edd6-43f7-8771-bc2595b84299-revjc3.webp"
     },
     "about": {
-      "bio": {},
-      "skills": {},
-      "tools": {}
+      "bio": {
+        "ru": "Создаю небольшие браузерные игры с разной механикой и атмосферой. Мне интересно, как из простого действия может возникнуть настроение, история или привычка возвращаться к игре. Разрабатываю концепции, правила, визуальное направление и тексты, тестирую игры и дорабатываю их по обратной связи игроков. Использую ИИ как инструмент разработки под моим творческим руководством.",
+        "en": "I create small browser games with different mechanics and moods. I enjoy exploring how a simple action can become an atmosphere, a story, or a reason to return. I develop the concepts, rules, visual direction and writing, test my games and improve them based on player feedback. I use AI as a development tool under my creative direction.",
+        "ko": "서로 다른 게임 방식과 분위기를 지닌 소규모 브라우저 게임을 만듭니다. 단순한 행동이 이야기와 분위기, 다시 게임을 찾는 이유가 되는 과정에 관심이 있습니다. 게임의 콘셉트와 규칙, 시각적 방향, 텍스트를 기획하고 직접 테스트하며 플레이어의 의견을 반영해 개선합니다. 인공지능은 제 창작 방향에 따라 개발 도구로 활용합니다."
+      },
+      "skills": {
+        "ru": "Геймдизайн · Нарратив · Дизайн головоломок · Арт-дирекшн · UX и тестирование · Локализация",
+        "en": "Game design · Narrative · Puzzle design · Art direction · UX and playtesting · Localisation",
+        "ko": "게임 디자인 · 내러티브 · 퍼즐 설계 · 아트 디렉션 · UX 및 플레이테스트 · 현지화"
+      },
+      "tools": {
+        "ru": "ChatGPT · HTML5 · Браузерные игровые платформы · Генеративный ИИ",
+        "en": "ChatGPT · HTML5 · Browser game platforms · Generative AI",
+        "ko": "ChatGPT · HTML5 · 브라우저 게임 플랫폼 · 생성형 인공지능"
+      }
     },
     "sections": {
       "about": {
@@ -3798,9 +3818,434 @@
       }
     },
     "experience": [],
-    "games": [],
-    "gameCases": [],
-    "education": [],
+    "games": [
+      {
+        "id": "game-eag1roa",
+        "slug": "midnight-meadow",
+        "title": {
+          "ru": "Midnight Meadow / Искорка",
+          "en": "Midnight Meadow"
+        },
+        "summary": {
+          "ru": "50 зимних головоломок: помогите маленькому оленёнку зажечь фонари, пройти по снегу и льду и принести тепло лесным семьям. Выбор редакции Duomika (Storybook 3D Gem).",
+          "en": "작은 사슴과 함께 눈과 얼음으로 이루어진 겨울 퍼즐 50개를 풀고 등불을 밝히며 숲속 가족들에게 온기를 전하세요. Duomika 편집진 선정작 (Storybook 3D Gem)."
+        },
+        "description": {
+          "ru": "Искорка путешествует по заснеженному лесу, чтобы зажечь фонари и помочь его обитателям. Игрок планирует путь, учитывает расход тепла, снег и скользкий лёд, а письма от лесных семей связывают 50 головоломок в небольшую историю.",
+          "en": "A little deer travels through snowy woodland to light lanterns and help its inhabitants. Players plan routes, manage warmth, and navigate snow and slippery ice. Letters from woodland families tie the 50 puzzles together into a small story.",
+          "ko": "작은 사슴이 눈 덮인 숲을 여행하며 등불을 밝히고 숲속 가족들을 돕습니다. 플레이어는 경로를 계획하고 온기를 관리하며 눈과 미끄러운 얼음을 지납니다. 숲속 가족들의 편지가 50개의 퍼즐을 하나의 이야기로 연결합니다."
+        },
+        "role": {
+          "ru": "Концепция, игровой дизайн, сюжет и визуальное направление; тестирование и доработка с использованием ИИ",
+          "en": "Concept, game design, narrative and visual direction; AI-assisted development, playtesting and refinement",
+          "ko": "콘셉트, 게임 디자인, 내러티브 및 시각적 방향 기획, AI 활용 개발과 테스트 및 개선"
+        },
+        "genre": {
+          "ru": "Сюжетная головоломка",
+          "en": "스토리 퍼즐"
+        },
+        "mechanics": {
+          "ru": "Планирование маршрута · Управление теплом · Скольжение по льду · Сюжетные письма",
+          "en": "Route planning · Warmth management · Ice sliding · Story letters",
+          "ko": "경로 계획 · 온기 관리 · 얼음 위 미끄러짐 · 이야기 편지"
+        },
+        "platforms": {
+          "ru": "Браузер · ПК · мобильные устройства",
+          "en": "브라우저 · PC · 모바일"
+        },
+        "released": "2026-12",
+        "status": "released",
+        "cover": "/uploads/covers/midnight-meadow-promo-16x9-5axab5.webp",
+        "poster": "/uploads/covers/midnight-meadow-promo-9x16-wb1nn5.webp",
+        "trailer": {
+          "mp4": "/uploads/media/midnight-meadow-trailer-16x9-final-3f5fxj.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "trailerVertical": {
+          "mp4": "/uploads/media/midnight-meadow-trailer-9x16-v5-ju8gom.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gameplay": {
+          "mp4": "/uploads/media/midnight-meadow-gameplay-xhzj4e.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gallery": [
+          {
+            "id": "img-94kl4fi",
+            "image": "/uploads/covers/midnight-gameplay-7-jgmfd2.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-eolcw86",
+            "image": "/uploads/covers/midnight-gameplay-1-bn87g8.webp",
+            "caption": {}
+          }
+        ],
+        "links": [
+          {
+            "id": "link-nims24f",
+            "type": "other",
+            "label": {
+              "ru": "Duomika",
+              "en": "Duomika",
+              "ko": "Duomika"
+            },
+            "url": "https://duomika.com/play/midnight-meadow-pho2"
+          }
+        ],
+        "pressKit": [
+          {
+            "id": "file-3t50a4p",
+            "title": {},
+            "file": "/uploads/files/midnight-meadow-press-sheet-jan-2027-kng6yc.pdf",
+            "url": ""
+          }
+        ],
+        "awards": [],
+        "reviews": [],
+        "updates": [],
+        "cases": [],
+        "featured": true
+      },
+      {
+        "id": "game-h7ixz70",
+        "slug": "float-to-dawn-the-lake",
+        "title": {
+          "ru": "Float to Dawn: The Lake",
+          "en": "Float to Dawn: The Lake"
+        },
+        "summary": {
+          "ru": "Проведите бумажный кораблик по лужам, обходя препятствия, и доберитесь до озера на рассвете. 10 уровней неспешного путешествия.",
+          "en": "종이배를 조종해 빗물 웅덩이와 장애물을 지나 새벽의 호수에 도착하세요. 10개의 레벨로 이루어진 잔잔한 여정입니다."
+        },
+        "description": {
+          "ru": "Бумажный кораблик плывёт по дождливым улочкам к озеру. Игрок направляет его между камнями, листьями и решётками, наблюдая, как меняется свет от ночи до рассвета.",
+          "en": "A paper boat floats through rain-soaked streets towards a lake. Steer between stones, leaves and drains while the light gradually changes from night to dawn.",
+          "ko": "종이배가 비에 젖은 거리를 지나 호수로 향합니다. 플레이어는 돌, 나뭇잎, 배수구를 피해 배를 조종하며 밤에서 새벽으로 바뀌는 빛을 감상합니다."
+        },
+        "role": {
+          "ru": "Идея, игровая механика и арт-дирекшн; AI-assisted разработка, тестирование и оптимизация",
+          "en": "Concept, mechanics and art direction; AI-assisted development, playtesting and performance refinement",
+          "ko": "콘셉트, 게임 방식 및 아트 디렉션, AI 활용 개발과 테스트 및 성능 개선"
+        },
+        "genre": {
+          "ru": "Атмосферное приключение",
+          "en": "감성 어드벤처"
+        },
+        "mechanics": {
+          "ru": "Управление движением · Обход препятствий · Последовательные уровни",
+          "en": "Steering · Obstacle avoidance · Sequential levels",
+          "ko": "방향 조종 · 장애물 회피 · 순차적 레벨"
+        },
+        "platforms": {
+          "ru": "Браузер · ПК · мобильные устройства",
+          "en": "브라우저 · PC · 모바일"
+        },
+        "released": "2026-12",
+        "status": "released",
+        "cover": "/uploads/covers/float-to-dawn-promo-horizontal-rts4g0.webp",
+        "poster": "/uploads/covers/float-to-dawn-promo-vertical-cerpmt.webp",
+        "trailer": {
+          "mp4": "/uploads/media/float-to-dawn-trailer-horizontal-wb8rkn.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "trailerVertical": {
+          "mp4": "/uploads/media/float-to-dawn-trailer-vertical-3gp5rr.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gameplay": {
+          "mp4": "/uploads/media/float-to-dawn-gameplay-501r1r.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gallery": [
+          {
+            "id": "img-tza3dvf",
+            "image": "/uploads/covers/float-to-dawn-gameplay-01-e9f2y9.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-2f3zxcj",
+            "image": "/uploads/covers/float-to-dawn-gameplay-02-w8yw3r.webp",
+            "caption": {}
+          }
+        ],
+        "links": [
+          {
+            "id": "link-akh8jwz",
+            "type": "other",
+            "label": {
+              "ru": "Netcade",
+              "en": "Netcade",
+              "ko": "Netcade"
+            },
+            "url": "https://netcade.com/game/float-to-dawn-the-lake"
+          }
+        ],
+        "pressKit": [
+          {
+            "id": "file-yhl4qe1",
+            "title": {},
+            "file": "/uploads/files/float-to-dawn-the-lake-press-sheet-jan-2027-mcy9ug.pdf",
+            "url": ""
+          }
+        ],
+        "awards": [],
+        "reviews": [],
+        "updates": [],
+        "cases": [],
+        "featured": true
+      },
+      {
+        "id": "game-4e1e97h",
+        "slug": "the-curiosity-shop",
+        "title": {
+          "ru": "The Curiosity Shop / Магазинчик редкостей",
+          "en": "The Curiosity Shop"
+        },
+        "summary": {
+          "ru": "Расставляйте редкие предметы на полках по условиям из письма куратора. Каждый день — новая задача и небольшая записка из жизни магазина. Русский и английский языки.",
+          "en": "큐레이터의 편지에 적힌 조건에 따라 진귀한 물건들을 가게 선반에 배치하세요. 매일 새로운 퍼즐과 가게의 일상을 담은 짧은 쪽지가 제공됩니다. 영어 및 러시아어 지원."
+        },
+        "description": {
+          "ru": "Небольшой магазин редкостей открывается каждое утро. По письму куратора нужно расставить предметы на полках, соблюдая логические условия. Одна задача в день помогает сделать игру спокойным ежедневным ритуалом; записки куратора создают ощущение жизни магазина.",
+          "en": "A small curiosity shop opens each morning. Arrange the objects on its shelves according to the curator’s clues. One daily puzzle makes this a calm little ritual, while the curator’s notes bring the shop to life.",
+          "ko": "작은 진귀품 가게가 매일 아침 문을 엽니다. 큐레이터의 단서에 따라 물건을 선반에 배치합니다. 하루에 하나의 퍼즐을 푸는 여유로운 일상과 큐레이터의 쪽지가 가게에 생기를 더합니다."
+        },
+        "role": {
+          "ru": "Идея, логические задачи, визуальная концепция, тексты и локализация; AI-assisted разработка и тестирование",
+          "en": "Concept, logic puzzles, visual direction, writing and localisation; AI-assisted development and playtesting",
+          "ko": "콘셉트, 논리 퍼즐, 시각적 방향, 글쓰기 및 현지화, AI 활용 개발과 테스트"
+        },
+        "genre": {
+          "ru": "Ежедневная логическая головоломка",
+          "en": "일일 논리 퍼즐"
+        },
+        "mechanics": {
+          "ru": "Логическая дедукция · Расстановка предметов · Ежедневная задача · Календарь прогресса",
+          "en": "Logical deduction · Object arrangement · Daily puzzle · Progress calendar",
+          "ko": "논리적 추론 · 물건 배치 · 일일 퍼즐 · 진행 달력"
+        },
+        "platforms": {
+          "ru": "Браузер · ПК · мобильные устройства",
+          "en": "브라우저 · PC · 모바일"
+        },
+        "released": "2027-01",
+        "status": "released",
+        "cover": "/uploads/covers/the-curiosity-shop-landscape-poster-ppjhdr.webp",
+        "poster": "/uploads/covers/the-curiosity-shop-portrait-poster-axz7r3.webp",
+        "trailer": {
+          "mp4": "/uploads/media/the-curiosity-shop-landscape-trailer-with-sound-d78wuk.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "trailerVertical": {
+          "mp4": "/uploads/media/the-curiosity-shop-portrait-trailer-with-sound-o0ueoz.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gameplay": {
+          "mp4": "/uploads/media/the-curiosity-shop-clean-gameplay-zdi6cs.mp4",
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gallery": [
+          {
+            "id": "img-8cmxymx",
+            "image": "/uploads/covers/actual-gameplay-still-01-jva4oy.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-h8efw97",
+            "image": "/uploads/covers/actual-gameplay-still-02-ed6zka.webp",
+            "caption": {}
+          }
+        ],
+        "links": [
+          {
+            "id": "link-2wuk4f4",
+            "type": "other",
+            "label": {
+              "ru": "Fresh Batch Games",
+              "en": "Fresh Batch Games",
+              "ko": "Fresh Batch Games"
+            },
+            "url": "https://freshbatchgames.com/?game=the-small-museum"
+          }
+        ],
+        "pressKit": [
+          {
+            "id": "file-okbwj29",
+            "title": {},
+            "file": "/uploads/files/the-curiosity-shop-press-sheet-jan-2027-ea99yd.pdf",
+            "url": ""
+          }
+        ],
+        "awards": [],
+        "reviews": [],
+        "updates": [],
+        "cases": [],
+        "featured": true
+      }
+    ],
+    "gameCases": [
+      {
+        "id": "gcase-i3zss3x",
+        "slug": "",
+        "title": {
+          "ru": "От идеи до первых трёх игр",
+          "en": "From concept to my first three games",
+          "ko": "아이디어에서 첫 세 개의 게임까지"
+        },
+        "summary": {
+          "ru": "Разработка трёх небольших браузерных игр с разной механикой: сюжетная головоломка, атмосферное путешествие и ежедневная логическая игра. Отдельное внимание — тестированию и улучшениям по отзывам игроков.",
+          "en": "Three small browser games with different mechanics: a story-driven puzzle, an atmospheric journey and a daily logic puzzle. The project emphasises playtesting and improvement through player feedback.",
+          "ko": "스토리 퍼즐, 감성 어드벤처, 일일 논리 퍼즐이라는 서로 다른 방식의 소규모 브라우저 게임 세 편을 제작했습니다. 플레이테스트와 플레이어 피드백을 반영한 개선에 중점을 두었습니다."
+        },
+        "skills": {
+          "ru": "Концепция · Геймдизайн · Нарратив · Визуальное направление · UX и тестирование",
+          "en": "Concept · Game design · Narrative · Visual direction · UX and playtesting",
+          "ko": "콘셉트 · 게임 디자인 · 내러티브 · 시각적 방향 · UX 및 플레이테스트"
+        },
+        "date": "2027-01",
+        "cover": null,
+        "game": "",
+        "blocks": [
+          {
+            "id": "block-fn7bide",
+            "type": "text",
+            "heading": {
+              "ru": "Задача",
+              "en": "Challenge",
+              "ko": "과제"
+            },
+            "text": {
+              "ru": "Проверить, насколько разнообразные игровые механики можно реализовать в небольших браузерных проектах, сохранив понятное управление, индивидуальный визуальный стиль и ощущение законченности.",
+              "en": "Explore how varied mechanics can fit small browser games while retaining clear controls, distinct visual identities and a sense of completeness.",
+              "ko": "간단한 브라우저 게임에서도 명확한 조작감, 독자적인 시각적 개성, 완성도를 유지하면서 서로 다른 게임 방식을 구현할 수 있는지 탐구했습니다."
+            }
+          },
+          {
+            "id": "block-7yr51y7",
+            "type": "text",
+            "heading": {
+              "ru": "Концепция",
+              "en": "Concept",
+              "ko": "콘셉트"
+            },
+            "text": {
+              "ru": "Midnight Meadow сочетает зимний мир, 50 маршрутных головоломок и письма лесных семей. Float to Dawn строится вокруг управления бумажным корабликом в дождливом городе. The Curiosity Shop предлагает одну логическую задачу в день в магазине редкостей.",
+              "en": "Midnight Meadow combines a winter world, 50 route puzzles and letters from woodland families. Float to Dawn is about steering a paper boat through a rain-soaked town. The Curiosity Shop offers one daily logic puzzle in a little shop.",
+              "ko": "Midnight Meadow는 겨울 세계, 50개의 경로 퍼즐, 숲속 가족들의 편지를 결합합니다. Float to Dawn은 비에 젖은 마을에서 종이배를 조종하는 게임입니다. The Curiosity Shop은 진귀품 가게에서 하루에 하나의 논리 퍼즐을 제공합니다."
+            }
+          },
+          {
+            "id": "block-b07i9ol",
+            "type": "text",
+            "heading": {
+              "ru": "Процесс",
+              "en": "Process",
+              "ko": "과정"
+            },
+            "text": {
+              "ru": "Я сформулировала концепции, правила и игровые тексты, выбрала визуальное направление, а затем последовательно руководила AI-assisted разработкой. Подготовила обложки, трейлеры и игровые страницы.",
+              "en": "I developed the concepts, rules and game writing, chose the visual direction and guided an AI-assisted iterative development process. I also prepared covers, trailers and game pages.",
+              "ko": "콘셉트와 규칙, 게임 텍스트를 기획하고 시각적 방향을 선택했으며, AI를 활용한 반복 개발 과정을 주도했습니다. 표지와 트레일러, 게임 페이지도 준비했습니다."
+            }
+          },
+          {
+            "id": "block-mhe67vy",
+            "type": "text",
+            "heading": {
+              "ru": "Тестирование",
+              "en": "Playtesting",
+              "ko": "테스트"
+            },
+            "text": {
+              "ru": "Проверяла прохождение и понятность управления на разных устройствах. Доработки включали подсказки, визуальную ясность, управление корабликом на телефоне, оптимизацию загрузки и формулировки ежедневных задач. Учитывала отзывы игроков и знакомых.",
+              "en": "I tested gameplay and controls on different devices. Refinements included hints, visual clarity, mobile boat controls, loading performance and daily puzzle wording. I considered feedback from players and friends.",
+              "ko": "여러 기기에서 게임 진행과 조작을 테스트했습니다. 힌트와 시각적 명확성, 모바일 조작, 로딩 성능, 일일 퍼즐 문구를 개선했습니다. 플레이어와 지인의 의견도 반영했습니다."
+            }
+          },
+          {
+            "id": "block-yxlbwwv",
+            "type": "text",
+            "heading": {
+              "ru": "Результаты",
+              "en": "Results",
+              "ko": "결과"
+            },
+            "text": {
+              "ru": "Все три игры доступны в браузере. Midnight Meadow получила редакционное признание Duomika в категории Storybook 3D Gem. Опыт показал, что обратная связь помогает уточнять механику и сохранять авторскую атмосферу.",
+              "en": "All three games are playable in a browser. Midnight Meadow received the Duomika editorial recognition Storybook 3D Gem. The experience demonstrated how feedback can refine mechanics while preserving the original atmosphere.",
+              "ko": "세 게임 모두 브라우저에서 플레이할 수 있습니다. Midnight Meadow는 Duomika 편집진 선정작인 Storybook 3D Gem으로 소개되었습니다. 피드백이 게임 방식을 개선하면서도 고유한 분위기를 유지하는 데 도움이 됨을 확인했습니다."
+            }
+          },
+          {
+            "id": "block-vew408l",
+            "type": "stats",
+            "heading": {
+              "ru": "Статистика",
+              "en": "Numbers",
+              "ko": "통계"
+            },
+            "items": []
+          },
+          {
+            "id": "block-dg7ih4x",
+            "type": "quotes",
+            "heading": {
+              "ru": "Отзывы",
+              "en": "Feedback",
+              "ko": "피드백"
+            },
+            "items": []
+          }
+        ],
+        "featured": false
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-51h85g0",
+        "title": {
+          "ru": "Игровой нарратив и искусственный интеллект",
+          "en": "Game Narrative and Artificial Intelligence",
+          "ko": "게임 내러티브와 인공지능"
+        },
+        "place": {
+          "ru": "K-MOOC",
+          "en": "K-MOOC",
+          "ko": "K-MOOC"
+        },
+        "period": "2026",
+        "featured": true,
+        "program": {
+          "ru": "Курсы по концептуальному дизайну игр, игровым историям с помощью ИИ и цифровому сторителлингу",
+          "en": "Courses in game concept design, AI-assisted game storytelling and digital storytelling",
+          "ko": "게임 콘셉트 디자인, AI 활용 게임 스토리텔링 및 디지털 스토리텔링 과정"
+        },
+        "skills": {
+          "ru": "Геймдизайн · Нарратив · Генеративный ИИ",
+          "en": "Game design · Narrative · Generative AI",
+          "ko": "게임 디자인 · 내러티브 · 생성형 인공지능"
+        }
+      }
+    ],
     "certificates": {
       "title": {
         "ru": "Избранные сертификаты",
@@ -3822,9 +4267,231 @@
           }
         }
       ],
-      "items": []
+      "items": [
+        {
+          "id": "cert-z8e88xs",
+          "title": {
+            "ru": "Концептуальный дизайн игр",
+            "en": "Game concept design",
+            "ko": "게임컨셉디자인"
+          },
+          "issuer": {
+            "ru": "Университет Кемён",
+            "en": "Keimyung University",
+            "ko": "계명대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/01-en-5rakcb.jpg",
+          "featured": true,
+          "file": "/uploads/certificates/01-en-cwx9ts.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/01-ko-6no9ea.pdf",
+              "image": "/uploads/certificates/01-ko-td8fjo.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-hgxl31a",
+          "title": {
+            "ru": "Понимание цифрового сторителлинга",
+            "en": "Understanding of Digital Storytelling",
+            "ko": "디지털스토리텔링의 이해"
+          },
+          "issuer": {
+            "ru": "Университет Конкук · COSS Immersive Media",
+            "en": "Konkuk University · COSS Immersive Media",
+            "ko": "건국대학교 · 실감미디어 혁신융합대학"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/02-en-hsj84v.jpg",
+          "featured": false,
+          "file": "/uploads/certificates/02-en-ectqjt.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/02-ko-lb3oxb.pdf",
+              "image": "/uploads/certificates/02-ko-mjrie9.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-6vx4c1g",
+          "title": {
+            "ru": "От корейских дорам до вебтунов: Корея в эпоху трансмедийного сторителлинга",
+            "en": "From K-Drama to Webtoons - Korea in the Age of Transmedia Storytelling",
+            "ko": "K-드라마에서 웹툰까지: 트랜스미디어 스토리텔링 시대의 한국"
+          },
+          "issuer": {
+            "ru": "Университет Сонгюнгван",
+            "en": "Sungkyunkwan University",
+            "ko": "성균관대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/03-en-8ser5z.jpg",
+          "featured": false,
+          "file": "/uploads/certificates/03-en-xjl5sm.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/03-ko-1zrfw3.pdf",
+              "image": "/uploads/certificates/03-ko-9r84rj.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-f6xhsew",
+          "title": {
+            "ru": "Создание игровых историй с помощью ИИ",
+            "en": "Game Storytelling with AI",
+            "ko": "AI를 활용한 게임 스토리 창작"
+          },
+          "issuer": {
+            "ru": "Сеульский национальный университет",
+            "en": "Seoul National University",
+            "ko": "서울대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/04-en-2j7w9m.jpg",
+          "featured": true,
+          "file": "/uploads/certificates/04-en-p7qs01.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/04-ko-27ii22.pdf",
+              "image": "/uploads/certificates/04-ko-ma41h7.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-ga9ehg3",
+          "title": {
+            "ru": "Создание дизайнерского контента с помощью генеративного ИИ",
+            "en": "Create design content with generative AI",
+            "ko": "AI 기반의 디자인 콘텐츠 제작"
+          },
+          "issuer": {
+            "ru": "Пусанский цифровой университет",
+            "en": "Busan Digital University",
+            "ko": "부산디지털대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/05-en-4towa9.jpg",
+          "featured": true,
+          "file": "/uploads/certificates/05-en-3pqwrb.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/05-ko-cj0olu.pdf",
+              "image": "/uploads/certificates/05-ko-8wq9ir.jpg"
+            }
+          }
+        },
+        {
+          "id": "cert-fm27iaa",
+          "title": {
+            "ru": "Создание бизнеса на дизайнерских товарах с помощью генеративного ИИ",
+            "en": "Don't play, Let's start a business with design goods! feat.generative AI",
+            "ko": "놀면뭐하니, 디자인 굿즈로 창업해봐!(feat. 생성형AI)"
+          },
+          "issuer": {
+            "ru": "Пусанский цифровой университет",
+            "en": "Busan Digital University",
+            "ko": "부산디지털대학교"
+          },
+          "date": "2026-12",
+          "theme": "theme-game",
+          "image": "/uploads/certificates/06-en-7ew0x0.jpg",
+          "featured": true,
+          "file": "/uploads/certificates/06-en-bkgv3x.pdf",
+          "versions": {
+            "ko": {
+              "file": "/uploads/certificates/06-ko-dnkdfu.pdf",
+              "image": "/uploads/certificates/06-ko-6id20g.jpg"
+            }
+          }
+        }
+      ]
     },
-    "awards": [],
+    "awards": [
+      {
+        "id": "award-l1jnc02",
+        "title": {
+          "ru": "Midnight Meadow — выбор редакции",
+          "en": "Midnight Meadow — Editor’s Pick",
+          "ko": "Midnight Meadow — 편집진 선정작"
+        },
+        "description": {
+          "ru": "Редакционное признание первой игры в подборке Duomika Holiday AI Game Jam. Это не итоговая конкурсная награда.",
+          "en": "Editorial recognition of my first game in the Duomika Holiday AI Game Jam selection, distinct from the final competition awards.",
+          "ko": "Duomika Holiday AI Game Jam에서 첫 게임이 편집진 선정작으로 소개되었습니다. 대회의 최종 수상과는 별개의 성과입니다."
+        },
+        "year": "2026",
+        "featured": true,
+        "organizer": {
+          "ru": "Duomika",
+          "en": "Duomika",
+          "ko": "Duomika"
+        },
+        "place": {
+          "ru": "Editor’s Pick / Storybook 3D Gem",
+          "en": "Editor’s Pick / Storybook 3D Gem",
+          "ko": "Editor’s Pick / Storybook 3D Gem"
+        },
+        "url": "https://duomika.com/play/midnight-meadow-pho2"
+      },
+      {
+        "id": "award-j312kis",
+        "title": {
+          "ru": "Founding Creator №66",
+          "en": "Founding Creator No. 66",
+          "ko": "Founding Creator 66번"
+        },
+        "description": {
+          "ru": "Один из первых авторов платформы. Значок Founding Creator отображается в профиле и на играх; это признание участия, не конкурсная награда.",
+          "en": "One of the platform’s early creators. The Founding Creator badge recognises participation; it is not a competition award.",
+          "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다. 대회 수상과는 구분되는 참여 인정입니다."
+        },
+        "year": "2026",
+        "featured": true,
+        "organizer": {
+          "ru": "Netcade",
+          "en": "Netcade",
+          "ko": "Netcade"
+        },
+        "place": {
+          "ru": "Постоянный статус автора",
+          "en": "Permanent creator badge",
+          "ko": "영구 창작자 배지"
+        }
+      },
+      {
+        "id": "award-z0sh7l3",
+        "title": {
+          "ru": "Founding Member — Studio Pro",
+          "en": "Founding Member — Studio Pro",
+          "ko": "Founding Member — Studio Pro"
+        },
+        "description": {
+          "ru": "Признание раннего активного участия в сообществе Duomika: бесплатный подарок Studio Pro и первое место на Founding Members Wall, не конкурсная победа.",
+          "en": "Recognition of early community participation: a free Studio Pro gift and the first place on the Founding Members Wall, not a contest win.",
+          "ko": "초기 커뮤니티 활동에 대한 인정으로 Studio Pro를 선물받고 Founding Members Wall 첫 자리에 소개되었습니다. 대회 수상과는 별개입니다."
+        },
+        "year": "2027",
+        "featured": true,
+        "organizer": {
+          "ru": "Duomika",
+          "en": "Duomika",
+          "ko": "Duomika"
+        },
+        "place": {
+          "ru": "Founding Members Wall",
+          "en": "Founding Members Wall",
+          "ko": "Founding Members Wall"
+        }
+      }
+    ],
     "publications": {
       "categories": [
         {
@@ -3844,7 +4511,163 @@
           }
         }
       ],
-      "items": []
+      "items": [
+        {
+          "id": "pub-3yi733p",
+          "category": "cat-own",
+          "title": {
+            "ru": "Ежедневные головоломки на Fresh Batch Jam",
+            "en": "Anyone else making a daily puzzle for the Fresh Batch Jam?",
+            "ko": "Fresh Batch Jam의 일일 퍼즐"
+          },
+          "outlet": {
+            "ru": "DEV Community",
+            "en": "DEV Community",
+            "ko": "DEV Community"
+          },
+          "date": "2027-01",
+          "description": {
+            "ru": "Авторский пост о Магазинчике редкостей и знакомстве с другими авторами ежедневных головоломок.",
+            "en": "A post about The Curiosity Shop and connecting with fellow creators of daily puzzles.",
+            "ko": "The Curiosity Shop을 소개하고 다른 일일 퍼즐 창작자들의 작품을 만나기 위한 글입니다."
+          },
+          "cover": null,
+          "links": {
+            "en": "https://dev.to/eva_53/anyone-else-making-a-daily-puzzle-for-the-fresh-batch-jam-4b5d"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Ева Ровенская",
+            "en": "Eva Rovenskaia",
+            "ko": "Eva Rovenskaia"
+          },
+          "language": "EN"
+        },
+        {
+          "id": "pub-652pio7",
+          "category": "cat-own",
+          "title": {
+            "ru": "Первые обновления игр: чему учит обратная связь",
+            "en": "My first game updates taught me to let go of little things",
+            "ko": "첫 게임 업데이트를 통해 배운 점"
+          },
+          "outlet": {
+            "ru": "DEV Community",
+            "en": "DEV Community",
+            "ko": "DEV Community"
+          },
+          "date": "2027-01",
+          "description": {
+            "ru": "Авторская статья о процессе обновления двух игр на основе замечаний игроков.",
+            "en": "A personal devlog about making my first updates to two games in response to player feedback.",
+            "ko": "플레이어의 피드백을 반영해 두 게임을 처음 업데이트한 과정에 대한 개발 일지입니다."
+          },
+          "cover": null,
+          "links": {
+            "en": "https://dev.to/eva_53/my-first-game-updates-taught-me-to-let-go-of-little-things-2mlf"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Ева Ровенская",
+            "en": "Eva Rovenskaia",
+            "ko": "Eva Rovenskaia"
+          },
+          "language": "EN"
+        },
+        {
+          "id": "pub-lx4d1me",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "Обзор Float to Dawn: The Lake в Gigle",
+            "en": "Float to Dawn: The Lake featured by Gigle",
+            "ko": "Gigle의 Float to Dawn: The Lake 소개"
+          },
+          "outlet": {
+            "ru": "Gigle",
+            "en": "Gigle",
+            "ko": "Gigle"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "Корейское игровое СМИ представило игру о бумажном кораблике. Ссылка и подтверждение редакции получены 31 декабря 2026 года.",
+            "en": "The Korean gaming outlet covered the paper boat game. The editor shared the link and confirmation on 31 December 2026.",
+            "ko": "한국 게임 매체에서 종이배 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
+          },
+          "cover": null,
+          "links": {
+            "ko": "https://gigle.kr/news/float-to-dawn-intro"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Gigle",
+            "en": "Gigle",
+            "ko": "Gigle"
+          },
+          "language": "KO"
+        },
+        {
+          "id": "pub-6dt4lu4",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "Обзор Midnight Meadow в Gigle",
+            "en": "Midnight Meadow featured by Gigle",
+            "ko": "Gigle의 Midnight Meadow 소개"
+          },
+          "outlet": {
+            "ru": "Gigle",
+            "en": "Gigle",
+            "ko": "Gigle"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "Корейское игровое СМИ представило игру. Ссылка и подтверждение редакции получены 31 декабря 2026 года.",
+            "en": "The Korean gaming outlet covered the game. The editor shared the link and confirmation on 31 December 2026.",
+            "ko": "한국 게임 매체에서 이 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
+          },
+          "cover": null,
+          "links": {
+            "ko": "https://gigle.kr/news/midnight-meadow-intro"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Gigle",
+            "en": "Gigle",
+            "ko": "Gigle"
+          },
+          "language": "KO"
+        },
+        {
+          "id": "pub-i9ouavc",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "10 впечатляющих браузерных игр независимых авторов: выбор редакции среди 220+ работ",
+            "en": "10 Jaw-Dropping Browser Games Built by Indie Makers in Our 220-Entry AI Game Jam (Why Each Earned Editor's Pick)",
+            "ko": "220여 개 AI 게임 잼 출품작 중 편집진이 선정한 인디 브라우저 게임 10선"
+          },
+          "outlet": {
+            "ru": "Duomika",
+            "en": "Duomika",
+            "ko": "Duomika"
+          },
+          "date": "2027-01",
+          "description": {
+            "ru": "Редакционная подборка описывает Midnight Meadow как 50-уровневую трёхмерную сюжетную головоломку и объясняет, почему игра получила Editor’s Pick.",
+            "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
+            "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
+          },
+          "cover": null,
+          "links": {
+            "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Duomika",
+            "en": "Duomika",
+            "ko": "Duomika"
+          },
+          "language": "EN"
+        }
+      ]
     },
     "downloads": [
       {
