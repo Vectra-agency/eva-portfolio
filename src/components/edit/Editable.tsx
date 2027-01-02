@@ -16,7 +16,7 @@ import { getAt } from "@/lib/content";
 import { isPdf, pdfFirstPage } from "@/lib/pdf";
 import type { L, Locale, Path } from "@/lib/types";
 import { useSite, type EditApi, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
-import { FolderIcon, GripIcon, HomeIcon, SwapIcon } from "@/components/site/Icons";
+import { EyeIcon, EyeOffIcon, FolderIcon, GripIcon, HomeIcon, SwapIcon } from "@/components/site/Icons";
 import { glide, listItems, startSort, targetIndex } from "./sort";
 
 /* ───────────────────────── Text ───────────────────────── */
@@ -480,6 +480,7 @@ export function ItemTools({
   order,
   archive,
   transfer,
+  draft,
 }: {
   listPath: Path;
   index: number;
@@ -492,12 +493,28 @@ export function ItemTools({
   archive?: { featured: boolean; page: string };
   /** A button moves the item to another list: `run` does it, `title` says where. */
   transfer?: { title: string; run: () => void };
+  /** The item's `draft` flag: a button hides it from visitors or shows it again. */
+  draft?: boolean;
 }) {
   const { edit } = useSite();
   if (!edit) return null;
   return (
     <div className="ed-tools" data-list={listPath.join(".")} data-index={index} onClick={(e) => e.stopPropagation()}>
       <DragHandle listPath={listPath} index={index} length={length} order={order} />
+      {draft !== undefined && (
+        <button
+          type="button"
+          className={draft ? "is-on" : ""}
+          title={draft ? "Черновик: посетители его не видят. Нажмите, чтобы показать" : "Скрыть от посетителей (черновик)"}
+          aria-pressed={draft}
+          onClick={() => {
+            edit.update([...listPath, index, "draft"], draft ? undefined : true);
+            edit.notify(draft ? "Снова видно посетителям" : "Черновик: посетители не видят, пока не покажете снова");
+          }}
+        >
+          {draft ? <EyeOffIcon /> : <EyeIcon />}
+        </button>
+      )}
       {archive && (
         <button
           type="button"
@@ -544,6 +561,13 @@ export function AddButton({ label, onClick }: { label: string; onClick: () => vo
       <span aria-hidden>+</span> {label}
     </button>
   );
+}
+
+/** "Черновик" on an item hidden from visitors. */
+export function DraftBadge({ item }: { item: { draft?: boolean } }) {
+  const { edit } = useSite();
+  if (!edit || !item.draft) return null;
+  return <span className="ed-badge ed-badge--draft">черновик · не видно посетителям</span>;
 }
 
 /** Small "⚙ settings" button for things that are not list items. */

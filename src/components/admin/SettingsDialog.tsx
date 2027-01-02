@@ -4,10 +4,18 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { getAt, hasCertificateFile, hasCover, hasDownloadFile } from "@/lib/content";
 import type { CertificateVersion, DownloadVersion, Locale, LocaleFiles, Path, PublicationVersion } from "@/lib/types";
-import { useSite, type FieldSpec, type SettingsSpec } from "@/components/site/SiteContext";
+import { useSite, type FieldSpec, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
 import { CERTIFICATE_ACCEPT, IMAGE_ACCEPT, Img, removeVersion, uploadCertificate } from "@/components/edit/Editable";
 
 const FILE_ACCEPT = ".pdf,.doc,.docx,.zip,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,image/*";
+
+/** A page address as it's typed: latin letters, digits and dashes only. */
+const slugInput = (v: string) =>
+  v
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .slice(0, 64);
 
 type Versions = Partial<Record<Locale, CertificateVersion | DownloadVersion | PublicationVersion>>;
 
@@ -67,7 +75,7 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
             className="field__input"
             value={(value as string) ?? ""}
             placeholder={field.placeholder}
-            onChange={(e) => set(e.target.value)}
+            onChange={(e) => set(field.key === "slug" ? slugInput(e.target.value) : e.target.value)}
           />
           {field.hint && <span className="field__hint">{field.hint}</span>}
         </label>
@@ -100,10 +108,31 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
     case "checkbox":
       return (
         <label className="field field--check">
-          <input type="checkbox" checked={!!value} onChange={(e) => set(e.target.checked)} />
+          {/* An unticked flag goes away instead of staying as `false` (drafts, "featured" keep `false`). */}
+          <input type="checkbox" checked={!!value} onChange={(e) => set(e.target.checked ? true : field.key === "draft" ? undefined : false)} />
           <span>{field.label}</span>
         </label>
       );
+    case "multi": {
+      const chosen = Array.isArray(value) ? (value as string[]) : [];
+      return (
+        <fieldset className="field">
+          <legend className="field__label">{field.label}</legend>
+          {field.options.length === 0 && <span className="field__hint">Пока не из чего выбрать.</span>}
+          {field.options.map((o) => (
+            <label key={o.value} className="field field--check">
+              <input
+                type="checkbox"
+                checked={chosen.includes(o.value)}
+                onChange={(e) => set(e.target.checked ? [...chosen, o.value] : chosen.filter((v) => v !== o.value))}
+              />
+              <span>{o.label}</span>
+            </label>
+          ))}
+          {field.hint && <span className="field__hint">{field.hint}</span>}
+        </fieldset>
+      );
+    }
     case "links": {
       const links = (value as Partial<Record<Locale, string>>) ?? {};
       return (
@@ -237,7 +266,7 @@ function UploadField({
 }: {
   label: string;
   value: string | null;
-  kind: "photo" | "covers" | "certificates" | "files";
+  kind: UploadKind;
   onChange: (v: string | null) => void;
   image?: boolean;
   hint?: string;
@@ -294,7 +323,7 @@ function UploadField({
   );
 }
 
-const ARTICLE_ACCEPT = ".docx,.doc,.pdf,.rtf,.txt";
+const ARTICLE_ACCEPT = ".docx,.doc,.pdf,.rtf,.txt,image/jpeg,image/png,image/webp";
 
 /** One language's file of a publication or a case (the article as DOCX or PDF). */
 function LocaleFileRow({

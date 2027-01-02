@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/server/seo";
 import "@/styles/site.css";
 import "@/styles/minimal.css";
 import "@/styles/studio.css";
+import "@/styles/game.css";
 
 /** /ru/_ is the design chosen in the editor (served at /ru), /ru/studio etc. pin a design. */
 export function generateStaticParams() {

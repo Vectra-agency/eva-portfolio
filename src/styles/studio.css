@@ -1270,6 +1270,23 @@ html[data-design="studio"] .portrait-wrap--edit .portrait-inner {
   }
 }
 
+/* A phone, inner pages: the name, RU / EN / KO and the menu button share one narrow row. The name
+   gets smaller and, if it still doesn't fit, is cut with "…" rather than pushing the buttons out. */
+@media (max-width: 480px) {
+  html[data-design="studio"] .site-header__inner {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+
+  html[data-design="studio"] .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-design="studio"] .studio-in {
     animation: none;

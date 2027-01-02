@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { LANG_COOKIE, LOCALES, LOCALE_LABELS, LOCALE_NAMES, t } from "@/lib/i18n";
 import { sectionOrder, switchDesigns } from "@/lib/content";
-import type { Design, Locale, SectionId, UiKey } from "@/lib/types";
+import { gameOffered } from "@/lib/portfolio";
+import type { Design, Locale, Portfolio, SectionId, UiKey } from "@/lib/types";
 import { T } from "@/components/edit/Editable";
-import { ChevronIcon, CloseIcon, MenuIcon } from "./Icons";
+import { ChevronIcon, CloseIcon, GamepadIcon, MenuIcon, PenIcon } from "./Icons";
 import { useSite } from "./SiteContext";
 import { designSwitchSettings } from "./specs";
 import { isSectionVisible, numberedSections } from "./visibility";
@@ -102,6 +103,71 @@ export function DesignSwitch({ className = "" }: { className?: string }) {
           {t(content.ui[DESIGN_LABEL[d]], locale)}
         </a>
       ))}
+    </div>
+  );
+}
+
+const PORTFOLIO_TABS: { id: Portfolio; label: UiKey; icon: React.ReactNode }[] = [
+  { id: "main", label: "portfolioMain", icon: <PenIcon /> },
+  { id: "game", label: "portfolioGame", icon: <GamepadIcon /> },
+];
+
+/**
+ * "Journalism | Game dev" at the very top of every page: the two portfolios are two tabs, the current
+ * one highlighted. Visitors get it once the game portfolio is switched on in the editor (on its own
+ * pages it is always there, to get back). In the editor it also switches the portfolio being edited.
+ */
+export function PortfolioSwitch() {
+  const { root, content, portfolio, locale, urlDesign, href, edit } = useSite();
+  const offered = gameOffered(root);
+  if (!edit && !offered && portfolio === "main") return null;
+  const hidden = !!root.game?.hidden;
+
+  return (
+    <div className="portfolio-switch">
+      <nav className="portfolio-switch__tabs" aria-label="Portfolio">
+        {PORTFOLIO_TABS.map(({ id, label, icon }) => {
+          const active = id === portfolio;
+          const text = t(content.ui[label], locale);
+          const cls = `portfolio-switch__tab portfolio-switch__tab--${id}${active ? " is-active" : ""}`;
+          return edit ? (
+            <button
+              key={id}
+              type="button"
+              className={cls}
+              aria-pressed={active}
+              onClick={() => !active && edit.goto("home", undefined, id)}
+              title={active ? "Это портфолио сейчас редактируется" : "Перейти к редактированию этого портфолио"}
+            >
+              {icon}
+              {/* The labels are common to both portfolios: edited on the journalism one. */}
+              {portfolio === "main" && active ? <T path={["ui", label]} /> : <span>{text}</span>}
+            </button>
+          ) : (
+            <a key={id} href={href("home", locale, urlDesign, id)} className={cls} aria-current={active ? "page" : undefined}>
+              {icon}
+              <span>{text}</span>
+            </a>
+          );
+        })}
+      </nav>
+      {edit && (
+        <button
+          type="button"
+          className={`portfolio-switch__vis${hidden ? " is-off" : ""}`}
+          onClick={() => {
+            edit.update(portfolio === "game" ? ["hidden"] : ["game", "hidden"], hidden ? undefined : true);
+            edit.notify(
+              hidden
+                ? "После публикации посетители увидят переключатель и игровое портфолио"
+                : "Игровое портфолио скрыто от посетителей: переключателя не будет, страницы открываются только по прямой ссылке",
+            );
+          }}
+          title="Показывать ли игровое портфолио посетителям"
+        >
+          {hidden ? "◌ Игровое портфолио скрыто от посетителей — показать" : "◉ Игровое портфолио видно посетителям — скрыть"}
+        </button>
+      )}
     </div>
   );
 }
@@ -287,6 +353,8 @@ export function Header() {
   const crowded = useCrowded(inner, probe, `${design}|${nav.map((n) => n.label).join("|")}`);
   const homeHref = href("home");
   const sectionHref = (id: string) => (page === "home" ? `#${id}` : `${homeHref}#${id}`);
+  // "home", an archive, or "game" / "case" for the pages of games and cases.
+  const pageKind = page.includes(":") ? page.split(":")[0] : page;
 
   const go = (e: React.MouseEvent, id: string) => {
     setOpen(false);
@@ -299,10 +367,11 @@ export function Header() {
   return (
     <>
       <header
-        className={`site-header site-header--${page}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}${
+        className={`site-header site-header--${pageKind}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}${
           crowded && !minimal ? " is-crowded" : ""
         }`}
       >
+        <PortfolioSwitch />
         <div className="site-header__inner" ref={inner}>
           {edit ? (
             <button type="button" className="brand" onClick={() => edit.goto("home")}>

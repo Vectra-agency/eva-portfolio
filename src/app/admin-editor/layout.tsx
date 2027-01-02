@@ -5,6 +5,7 @@ import { getSiteContent } from "@/lib/server/site-content";
 import "@/styles/site.css";
 import "@/styles/minimal.css";
 import "@/styles/studio.css";
+import "@/styles/game.css";
 import "@/styles/admin.css";
 
 export const metadata: Metadata = {

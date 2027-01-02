@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "@/lib/i18n";
+import { isLive } from "@/lib/content";
 import { EditableImage, T } from "@/components/edit/Editable";
 import { UpdatedNote } from "./Hero";
 import { LivingPortrait } from "./LivingPortrait";
@@ -174,7 +175,7 @@ export function StudioHero() {
   );
 }
 
-/** Two rows of her own images (publication covers, certificates) drifting with the page scroll. */
+/** Two rows of her own images (game pictures, publication covers, certificates) drifting with the page scroll. */
 export function Marquee() {
   const { content, asset } = useSite();
   const ref = useRef<HTMLDivElement>(null);
@@ -184,8 +185,10 @@ export function Marquee() {
   const [near, setNear] = useState(false);
 
   const images = [
-    ...content.publications.items.map((p) => p.cover),
-    ...content.certificates.items.map((c) => c.image),
+    // The game portfolio's own pictures first: covers and screenshots of the games.
+    ...(content.games ?? []).filter(isLive).flatMap((g) => [g.cover, ...g.gallery.map((x) => x.image)]),
+    ...content.publications.items.filter(isLive).map((p) => p.cover),
+    ...content.certificates.items.filter(isLive).map((c) => c.image),
   ].filter((x): x is string => !!x);
 
   useEffect(() => {

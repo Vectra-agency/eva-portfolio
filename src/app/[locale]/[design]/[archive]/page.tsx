@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[design]
   const { locale, archive } = await params;
   if (!isLocale(locale) || !isArchiveSection(archive)) return {};
   const c = await getSiteContent();
-  const title = t(c.ui[`${archive}Title`], locale) || t(c.sections[archive].title, locale);
+  const title = t(c.ui[`${archive}Title`], locale) || t(c.sections[archive]?.title, locale);
   return pageMetadata(c, locale, `/${archive}`, {
     title: `${title} — ${t(c.hero.name, locale)}`,
     description: t(c.ui[`${archive}Intro`], locale) || t(c.meta.description, locale),

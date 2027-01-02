@@ -2,16 +2,20 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { designOf, sitePath, type SitePage } from "@/lib/content";
-import type { Content, Design, Locale, Path } from "@/lib/types";
+import { portfolioView, scopePath } from "@/lib/portfolio";
+import type { Content, Design, Locale, Path, Portfolio } from "@/lib/types";
 
 export type Page = SitePage;
-export type UploadKind = "photo" | "covers" | "certificates" | "files";
+/** `media`: videos (MP4, WebM), which may be large and go up in parts. */
+export type UploadKind = "photo" | "covers" | "certificates" | "files" | "media";
 
 export type FieldSpec =
   | { type: "text"; key: string; label: string; placeholder?: string; hint?: string }
   | { type: "month"; key: string; label: string }
   | { type: "select"; key: string; label: string; options: { value: string; label: string }[] }
   | { type: "checkbox"; key: string; label: string }
+  /** Several values out of a list (the ids of related cases). */
+  | { type: "multi"; key: string; label: string; options: { value: string; label: string }[]; hint?: string }
   /** `pdf`: a certificate, which may also be a PDF (its first page becomes the picture). */
   | { type: "image"; key: string; label: string; kind: UploadKind; pdf?: boolean; hint?: string }
   | { type: "file"; key: string; label: string; hint?: string }
@@ -37,15 +41,21 @@ export interface EditApi {
   listRemove(path: Path, index: number, confirmText?: string): void;
   /** Moves the item at `from` to position `to` (the others keep their order). */
   listMove(path: Path, from: number, to: number): void;
-  upload(file: File, kind: UploadKind): Promise<string>;
+  /** Uploads a file; `onProgress` (0–1) follows a large one that goes up in parts. */
+  upload(file: File, kind: UploadKind, onProgress?: (share: number) => void): Promise<string>;
   openSettings(spec: SettingsSpec): void;
   setLocale(locale: Locale): void;
-  goto(page: Page, hash?: string): void;
+  /** Opens a page of the editor; `portfolio` switches to the other portfolio. */
+  goto(page: Page, hash?: string, portfolio?: Portfolio): void;
   notify(text: string, kind?: "info" | "error"): void;
 }
 
 interface SiteContextValue {
+  /** The content of this page's portfolio (see lib/portfolio.ts). */
   content: Content;
+  /** The whole content, both portfolios. */
+  root: Content;
+  portfolio: Portfolio;
   locale: Locale;
   page: Page;
   /** The design this page is rendered in. */
@@ -55,7 +65,7 @@ interface SiteContextValue {
   edit: EditApi | null;
   /** Resolves an uploaded file path to a URL the browser can load. */
   asset(path: string | null | undefined): string;
-  href(page: Page, locale?: Locale, design?: Design | null): string;
+  href(page: Page, locale?: Locale, design?: Design | null, portfolio?: Portfolio): string;
 }
 
 const Ctx = createContext<SiteContextValue | null>(null);
@@ -68,8 +78,23 @@ export function useSite(): SiteContextValue {
 
 export const pageHref = sitePath;
 
+/** The editor's operations on a page of `portfolio`: paths are relative to its content (scopePath). */
+function scoped(edit: EditApi, portfolio: Portfolio): EditApi {
+  if (portfolio === "main") return edit;
+  const at = (path: Path) => scopePath(path, portfolio);
+  return {
+    ...edit,
+    update: (path, value) => edit.update(at(path), value),
+    setText: (path, value) => edit.setText(at(path), value),
+    listAdd: (path, item, index) => edit.listAdd(at(path), item, index),
+    listRemove: (path, index, confirmText) => edit.listRemove(at(path), index, confirmText),
+    listMove: (path, from, to) => edit.listMove(at(path), from, to),
+  };
+}
+
 export function SiteProvider({
-  content,
+  content: root,
+  portfolio = "main",
   locale,
   page,
   design,
@@ -78,7 +103,9 @@ export function SiteProvider({
   asset,
   children,
 }: {
+  /** The whole content. */
   content: Content;
+  portfolio?: Portfolio;
   locale: Locale;
   page: Page;
   design?: Design;
@@ -87,18 +114,23 @@ export function SiteProvider({
   asset?: (path: string | null | undefined) => string;
   children: ReactNode;
 }) {
+  const content = useMemo(() => portfolioView(root, portfolio), [root, portfolio]);
+  const scopedEdit = useMemo(() => (edit ? scoped(edit, portfolio) : null), [edit, portfolio]);
   const value = useMemo<SiteContextValue>(
     () => ({
       content,
+      root,
+      portfolio,
       locale,
       page,
-      design: design ?? designOf(content),
+      design: design ?? designOf(root),
       urlDesign,
-      edit,
+      edit: scopedEdit,
       asset: asset ?? ((p) => p ?? ""),
-      href: (target, l = locale, d = urlDesign) => sitePath(target, l, d),
+      href: (target, l = locale, d = urlDesign, p = portfolio) =>
+        sitePath(target, l, d, p, p === portfolio ? content : portfolioView(root, p)),
     }),
-    [content, locale, page, design, urlDesign, edit, asset],
+    [content, root, portfolio, locale, page, design, urlDesign, scopedEdit, asset],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

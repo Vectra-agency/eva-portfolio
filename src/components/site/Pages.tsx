@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { t } from "@/lib/i18n";
 import type { ArchiveSection, SectionId } from "@/lib/types";
 import { AddButton, T } from "@/components/edit/Editable";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
-import { Header } from "./Header";
+import { BackLink, PageShell } from "./Chrome";
+import { About, GameList, Games } from "./Games";
+import { GameCaseList, GameCases } from "./GameCases";
 import { Hero } from "./Hero";
-import { ArrowLeftIcon, ArrowUpIcon, DownloadIcon } from "./Icons";
+import { DownloadIcon } from "./Icons";
 import {
   Achievements,
   ArchiveLink,
   Awards,
   CaseList,
   Cases,
+  CertificatesSection,
   Contacts,
   DownloadList,
   Downloads,
@@ -27,74 +29,21 @@ import {
   RecordList,
 } from "./Sections";
 import { useSite } from "./SiteContext";
-import { numberedSections } from "./visibility";
-import { certificateFor, hasCertificateFile, uid } from "@/lib/content";
+import { numberedSections, visibleCertificates } from "./visibility";
+import { certificateFor, hasCertificateFile, isLive, uid } from "@/lib/content";
 import { Marquee, StudioHero } from "./Studio";
 
-/**
- * Fades blocks in as they scroll into view, and ones added later (e.g. after filtering). Nothing is
- * hidden before the script runs, and what is on screen by then stays as it is: the page is readable
- * at once, only blocks further down wait for their turn.
- */
-function useReveal() {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = root.current;
-    if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.remove("reveal-wait");
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    const wait = (n: Element) => {
-      n.classList.add("reveal-wait");
-      io.observe(n);
-    };
-    el.querySelectorAll("[data-reveal]").forEach((n) => {
-      if (n.getBoundingClientRect().top > innerHeight) wait(n);
-    });
-    const mo = new MutationObserver((records) => {
-      for (const r of records)
-        r.addedNodes.forEach((n) => {
-          if (!(n instanceof Element)) return;
-          if (n.matches("[data-reveal]")) wait(n);
-          n.querySelectorAll("[data-reveal]").forEach(wait);
-        });
-    });
-    mo.observe(el, { childList: true, subtree: true });
-    return () => {
-      io.disconnect();
-      mo.disconnect();
-    };
-  }, []);
-  return root;
-}
+type SectionComponent = (p: { number: string }) => React.ReactNode;
 
-function Footer() {
-  const { locale, content } = useSite();
-  return (
-    <footer className="site-footer">
-      <div className="site-footer__inner">
-        <T path={["footer", "text"]} as="p" className="site-footer__text" />
-        <a href="#top" className="site-footer__top">
-          {t(content.ui.toTop, locale)} <ArrowUpIcon />
-        </a>
-      </div>
-    </footer>
-  );
-}
-
-const SECTION_COMPONENTS: Record<SectionId, (p: { number: string }) => React.ReactNode> = {
+/** The sections of each portfolio's home page; "cases" of the game one are pages of their own. */
+const SECTION_COMPONENTS: Record<SectionId, SectionComponent> = {
+  about: About,
   experience: Experience,
+  games: Games,
   publications: Publications,
   cases: Cases,
   education: Education,
+  certificates: CertificatesSection,
   achievements: Achievements,
   awards: Awards,
   recommendations: Recommendations,
@@ -103,55 +52,36 @@ const SECTION_COMPONENTS: Record<SectionId, (p: { number: string }) => React.Rea
 };
 
 export function HomePage() {
-  const { content, locale, design, edit } = useSite();
-  const root = useReveal();
+  const { content, locale, design } = useSite();
+  const game = content.portfolio === "game";
 
   // In the order set in the editor. Numbers follow the wireframe (01 is the hero) and skip
   // sections hidden from visitors.
   const numbered = numberedSections(content, locale);
 
   return (
-    <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
-      <Header />
-      <main className="page page--home" key={locale}>
-        {design === "studio" ? (
-          <>
-            <StudioHero />
-            <Marquee />
-          </>
-        ) : (
-          <Hero />
-        )}
-        {numbered.map(({ id, number }) => {
-          const C = SECTION_COMPONENTS[id];
-          return <C key={id} number={number} />;
-        })}
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-/** "Back to home" at the top of an archive page: to the section it came from. */
-function BackLink({ section }: { section: SectionId }) {
-  const { content, locale, edit, href } = useSite();
-  return edit ? (
-    <button type="button" className="back-link" onClick={() => edit.goto("home", section)}>
-      <ArrowLeftIcon /> <T path={["ui", "backHome"]} />
-    </button>
-  ) : (
-    <a href={`${href("home")}#${section}`} className="back-link">
-      <ArrowLeftIcon /> {t(content.ui.backHome, locale)}
-    </a>
+    <PageShell main="page--home">
+      {design === "studio" ? (
+        <>
+          <StudioHero />
+          <Marquee />
+        </>
+      ) : (
+        <Hero />
+      )}
+      {numbered.map(({ id, number }) => {
+        const C = game && id === "cases" ? GameCases : SECTION_COMPONENTS[id];
+        return <C key={id} number={number} />;
+      })}
+    </PageShell>
   );
 }
 
 export function CertificatesPage() {
   const { content, locale, edit } = useSite();
-  const root = useReveal();
   const zip = useZipDownload();
   const { themes, items } = content.certificates;
-  const hasFile = (x: { cert: (typeof items)[number] }) => hasCertificateFile(certificateFor(x.cert, locale));
+  const hasFile = (x: { cert: (typeof items)[number] }) => isLive(x.cert) && hasCertificateFile(certificateFor(x.cert, locale));
   const indexed = items.map((cert, index) => ({ cert, index })).filter((x) => edit || hasFile(x));
   const known = new Set(themes.map((th) => th.id));
   const orphans = indexed.filter((x) => !known.has(x.cert.theme));
@@ -178,11 +108,9 @@ export function CertificatesPage() {
   };
 
   return (
-    <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
-      <Header />
-      <main className="page page--archive" key={locale}>
+    <PageShell main="page--archive">
         <div className="archive-head">
-          <BackLink section="education" />
+          <BackLink hash={content.portfolio === "game" ? "certificates" : "education"} />
           <T path={["ui", "archiveTitle"]} as="h1" className="archive-head__title" />
           <T path={["ui", "archiveIntro"]} as="p" className="archive-head__intro" multiline />
           <div className="archive-head__bar">
@@ -262,17 +190,16 @@ export function CertificatesPage() {
           label="Тема"
           onClick={() => edit?.listAdd(["certificates", "themes"], { id: uid("theme"), label: {} })}
         />
-      </main>
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
 
 /** The list on a section's own page: every item, including the ones taken off the home page. */
-const ARCHIVE_LISTS: Record<ArchiveSection, () => React.ReactNode> = {
+const ARCHIVE_LISTS: Record<ArchiveSection, (p: { game: boolean }) => React.ReactNode> = {
   experience: () => <ExperienceList all />,
+  games: () => <GameList all />,
   publications: () => <PublicationList all />,
-  cases: () => <CaseList all />,
+  cases: ({ game }) => (game ? <GameCaseList all /> : <CaseList all />),
   education: () => <EducationArchive />,
   achievements: () => <RecordList section="achievements" all />,
   awards: () => <RecordList section="awards" all />,
@@ -282,6 +209,7 @@ const ARCHIVE_LISTS: Record<ArchiveSection, () => React.ReactNode> = {
 /** Shown in the editor while the page has no heading yet. */
 const ARCHIVE_TITLES: Record<ArchiveSection, string> = {
   experience: "Весь опыт работы",
+  games: "Все игры",
   publications: "Все публикации",
   cases: "Все кейсы",
   education: "Всё образование",
@@ -292,7 +220,7 @@ const ARCHIVE_TITLES: Record<ArchiveSection, string> = {
 
 function EducationArchive() {
   const { content, locale, edit } = useSite();
-  const certs = content.certificates.items.some((x) => hasCertificateFile(certificateFor(x, locale)));
+  const certs = visibleCertificates(content, locale).length > 0;
   return (
     <>
       <EducationList all />
@@ -304,18 +232,15 @@ function EducationArchive() {
 /** A section's own page (/ru/experience…): all its items, the home page shows the featured ones. */
 export function ArchivePage({ section }: { section: ArchiveSection }) {
   const { content, locale, edit } = useSite();
-  const root = useReveal();
   const List = ARCHIVE_LISTS[section];
   // Until the page has a heading of its own, visitors see the section's.
   const title =
     edit || t(content.ui[`${section}Title`], locale) ? ["ui", `${section}Title`] : ["sections", section, "title"];
 
   return (
-    <div ref={root} className={`site${edit ? " is-editing" : ""}`} id="top">
-      <Header />
-      <main className={`page page--archive page--${section}`} key={locale}>
+    <PageShell main={`page--archive page--${section}`}>
         <div className="archive-head">
-          <BackLink section={section} />
+          <BackLink hash={section} />
           <T path={title} as="h1" className="archive-head__title" placeholder={ARCHIVE_TITLES[section]} />
           <T
             path={["ui", `${section}Intro`]}
@@ -326,10 +251,11 @@ export function ArchivePage({ section }: { section: ArchiveSection }) {
           />
         </div>
         <div className={`archive-list archive-list--${section}`}>
-          <List />
+          <List game={content.portfolio === "game"} />
         </div>
-      </main>
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
+
+export { GamePage } from "./Games";
+export { GameCasePage } from "./GameCases";

@@ -1,7 +1,17 @@
 import "server-only";
 import { z } from "zod";
 import { collectUploads, thisMonth, uid } from "@/lib/content";
-import { CONTACT_TYPES, DESIGNS, LOCALES, SECTION_IDS, UI_KEYS, type Content } from "@/lib/types";
+import {
+  CONTACT_TYPES,
+  DESIGNS,
+  GAME_LINK_TYPES,
+  GAME_SECTION_IDS,
+  GAME_STATUSES,
+  LOCALES,
+  SECTION_IDS,
+  UI_KEYS,
+  type Content,
+} from "@/lib/types";
 
 /*
  * Edits of content.json made by AI assistants (through the MCP server): a small set of
@@ -35,19 +45,68 @@ const publicationVersion = z.strictObject({ cover: fileRef });
 const localeFiles = keyed(LOCALES, fileRef.unwrap().optional()).optional();
 /** false: the item is only on its section's own page, not on the home page. */
 const featured = z.boolean().optional();
+/** true: a draft, hidden from visitors. */
+const draft = z.boolean().optional();
+const attachment = z.strictObject({ id, title: L, file: fileRef, url });
+const galleryImage = z.strictObject({ id, image: fileRef, caption: L });
+const video = z.strictObject({ mp4: fileRef, webm: fileRef, poster: fileRef, url });
+const slug = z.string().regex(/^[a-z0-9-]{0,64}$/, "a slug is latin lowercase letters, digits and '-' (or empty)");
 /** An achievement or an award. */
-const record = z.strictObject({ id, title: L, description: L, year: z.string(), featured });
+const record = z.strictObject({
+  id,
+  title: L,
+  description: L,
+  year: z.string(),
+  organizer: L.optional(),
+  place: L.optional(),
+  file: fileRef.optional(),
+  photos: z.array(galleryImage).optional(),
+  url: url.optional(),
+  featured,
+  draft,
+});
+const sectionMeta = z.strictObject({ title: L, nav: L, hidden: z.boolean().optional() });
+const caseStudy = z.strictObject({
+  id,
+  title: L,
+  outlet: L,
+  date,
+  summary: L,
+  skills: L.optional(),
+  task: L,
+  research: L,
+  sources: L,
+  contribution: L,
+  result: L,
+  cover: fileRef,
+  versions: versions(publicationVersion),
+  links: keyed(LOCALES, url.optional()),
+  files: localeFiles,
+  featured,
+  draft,
+});
+const recommendation = z.strictObject({ id, title: L, description: L, file: fileRef, url, draft });
 
-const ContentSchema = z.strictObject({
-  design: z.enum(DESIGNS).optional(),
-  designSwitch: keyed(DESIGNS, z.boolean().optional()).optional(),
-  studio: z.strictObject({ portrait: z.enum(["avatar", "photo"]).optional() }).optional(),
+/** What both portfolios have, each its own. */
+const portfolioParts = {
   meta: z.strictObject({ title: L, description: L }),
   updated: date.optional(),
   hero: z.strictObject({ eyebrow: L, name: L, title: L, tags: L, greeting: L.optional(), photo: fileRef }),
-  sections: keyed(SECTION_IDS, z.strictObject({ title: L, nav: L, hidden: z.boolean().optional() })),
-  sectionOrder: z.array(z.enum(SECTION_IDS)).optional(),
-  experience: z.array(z.strictObject({ id, org: L, role: L, period: L, description: L, featured })),
+  experience: z.array(
+    z.strictObject({
+      id,
+      org: L,
+      role: L,
+      period: L,
+      description: L,
+      results: L.optional(),
+      logo: fileRef.optional(),
+      url: url.optional(),
+      files: z.array(attachment).optional(),
+      featured,
+      draft,
+    }),
+  ),
   publications: z.strictObject({
     categories: z.array(category),
     items: z.array(
@@ -56,6 +115,8 @@ const ContentSchema = z.strictObject({
         category: z.string(),
         title: L,
         outlet: L,
+        author: L.optional(),
+        language: z.string().max(60).optional(),
         date,
         description: L,
         cover: fileRef,
@@ -63,30 +124,24 @@ const ContentSchema = z.strictObject({
         links: keyed(LOCALES, url.optional()),
         files: localeFiles,
         featured,
+        draft,
       }),
     ),
   }),
-  cases: z.array(
+  education: z.array(
     z.strictObject({
       id,
       title: L,
-      outlet: L,
-      date,
-      summary: L,
+      place: L,
+      period: z.string(),
+      program: L.optional(),
       skills: L.optional(),
-      task: L,
-      research: L,
-      sources: L,
-      contribution: L,
-      result: L,
-      cover: fileRef,
-      versions: versions(publicationVersion),
-      links: keyed(LOCALES, url.optional()),
-      files: localeFiles,
+      url: url.optional(),
+      file: fileRef.optional(),
       featured,
+      draft,
     }),
   ),
-  education: z.array(z.strictObject({ id, title: L, place: L, period: z.string(), featured })),
   certificates: z.strictObject({
     title: L,
     archiveLink: L,
@@ -101,14 +156,14 @@ const ContentSchema = z.strictObject({
         image: fileRef,
         file: fileRef.optional(),
         versions: versions(certificateVersion),
+        url: url.optional(),
         featured: z.boolean(),
+        draft,
       }),
     ),
   }),
-  achievements: z.array(record),
   awards: z.array(record),
-  recommendations: z.array(z.strictObject({ id, title: L, description: L, file: fileRef, url })),
-  contacts: z.array(z.strictObject({ id, type: z.enum(CONTACT_TYPES), label: L, value: z.string() })),
+  contacts: z.array(z.strictObject({ id, type: z.enum(CONTACT_TYPES), label: L, value: z.string(), draft })),
   downloads: z.array(
     z.strictObject({
       id,
@@ -119,10 +174,92 @@ const ContentSchema = z.strictObject({
       url,
       versions: versions(downloadVersion),
       featured,
+      draft,
     }),
   ),
   footer: z.strictObject({ text: L }),
+};
+
+const game = z.strictObject({
+  id,
+  slug,
+  title: L,
+  summary: L,
+  description: L,
+  role: L,
+  genre: L,
+  mechanics: L,
+  platforms: L,
+  released: date,
+  status: z.enum(GAME_STATUSES),
+  cover: fileRef,
+  poster: fileRef,
+  trailer: video,
+  trailerVertical: video,
+  gameplay: video,
+  gallery: z.array(galleryImage),
+  links: z.array(z.strictObject({ id, type: z.enum(GAME_LINK_TYPES), label: L, url })),
+  pressKit: z.array(attachment),
+  awards: z.array(z.strictObject({ id, title: L, year: z.string(), url })),
+  reviews: z.array(z.strictObject({ id, text: L, author: L, source: L, url })),
+  updates: z.array(z.strictObject({ id, date, title: L, text: L })),
+  cases: z.array(z.string()),
+  featured,
+  draft,
+});
+
+const block = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) =>
+  z.strictObject({ id, heading: L, type: z.literal(type), ...shape });
+const caseBlock = z.discriminatedUnion("type", [
+  block("text", { text: L }),
+  block("images", { images: z.array(galleryImage) }),
+  block("video", { video, caption: L }),
+  block("table", { rows: z.array(z.strictObject({ id, cells: z.array(L) })) }),
+  block("stats", { items: z.array(z.strictObject({ id, value: z.string().max(40), label: L })) }),
+  block("links", { items: z.array(z.strictObject({ id, label: L, url })) }),
+  block("files", { files: z.array(attachment) }),
+  block("quotes", { items: z.array(z.strictObject({ id, text: L, author: L, source: L })) }),
+]);
+const gameCase = z.strictObject({
+  id,
+  slug,
+  title: L,
+  summary: L,
+  skills: L,
+  date,
+  cover: fileRef,
+  game: z.string(),
+  blocks: z.array(caseBlock),
+  featured,
+  draft,
+});
+
+const GameSchema = z.strictObject({
+  hidden: z.boolean().optional(),
+  ...portfolioParts,
+  sections: keyed(GAME_SECTION_IDS, sectionMeta.optional()),
+  sectionOrder: z.array(z.enum(GAME_SECTION_IDS)).optional(),
+  about: z.strictObject({ bio: L, skills: L, tools: L }).optional(),
+  games: z.array(game).optional(),
+  gameCases: z.array(gameCase).optional(),
+  cases: z.array(caseStudy).optional(),
+  achievements: z.array(record).optional(),
+  recommendations: z.array(recommendation).optional(),
+  ui: keyed(UI_KEYS, L.optional()).optional(),
+});
+
+const ContentSchema = z.strictObject({
+  design: z.enum(DESIGNS).optional(),
+  designSwitch: keyed(DESIGNS, z.boolean().optional()).optional(),
+  studio: z.strictObject({ portrait: z.enum(["avatar", "photo"]).optional() }).optional(),
+  ...portfolioParts,
+  sections: keyed(SECTION_IDS, sectionMeta),
+  sectionOrder: z.array(z.enum(SECTION_IDS)).optional(),
+  cases: z.array(caseStudy),
+  achievements: z.array(record),
+  recommendations: z.array(recommendation),
   ui: keyed(UI_KEYS, L),
+  game: GameSchema.optional(),
 });
 
 export const CONTENT_KEYS = Object.keys(ContentSchema.shape) as (keyof Content)[];
@@ -144,8 +281,12 @@ export class EditError extends Error {}
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** New list items start from the same blanks the visual editor uses. */
-const NEW_ITEM: Record<string, (c: Content) => Obj> = {
+/** What a portfolio's new list items get their defaults from (its categories, themes). */
+type Defaults = Pick<Content, "publications" | "certificates">;
+const noVideo = () => ({ mp4: null, webm: null, poster: null, url: "" });
+
+/** New list items start from the same blanks the visual editor uses; of either portfolio. */
+const BLANKS: Record<string, (c: Defaults) => Obj> = {
   experience: () => ({ id: uid("exp"), org: {}, role: {}, period: {}, description: {} }),
   "publications.categories": () => ({ id: uid("cat"), label: {} }),
   "publications.items": (c) => ({
@@ -189,7 +330,43 @@ const NEW_ITEM: Record<string, (c: Content) => Obj> = {
   recommendations: () => ({ id: uid("rec"), title: {}, description: {}, file: null, url: "" }),
   contacts: () => ({ id: uid("contact"), type: "website", label: {}, value: "" }),
   downloads: () => ({ id: uid("dl"), title: {}, format: "PDF", kind: "file", file: null, url: "" }),
+  games: () => ({
+    id: uid("game"),
+    slug: "",
+    title: {},
+    summary: {},
+    description: {},
+    role: {},
+    genre: {},
+    mechanics: {},
+    platforms: {},
+    released: thisMonth(),
+    status: "development",
+    cover: null,
+    poster: null,
+    trailer: noVideo(),
+    trailerVertical: noVideo(),
+    gameplay: noVideo(),
+    gallery: [],
+    links: [],
+    pressKit: [],
+    awards: [],
+    reviews: [],
+    updates: [],
+    cases: [],
+  }),
+  gameCases: () => ({ id: uid("gcase"), slug: "", title: {}, summary: {}, skills: {}, date: thisMonth(), cover: null, game: "", blocks: [] }),
 };
+
+/** The blank for a list at `segs` ("experience", "game.games"…), or nothing for lists without one. */
+function blankFor(root: Content, segs: string[]): Obj {
+  const game = segs[0] === "game";
+  const key = (game ? segs.slice(1) : segs).join(".");
+  const blank = BLANKS[key];
+  if (!blank) return {};
+  const defaults = game && root.game ? root.game : root;
+  return blank(defaults);
+}
 
 /** "experience.exp-1.role", "experience[0].role" or "experience/0/role" → segments. */
 function parsePath(path: string): string[] {
@@ -291,7 +468,7 @@ function applyOne(root: Obj, o: Operation) {
       if (!Array.isArray(list)) throw new EditError(`"${o.path}" is not a list`);
       const value = needValue();
       if (!isObj(value)) throw new EditError(`"insert" needs the new item (an object) as value`);
-      const blank = NEW_ITEM[segs.join(".")]?.(root as unknown as Content) ?? {};
+      const blank = blankFor(root as unknown as Content, segs);
       const at = o.index === undefined ? list.length : Math.max(0, Math.min(o.index, list.length));
       list.splice(at, 0, merge(blank, value));
       return;
@@ -360,7 +537,10 @@ function validate(next: Obj, before: Content): string[] {
 
   const order = c.sectionOrder ?? [];
   if (new Set(order).size !== order.length) problems.push("sectionOrder: a section is listed twice");
+  const gameOrder = c.game?.sectionOrder ?? [];
+  if (new Set(gameOrder).size !== gameOrder.length) problems.push("game.sectionOrder: a section is listed twice");
 
+  const g = c.game;
   const lists: [string, { id: string }[]][] = [
     ["experience", c.experience],
     ["publications.categories", c.publications.categories],
@@ -374,12 +554,39 @@ function validate(next: Obj, before: Content): string[] {
     ["recommendations", c.recommendations],
     ["contacts", c.contacts],
     ["downloads", c.downloads],
+    ...(g
+      ? ([
+          ["game.experience", g.experience],
+          ["game.publications.categories", g.publications.categories],
+          ["game.publications.items", g.publications.items],
+          ["game.education", g.education],
+          ["game.certificates.themes", g.certificates.themes],
+          ["game.certificates.items", g.certificates.items],
+          ["game.awards", g.awards],
+          ["game.contacts", g.contacts],
+          ["game.downloads", g.downloads],
+          ["game.games", g.games ?? []],
+          ["game.gameCases", g.gameCases ?? []],
+        ] as [string, { id: string }[]][])
+      : []),
   ];
   for (const [name, list] of lists) {
     const seen = new Set<string>();
     for (const { id } of list) {
       if (seen.has(id)) problems.push(`${name}: the id "${id}" is used twice`);
       seen.add(id);
+    }
+  }
+  // Pages of games and cases: their addresses must differ.
+  for (const [name, list] of [
+    ["game.games", g?.games ?? []],
+    ["game.gameCases", g?.gameCases ?? []],
+  ] as const) {
+    const seen = new Set<string>();
+    for (const x of list) {
+      const s = x.slug || x.id;
+      if (seen.has(s)) problems.push(`${name}.${x.id}.slug: "${s}" is already the address of another page`);
+      seen.add(s);
     }
   }
 
@@ -394,6 +601,18 @@ function validate(next: Obj, before: Content): string[] {
   };
   refs("publications.items", c.publications.items, "category", c.publications.categories, "publications.categories ids");
   refs("certificates.items", c.certificates.items, "theme", c.certificates.themes, "certificates.themes ids");
+  if (g) {
+    refs("game.publications.items", g.publications.items, "category", g.publications.categories, "game.publications.categories ids");
+    refs("game.certificates.items", g.certificates.items, "theme", g.certificates.themes, "game.certificates.themes ids");
+    const gameIds = new Set((g.games ?? []).map((x) => x.id));
+    const caseIds = new Set((g.gameCases ?? []).map((x) => x.id));
+    for (const x of g.gameCases ?? []) {
+      if (x.game && !gameIds.has(x.game)) problems.push(`game.gameCases.${x.id}.game: "${x.game}" is not a game id (or "")`);
+    }
+    for (const x of g.games ?? []) {
+      for (const id of x.cases) if (!caseIds.has(id)) problems.push(`game.games.${x.id}.cases: "${id}" is not a game case id`);
+    }
+  }
 
   const uploaded = collectUploads(before);
   for (const file of collectUploads(c)) {

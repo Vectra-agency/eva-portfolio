@@ -1,19 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LANG_COOKIE, detectLocale, isLocale } from "@/lib/i18n";
-import { DEFAULT_DESIGN_SEGMENT, SITE_PAGES, isDesign } from "@/lib/content";
+import { DEFAULT_DESIGN_SEGMENT, GAME_PAGES, GAME_SEGMENT, SITE_PAGES, isDesign } from "@/lib/content";
 
 /**
  * - "/", "/certificates", "/studio", "/studio/certificates" → the visitor's language: /ko, /ru or /en (+ the rest).
  *   The same for the other pages of SITE_PAGES (/achievements, /publications…).
  * - "/ru", "/ru/certificates" → served by /ru/_ (the design chosen in the editor), the address stays the same.
  * - "/ru/_…" is the internal address of the above, so it redirects back to the public one.
+ * - The game portfolio is the same under /gamedev: "/ru/gamedev", "/ru/studio/gamedev/games",
+ *   "/ru/gamedev/games/{slug}", "/ru/gamedev/cases/{slug}"; "/gamedev" picks the language.
  * - anything else that looks like a page → the 404 page.
  */
 export function proxy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
   const url = req.nextUrl.clone();
-  const isPage = (rest: string[]) =>
-    rest.length === 0 || (rest.length === 1 && rest[0] !== "home" && (SITE_PAGES as readonly string[]).includes(rest[0]));
+  const onePage = (rest: string[], pages: readonly string[]) =>
+    rest.length === 0 || (rest.length === 1 && rest[0] !== "home" && pages.includes(rest[0]));
+  const isGamePage = (rest: string[]) =>
+    onePage(rest, GAME_PAGES) || (rest.length === 2 && (rest[0] === "games" || rest[0] === "cases") && /^[\w-]{1,80}$/.test(rest[1]));
+  const isPage = (rest: string[]) => onePage(rest, SITE_PAGES) || (rest[0] === GAME_SEGMENT && isGamePage(rest.slice(1)));
 
   if (isLocale(parts[0])) {
     const [locale, ...rest] = parts;

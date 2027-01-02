@@ -3411,6 +3411,207 @@
       "ru": "Студия",
       "en": "Studio",
       "ko": "스튜디오"
+    },
+    "portfolioMain": {
+      "ru": "Журналистика",
+      "en": "Journalism",
+      "ko": "저널리즘"
+    },
+    "portfolioGame": {
+      "ru": "Геймдев",
+      "en": "Game Dev",
+      "ko": "게임 개발"
+    },
+    "aboutSkills": {
+      "ru": "Навыки",
+      "en": "Skills",
+      "ko": "기술"
+    },
+    "aboutTools": {
+      "ru": "Инструменты",
+      "en": "Tools",
+      "ko": "도구"
+    },
+    "gamesLink": {
+      "ru": "Все игры",
+      "en": "All games",
+      "ko": "전체 게임 보기"
+    },
+    "gamesTitle": {
+      "ru": "Все игры",
+      "en": "All Games",
+      "ko": "전체 게임"
+    },
+    "gamesIntro": {},
+    "gameMore": {
+      "ru": "Подробнее об игре",
+      "en": "About the game",
+      "ko": "게임 자세히 보기"
+    },
+    "gameRole": {
+      "ru": "Моя роль",
+      "en": "My role",
+      "ko": "나의 역할"
+    },
+    "gameGenre": {
+      "ru": "Жанр",
+      "en": "Genre",
+      "ko": "장르"
+    },
+    "gameMechanics": {
+      "ru": "Механики",
+      "en": "Mechanics",
+      "ko": "메커닉"
+    },
+    "gamePlatforms": {
+      "ru": "Платформы",
+      "en": "Platforms",
+      "ko": "플랫폼"
+    },
+    "gameReleased": {
+      "ru": "Дата выпуска",
+      "en": "Release date",
+      "ko": "출시일"
+    },
+    "gameStatus": {
+      "ru": "Статус",
+      "en": "Status",
+      "ko": "상태"
+    },
+    "statusReleased": {
+      "ru": "Вышла",
+      "en": "Released",
+      "ko": "출시"
+    },
+    "statusEarlyAccess": {
+      "ru": "Ранний доступ",
+      "en": "Early access",
+      "ko": "얼리 액세스"
+    },
+    "statusDevelopment": {
+      "ru": "В разработке",
+      "en": "In development",
+      "ko": "개발 중"
+    },
+    "statusPrototype": {
+      "ru": "Прототип",
+      "en": "Prototype",
+      "ko": "프로토타입"
+    },
+    "statusConcept": {
+      "ru": "Концепт",
+      "en": "Concept",
+      "ko": "콘셉트"
+    },
+    "gameTrailer": {
+      "ru": "Трейлеры",
+      "en": "Trailers",
+      "ko": "트레일러"
+    },
+    "gameTrailerVertical": {
+      "ru": "Вертикальная версия для телефона · 9:16",
+      "en": "Vertical version for phones · 9:16",
+      "ko": "모바일용 세로 버전 · 9:16"
+    },
+    "gameGameplay": {
+      "ru": "Геймплей",
+      "en": "Gameplay",
+      "ko": "게임플레이"
+    },
+    "gameGallery": {
+      "ru": "Скриншоты и промо",
+      "en": "Screenshots & promo",
+      "ko": "스크린샷 및 홍보 자료"
+    },
+    "gamePlay": {
+      "ru": "Играть",
+      "en": "Play",
+      "ko": "플레이"
+    },
+    "gamePressKit": {
+      "ru": "Пресс-кит",
+      "en": "Press kit",
+      "ko": "프레스 킷"
+    },
+    "gameAwards": {
+      "ru": "Награды",
+      "en": "Awards",
+      "ko": "수상"
+    },
+    "gameReviews": {
+      "ru": "Отзывы",
+      "en": "Reviews",
+      "ko": "리뷰"
+    },
+    "gameUpdates": {
+      "ru": "Обновления",
+      "en": "Updates",
+      "ko": "업데이트"
+    },
+    "gameCases": {
+      "ru": "Кейсы об игре",
+      "en": "Case studies",
+      "ko": "관련 사례"
+    },
+    "backToGames": {
+      "ru": "К играм",
+      "en": "Back to games",
+      "ko": "게임 목록으로"
+    },
+    "backToCases": {
+      "ru": "К кейсам",
+      "en": "Back to case studies",
+      "ko": "사례 목록으로"
+    },
+    "caseOpen": {
+      "ru": "Открыть кейс",
+      "en": "Read the case",
+      "ko": "사례 보기"
+    },
+    "caseGame": {
+      "ru": "Игра",
+      "en": "Game",
+      "ko": "게임"
+    },
+    "results": {
+      "ru": "Результаты",
+      "en": "Results",
+      "ko": "성과"
+    },
+    "documents": {
+      "ru": "Документ",
+      "en": "Document",
+      "ko": "문서"
+    },
+    "verify": {
+      "ru": "Проверить подлинность",
+      "en": "Verify",
+      "ko": "진위 확인"
+    },
+    "officialPage": {
+      "ru": "Официальная страница",
+      "en": "Official page",
+      "ko": "공식 페이지"
+    },
+    "program": {
+      "ru": "Программа",
+      "en": "Program",
+      "ko": "프로그램"
+    },
+    "skillsGained": {
+      "ru": "Полученные навыки",
+      "en": "Skills gained",
+      "ko": "습득 기술"
+    },
+    "author": {
+      "ru": "Автор:",
+      "en": "By",
+      "ko": "저자:"
+    },
+    "watchVideo": {
+      "ru": "Смотреть видео",
+      "en": "Watch video",
+      "ko": "영상 보기"
     }
   },
   "sectionOrder": [
@@ -3423,5 +3624,277 @@
     "achievements",
     "contacts",
     "downloads"
-  ]
+  ],
+  "game": {
+    "hidden": true,
+    "meta": {
+      "title": {
+        "ru": "Ева Ровенская — игровое портфолио",
+        "en": "Eva Rovenskaia — Game Portfolio",
+        "ko": "Eva Rovenskaia — 게임 포트폴리오"
+      },
+      "description": {
+        "ru": "Игровое портфолио Евы Ровенской: игровые проекты, кейсы, опыт и контакты.",
+        "en": "Game portfolio of Eva Rovenskaia: game projects, case studies, experience and contacts.",
+        "ko": "Eva Rovenskaia 게임 포트폴리오: 게임 프로젝트, 사례, 경력, 연락처."
+      }
+    },
+    "updated": "2027-01",
+    "hero": {
+      "eyebrow": {
+        "ru": "Игровое портфолио",
+        "en": "Game Portfolio",
+        "ko": "게임 포트폴리오"
+      },
+      "name": {
+        "ru": "Ева Ровенская",
+        "en": "Eva Rovenskaia",
+        "ko": "Eva Rovenskaia"
+      },
+      "title": {},
+      "tags": {},
+      "greeting": {
+        "ru": "Привет, я Ева",
+        "en": "Hi, I’m Eva",
+        "ko": "안녕하세요, 에바입니다"
+      },
+      "photo": "/uploads/photo/11d536a7-edd6-43f7-8771-bc2595b84299-revjc3.webp"
+    },
+    "about": {
+      "bio": {},
+      "skills": {},
+      "tools": {}
+    },
+    "sections": {
+      "about": {
+        "title": {
+          "ru": "Обо мне",
+          "en": "About Me",
+          "ko": "소개"
+        },
+        "nav": {
+          "ru": "Обо мне",
+          "en": "About",
+          "ko": "소개"
+        },
+        "hidden": false
+      },
+      "experience": {
+        "title": {
+          "ru": "Профессиональный опыт",
+          "en": "Professional Experience",
+          "ko": "경력"
+        },
+        "nav": {
+          "ru": "Опыт",
+          "en": "Experience",
+          "ko": "경력"
+        },
+        "hidden": false
+      },
+      "games": {
+        "title": {
+          "ru": "Игровые проекты",
+          "en": "Game Projects",
+          "ko": "게임 프로젝트"
+        },
+        "nav": {
+          "ru": "Игры",
+          "en": "Games",
+          "ko": "게임"
+        },
+        "hidden": false
+      },
+      "cases": {
+        "title": {
+          "ru": "Кейсы",
+          "en": "Case Studies",
+          "ko": "프로젝트 사례"
+        },
+        "nav": {
+          "ru": "Кейсы",
+          "en": "Cases",
+          "ko": "사례"
+        },
+        "hidden": false
+      },
+      "education": {
+        "title": {
+          "ru": "Образование и квалификация",
+          "en": "Education & Qualifications",
+          "ko": "교육 및 자격"
+        },
+        "nav": {
+          "ru": "Образование",
+          "en": "Education",
+          "ko": "교육"
+        },
+        "hidden": false
+      },
+      "certificates": {
+        "title": {
+          "ru": "Сертификаты",
+          "en": "Certificates",
+          "ko": "수료증"
+        },
+        "nav": {
+          "ru": "Сертификаты",
+          "en": "Certificates",
+          "ko": "수료증"
+        },
+        "hidden": false
+      },
+      "awards": {
+        "title": {
+          "ru": "Награды и достижения",
+          "en": "Awards & Achievements",
+          "ko": "수상 및 성과"
+        },
+        "nav": {
+          "ru": "Награды",
+          "en": "Awards",
+          "ko": "수상"
+        },
+        "hidden": false
+      },
+      "publications": {
+        "title": {
+          "ru": "Публикации и упоминания",
+          "en": "Publications & Mentions",
+          "ko": "출판물 및 언론 보도"
+        },
+        "nav": {
+          "ru": "Публикации",
+          "en": "Press",
+          "ko": "언론"
+        },
+        "hidden": false
+      },
+      "downloads": {
+        "title": {
+          "ru": "Скачать портфолио",
+          "en": "Download Portfolio",
+          "ko": "포트폴리오 다운로드"
+        },
+        "nav": {
+          "ru": "Скачать",
+          "en": "Download",
+          "ko": "다운로드"
+        },
+        "hidden": false
+      },
+      "contacts": {
+        "title": {
+          "ru": "Контакты",
+          "en": "Contacts",
+          "ko": "연락처"
+        },
+        "nav": {
+          "ru": "Контакты",
+          "en": "Contacts",
+          "ko": "연락처"
+        },
+        "hidden": false
+      }
+    },
+    "experience": [],
+    "games": [],
+    "gameCases": [],
+    "education": [],
+    "certificates": {
+      "title": {
+        "ru": "Избранные сертификаты",
+        "en": "Selected Certificates",
+        "ko": "주요 수료증"
+      },
+      "archiveLink": {
+        "ru": "Полный тематический архив сертификатов",
+        "en": "Full certificate archive by topic",
+        "ko": "주제별 수료증 전체 보기"
+      },
+      "themes": [
+        {
+          "id": "theme-game",
+          "label": {
+            "ru": "Геймдизайн и разработка",
+            "en": "Game Design & Development",
+            "ko": "게임 디자인 및 개발"
+          }
+        }
+      ],
+      "items": []
+    },
+    "awards": [],
+    "publications": {
+      "categories": [
+        {
+          "id": "cat-own",
+          "label": {
+            "ru": "Собственные статьи",
+            "en": "My Articles",
+            "ko": "직접 쓴 글"
+          }
+        },
+        {
+          "id": "cat-reviews",
+          "label": {
+            "ru": "Независимые обзоры и упоминания",
+            "en": "Independent Reviews & Mentions",
+            "ko": "외부 리뷰 및 언급"
+          }
+        }
+      ],
+      "items": []
+    },
+    "downloads": [
+      {
+        "id": "dl-game-portfolio",
+        "title": {
+          "ru": "Игровое портфолио",
+          "en": "Game Portfolio",
+          "ko": "게임 포트폴리오"
+        },
+        "format": "PDF",
+        "kind": "file",
+        "file": null,
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "id": "contact-email",
+        "type": "email",
+        "label": {
+          "ru": "Почта для связи",
+          "en": "Contact Email",
+          "ko": "연락처 이메일"
+        },
+        "value": "lttrstoeve@gmail.com"
+      },
+      {
+        "id": "contact-journalism",
+        "type": "portfolio",
+        "label": {
+          "ru": "Журналистское портфолио",
+          "en": "Journalism Portfolio",
+          "ko": "저널리즘 포트폴리오"
+        },
+        "value": "rovenskaia.online"
+      }
+    ],
+    "footer": {
+      "text": {
+        "ru": "Eva Rovenskaia · Игровое портфолио",
+        "en": "Eva Rovenskaia · Game Portfolio",
+        "ko": "Eva Rovenskaia · 게임 포트폴리오"
+      }
+    },
+    "ui": {
+      "heroResume": {
+        "ru": "Портфолио PDF",
+        "en": "Portfolio PDF",
+        "ko": "포트폴리오 PDF"
+      }
+    }
+  }
 }

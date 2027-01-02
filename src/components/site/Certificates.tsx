@@ -76,6 +76,7 @@ export function CertCard({
           {cert.date && <span className="cert__date">{formatMonth(cert.date, locale)}</span>}
         </span>
         {edit && !cert.featured && <span className="ed-badge">не на главной</span>}
+        {edit && cert.draft && <span className="ed-badge ed-badge--draft">черновик</span>}
         {own.length > 0 && (
           <span className="ed-badge" title="У этих языков своя версия сертификата">
             свои версии: {own.map((l) => l.toUpperCase()).join(" · ")}
@@ -90,6 +91,7 @@ export function CertCard({
         archive={{ featured: cert.featured, page: t(content.ui.archiveTitle, "ru") || "Архив сертификатов" }}
         settings={certificateSettings(base)}
         what="сертификат"
+        draft={!!cert.draft}
       />
     </figure>
   );
@@ -321,6 +323,11 @@ function Lightbox({
               PDF <ArrowUpRightIcon />
             </a>
           )}
+          {cert.url?.trim() && (
+            <a className="lightbox__pdf" href={cert.url} target="_blank" rel="noopener noreferrer">
+              {t(content.ui.verify, locale) || "✓"} <ArrowUpRightIcon />
+            </a>
+          )}
         </figcaption>
       </figure>
     </div>
@@ -343,6 +350,7 @@ export async function downloadCertificatesZip(
   const zip = new JSZip();
   let n = 0;
   for (const cert of certs) {
+    if (cert.draft) continue;
     // The version in this language; the original PDF when there is one, else the picture.
     const shown = certificateFor(cert, locale);
     const src = shown.file || shown.image;

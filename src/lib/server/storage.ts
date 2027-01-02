@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { collectUploads } from "@/lib/content";
 import { mergeContent } from "@/lib/merge";
@@ -23,15 +24,23 @@ export function storageMode(): StorageMode {
 
 export const CONTENT_FILE = "content/content.json";
 export const UPLOADS_DIR = "public/uploads";
+/** One request: the platform takes bodies up to 4.5 MB. */
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+/**
+ * A file sent in parts (videos, a press kit ZIP, a large PDF), put back together on the server. Git
+ * hosting and the site's deployments handle files of this size without trouble; longer videos
+ * belong on YouTube / VK Video.
+ */
+export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
 const ROOT = process.cwd();
 
-export const UPLOAD_KINDS = ["photo", "covers", "certificates", "files"] as const;
+export const UPLOAD_KINDS = ["photo", "covers", "certificates", "files", "media"] as const;
 export type UploadKind = (typeof UPLOAD_KINDS)[number];
 
 const IMAGE_EXT = ["jpg", "jpeg", "png", "webp", "gif", "avif"];
 const DOC_EXT = ["pdf", "doc", "docx", "zip", "ppt", "pptx", "xls", "xlsx", "txt", "rtf"];
+const VIDEO_EXT = ["mp4", "webm", "m4v"];
 
 export const MIME: Record<string, string> = {
   jpg: "image/jpeg",
@@ -51,6 +60,9 @@ export const MIME: Record<string, string> = {
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   txt: "text/plain; charset=utf-8",
   rtf: "application/rtf",
+  mp4: "video/mp4",
+  m4v: "video/mp4",
+  webm: "video/webm",
 };
 
 const TRANSLIT: Record<string, string> = {
@@ -75,14 +87,60 @@ export function extOf(name: string): string {
   return (name.split(".").pop() ?? "").toLowerCase();
 }
 
-export function validateUpload(name: string, kind: string, size: number): string | null {
+const ALLOWED: Record<UploadKind, string[]> = {
+  photo: IMAGE_EXT,
+  covers: IMAGE_EXT,
+  certificates: [...IMAGE_EXT, "pdf"],
+  files: [...DOC_EXT, ...IMAGE_EXT, ...VIDEO_EXT],
+  media: VIDEO_EXT,
+};
+
+/** Kinds whose files may be larger than one request and go up in parts. */
+const LARGE_KINDS: UploadKind[] = ["certificates", "files", "media"];
+
+/** `parts`: the file came in parts, so it may be up to MAX_FILE_BYTES. */
+export function validateUpload(name: string, kind: string, size: number, parts = false): string | null {
   if (!(UPLOAD_KINDS as readonly string[]).includes(kind)) return "Неизвестный тип загрузки";
   const ext = extOf(name);
-  const allowed = kind === "files" ? [...DOC_EXT, ...IMAGE_EXT] : kind === "certificates" ? [...IMAGE_EXT, "pdf"] : IMAGE_EXT;
-  if (!allowed.includes(ext)) return `Формат .${ext || "?"} не поддерживается`;
+  if (!ALLOWED[kind as UploadKind].includes(ext)) return `Формат .${ext || "?"} не поддерживается`;
   if (size === 0) return "Пустой файл";
-  if (size > MAX_UPLOAD_BYTES) return "Файл больше 4 МБ — загрузите его в облако и вставьте ссылку";
+  if (parts && !LARGE_KINDS.includes(kind as UploadKind)) return "Файл слишком большой";
+  if (size > (parts ? MAX_FILE_BYTES : MAX_UPLOAD_BYTES)) {
+    return parts
+      ? "Файл больше 50 МБ — сожмите его или выложите на YouTube / VK Видео / в облако и вставьте ссылку"
+      : "Файл больше 4 МБ — загрузите его в облако и вставьте ссылку";
+  }
   return null;
+}
+
+const PARTS_DIR = path.join(/*turbopackIgnore: true*/ os.tmpdir(), "portfolio-upload-parts");
+
+/**
+ * Keeps one part of a large file until the whole file is put together (see assembleUpload): with
+ * GitHub as an uncommitted blob, locally in a temporary folder. Returns its reference.
+ */
+export async function storePart(bytes: Buffer): Promise<string> {
+  if (storageMode() === "github") return createBlob(bytes);
+  await fs.mkdir(PARTS_DIR, { recursive: true });
+  const ref = createHash("sha1").update(bytes).update(String(Math.random())).digest("hex");
+  await fs.writeFile(path.join(PARTS_DIR, ref), bytes);
+  return ref;
+}
+
+/** Puts a file sent in parts back together and stores it like any upload. */
+export async function assembleUpload(name: string, kind: UploadKind, parts: string[], size: number): Promise<UploadResult> {
+  const read = (ref: string) =>
+    storageMode() === "github"
+      ? getBlob(ref).then((b) => Buffer.from(b))
+      : fs.readFile(path.join(PARTS_DIR, ref));
+  const chunks: Buffer[] = [];
+  // A few at a time: quicker than one by one, gentle on the API.
+  for (let i = 0; i < parts.length; i += 4) chunks.push(...(await Promise.all(parts.slice(i, i + 4).map(read))));
+  const bytes = Buffer.concat(chunks);
+  if (bytes.length !== size) throw new Error("Файл пришёл не целиком — загрузите его ещё раз");
+  const result = await storeUpload(name, kind, bytes);
+  if (storageMode() !== "github") await Promise.all(parts.map((ref) => fs.rm(path.join(PARTS_DIR, ref), { force: true })));
+  return result;
 }
 
 function newUploadPath(name: string, kind: UploadKind) {

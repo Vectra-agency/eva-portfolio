@@ -192,6 +192,83 @@ export const PrevIcon = (p: P) => (
   </Svg>
 );
 
+export const GamepadIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M6.5 7h11a4 4 0 0 1 3.9 4.9l-1 4.4a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-1.6 1.5a2.6 2.6 0 0 1-4.5-1.2l-1-4.4A4 4 0 0 1 6.5 7Z" />
+    <path d="M8 10v3M6.5 11.5h3" />
+    <circle cx="15.5" cy="10.8" r=".6" fill="currentColor" />
+    <circle cx="17.2" cy="12.6" r=".6" fill="currentColor" />
+  </Svg>
+);
+export const PenIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+    <path d="m13.5 6.5 4 4" />
+  </Svg>
+);
+export const EyeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+    <circle cx="12" cy="12" r="3" />
+  </Svg>
+);
+export const EyeOffIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a17 17 0 0 1-2.9 3.7M6.2 7.2C3.9 8.8 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.6 4.6-1.4" />
+    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+  </Svg>
+);
+export const PlayIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" stroke="none" />
+  </Svg>
+);
+export const CodeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+  </Svg>
+);
+export const StoreIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5h16" />
+    <path d="M9.5 20v-5h5v5" />
+  </Svg>
+);
+export const ImageIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="4.5" width="18" height="15" rx="2" />
+    <circle cx="8.5" cy="9.5" r="1.6" />
+    <path d="m21 16-5-5-9 8.5" />
+  </Svg>
+);
+export const QuoteIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M9.5 7H6a2 2 0 0 0-2 2v3h5.5V7ZM9.5 12c0 3-1.5 4.5-4 5M20 7h-3.5a2 2 0 0 0-2 2v3H20V7ZM20 12c0 3-1.5 4.5-4 5" />
+  </Svg>
+);
+export const ChartIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" />
+  </Svg>
+);
+export const TableIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="4.5" width="18" height="15" rx="2" />
+    <path d="M3 10h18M3 15h18M10 4.5v15" />
+  </Svg>
+);
+export const TextIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 6h16M4 11h16M4 16h10" />
+  </Svg>
+);
+export const VideoIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="6" width="13" height="12" rx="2" />
+    <path d="m16 10.5 5-3v9l-5-3" />
+  </Svg>
+);
+
 export function CategoryIcon({ index }: { index: number }) {
   switch (index % 4) {
     case 1:
@@ -221,6 +298,31 @@ export function ContactIcon({ type }: { type: string }) {
       return <GlobeIcon />;
     case "phone":
       return <PhoneIcon />;
+    case "github":
+      return <CodeIcon />;
+    case "itch":
+    case "steam":
+      return <GamepadIcon />;
+    case "portfolio":
+      return <PenIcon />;
+    default:
+      return <LinkIcon />;
+  }
+}
+
+/** A store's or a platform's button on a game page. */
+export function PlatformIcon({ type }: { type: string }) {
+  switch (type) {
+    case "steam":
+    case "itch":
+    case "vkplay":
+      return <GamepadIcon />;
+    case "googleplay":
+    case "appstore":
+    case "rustore":
+      return <StoreIcon />;
+    case "web":
+      return <GlobeIcon />;
     default:
       return <LinkIcon />;
   }

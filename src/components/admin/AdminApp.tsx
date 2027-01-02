@@ -2,20 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
-import { designOf, getAt, setAt, stampUpdated } from "@/lib/content";
+import { GAME_SEGMENT, designOf, detailOf, getAt, isArchiveSection, isGameArchiveSection, setAt, sitePath, slugOf, stampUpdated } from "@/lib/content";
+import { portfolioView } from "@/lib/portfolio";
 import { compressImage } from "@/lib/image";
 import { mergeContent } from "@/lib/merge";
 import { isPdf } from "@/lib/pdf";
-import { DESIGNS, type Content, type Design, type Locale, type Path } from "@/lib/types";
-import {
-  SiteProvider,
-  pageHref,
-  type EditApi,
-  type Page,
-  type SettingsSpec,
-  type UploadKind,
-} from "@/components/site/SiteContext";
-import { ArchivePage, CertificatesPage, HomePage } from "@/components/site/Pages";
+import { DESIGNS, type Content, type Design, type Locale, type Path, type Portfolio } from "@/lib/types";
+import { SiteProvider, type EditApi, type Page, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
+import { ArchivePage, CertificatesPage, GameCasePage, GamePage, HomePage } from "@/components/site/Pages";
 import { FolderIcon } from "@/components/site/Icons";
 import { SettingsDialog } from "./SettingsDialog";
 
@@ -39,16 +33,88 @@ function withNewFields(draft: Content, pub: Content): Content {
 }
 
 /** Pages of the sections, with all their items (the home page shows the featured ones). */
-const FOLDERS: [Exclude<Page, "home">, string][] = [
-  ["experience", "Опыт"],
-  ["publications", "Публикации"],
-  ["cases", "Кейсы"],
-  ["education", "Образование"],
-  ["certificates", "Сертификаты"],
-  ["achievements", "Достижения"],
-  ["awards", "Награды"],
-  ["downloads", "Файлы"],
-];
+const FOLDERS: Record<Portfolio, [Exclude<Page, "home">, string][]> = {
+  main: [
+    ["experience", "Опыт"],
+    ["publications", "Публикации"],
+    ["cases", "Кейсы"],
+    ["education", "Образование"],
+    ["certificates", "Сертификаты"],
+    ["achievements", "Достижения"],
+    ["awards", "Награды"],
+    ["downloads", "Файлы"],
+  ],
+  game: [
+    ["experience", "Опыт"],
+    ["games", "Игры"],
+    ["cases", "Кейсы"],
+    ["education", "Образование"],
+    ["certificates", "Сертификаты"],
+    ["awards", "Награды"],
+    ["publications", "Публикации"],
+    ["downloads", "Файлы"],
+  ],
+};
+
+const PORTFOLIO_LABELS: Record<Portfolio, string> = { main: "Журналистика", game: "Геймдев" };
+const PORTFOLIO_KEY = "eva-admin-portfolio";
+
+/** A file larger than one request goes up in parts of this size. */
+const PART = 3 * 1024 * 1024;
+const MAX_FILE = 50 * 1024 * 1024;
+const IMAGE_KINDS = new Set<UploadKind>(["photo", "covers", "certificates"]);
+
+/** One part of a large file; a dropped connection is tried again twice before giving up. */
+async function sendPart(part: Blob): Promise<string> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch("/api/admin/upload/part", { method: "POST", body: part });
+      const data = await res.json();
+      if (res.ok) return data.ref as string;
+      if (res.status === 401 || res.status === 413 || attempt >= 2) throw new Error(data.error ?? "Ошибка загрузки");
+    } catch (e) {
+      if (attempt >= 2) throw e instanceof Error ? e : new Error("Ошибка загрузки");
+    }
+    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+  }
+}
+
+/**
+ * A link clicked in the preview, as a page of the editor: "/ru/gamedev/games/moon" → the game
+ * portfolio, the page of that game, in Russian. Null for anything outside the site's pages.
+ */
+function parseSitePath(href: string, content: Content): { locale: Locale; portfolio: Portfolio; page: Page; hash?: string } | null {
+  let url: URL;
+  try {
+    url = new URL(href, location.href);
+  } catch {
+    return null;
+  }
+  if (url.origin !== location.origin) return null;
+  const parts = url.pathname.split("/").filter(Boolean);
+  const locale = parts.shift();
+  if (!locale || !(LOCALES as readonly string[]).includes(locale)) return null;
+  if ((DESIGNS as readonly string[]).includes(parts[0])) parts.shift();
+  let portfolio: Portfolio = "main";
+  if (parts[0] === GAME_SEGMENT) {
+    portfolio = "game";
+    parts.shift();
+  }
+  const hash = url.hash.slice(1) || undefined;
+  const view = portfolioView(content, portfolio);
+  const base = { locale: locale as Locale, portfolio, hash };
+  if (parts.length === 0) return { ...base, page: "home" };
+  if (parts.length === 2 && portfolio === "game" && (parts[0] === "games" || parts[0] === "cases")) {
+    const list: { id: string; slug?: string }[] = (parts[0] === "games" ? view.games : view.gameCases) ?? [];
+    const item = list.find((x) => slugOf(x) === parts[1] || x.id === parts[1]);
+    return item ? { ...base, page: `${parts[0] === "games" ? "game" : "case"}:${item.id}` } : null;
+  }
+  const [page] = parts;
+  if (page === "certificates" || (portfolio === "game" ? isGameArchiveSection(page) : isArchiveSection(page))) {
+    return { ...base, page: page as Page };
+  }
+  return null;
+}
 
 const DESIGN_LABELS: Record<Design, { label: string; hint: string }> = {
   minimal: { label: "Минимал", hint: "Белый фон, одна колонка — как в исходном макете" },
@@ -190,6 +256,14 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
     return "ru";
   });
   const [page, setPage] = useState<Page>("home");
+  const [portfolio, setPortfolioState] = useState<Portfolio>(() => {
+    try {
+      return localStorage.getItem(PORTFOLIO_KEY) === "game" ? "game" : "main";
+    } catch {
+      return "main";
+    }
+  });
+  const [preview, setPreview] = useState(false);
   const [settings, setSettings] = useState<SettingsSpec | null>(null);
   const [publishing, setPublishing] = useState(false);
   const [uploads, setUploads] = useState(0);
@@ -263,24 +337,51 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
     setContent((c) => (c ? setAt(c, path, value) : c));
   }, []);
 
+  const setPortfolio = useCallback((p: Portfolio) => {
+    setPortfolioState(p);
+    try {
+      localStorage.setItem(PORTFOLIO_KEY, p);
+    } catch {}
+  }, []);
+
   const upload = useCallback(
-    async (file: File, kind: UploadKind): Promise<string> => {
+    async (file: File, kind: UploadKind, onProgress?: (share: number) => void): Promise<string> => {
       let blob: Blob = file;
       let name = file.name;
-      if (kind !== "files" && file.type !== "image/gif" && !isPdf(file)) {
-        ({ blob, name } = await compressImage(file, kind));
+      if (IMAGE_KINDS.has(kind) && file.type.startsWith("image/") && file.type !== "image/gif" && !isPdf(file)) {
+        ({ blob, name } = await compressImage(file, kind as "photo" | "covers" | "certificates"));
       }
-      if (blob.size > 4 * 1024 * 1024) {
-        throw new Error("Файл больше 4 МБ. Загрузите его в Google Drive или Dropbox и вставьте ссылку.");
+      const large = blob.size > 4 * 1024 * 1024;
+      if (large && IMAGE_KINDS.has(kind) && kind !== "certificates") {
+        throw new Error("Изображение больше 4 МБ даже после сжатия — уменьшите его и попробуйте снова.");
+      }
+      if (blob.size > MAX_FILE) {
+        throw new Error("Файл больше 50 МБ. Сожмите его или выложите на YouTube / VK Видео / в облако и вставьте ссылку.");
       }
       setUploads((n) => n + 1);
       try {
-        const res = await fetch(
-          `/api/admin/upload?name=${encodeURIComponent(name)}&kind=${encodeURIComponent(kind)}`,
-          { method: "POST", body: blob },
-        );
+        let res: Response;
+        if (large) {
+          // In parts of 3 MB, then put together on the server.
+          const parts: string[] = [];
+          for (let at = 0; at < blob.size; at += PART) {
+            parts.push(await sendPart(blob.slice(at, at + PART)));
+            onProgress?.(Math.min(0.95, (at + PART) / blob.size));
+          }
+          res = await fetch("/api/admin/upload/assemble", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, kind, size: blob.size, parts }),
+          });
+        } else {
+          res = await fetch(`/api/admin/upload?name=${encodeURIComponent(name)}&kind=${encodeURIComponent(kind)}`, {
+            method: "POST",
+            body: blob,
+          });
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error ?? "Ошибка загрузки");
+        onProgress?.(1);
         blobUrls.current.set(data.path, URL.createObjectURL(blob));
         if (data.sha) {
           setPending((p) => ({ ...p, [data.path]: { repoPath: data.repoPath, sha: data.sha } }));
@@ -324,7 +425,8 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
       upload,
       openSettings: setSettings,
       setLocale,
-      goto: (p, hash) => {
+      goto: (p, hash, to) => {
+        if (to) setPortfolio(to);
         setPage(p);
         requestAnimationFrame(() => {
           if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
@@ -333,7 +435,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
       },
       notify: (text, kind = "info") => notify(text, kind),
     }),
-    [update, upload, setLocale, locale, notify],
+    [update, upload, setLocale, setPortfolio, locale, notify],
   );
 
   const asset = useCallback(
@@ -423,10 +525,44 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
   if (loadError) return <div className="admin-center login__error">{loadError}</div>;
   if (!content) return <div className="admin-center admin-loading">Загрузка содержимого…</div>;
 
+  const detail = detailOf(page);
+  const view = portfolioView(content, portfolio);
+  const folders = FOLDERS[portfolio];
+
+  /* In the preview, links inside the site open its pages here, with the unpublished changes. */
+  const followInPreview = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a");
+    const href = a?.getAttribute("href");
+    if (!a || !href || href.startsWith("#") || a.target === "_blank" || a.hasAttribute("download")) return;
+    const to = parseSitePath(href, content);
+    if (!to) return;
+    e.preventDefault();
+    if (to.locale !== locale) setLocale(to.locale);
+    edit.goto(to.page, to.hash, to.portfolio);
+  };
+
   return (
-    <SiteProvider content={content} locale={locale} page={page} edit={edit} asset={asset}>
-      <div lang={locale}>
-        {page === "home" ? <HomePage /> : page === "certificates" ? <CertificatesPage /> : <ArchivePage section={page} />}
+    <SiteProvider
+      content={content}
+      portfolio={portfolio}
+      locale={locale}
+      page={page}
+      edit={preview ? null : edit}
+      asset={asset}
+      key={preview ? "preview" : "edit"}
+    >
+      <div lang={locale} onClickCapture={preview ? followInPreview : undefined} className={preview ? "admin-preview" : undefined}>
+        {detail?.kind === "game" ? (
+          <GamePage id={detail.id} />
+        ) : detail?.kind === "case" ? (
+          <GameCasePage id={detail.id} />
+        ) : page === "home" ? (
+          <HomePage />
+        ) : page === "certificates" ? (
+          <CertificatesPage />
+        ) : (
+          <ArchivePage section={page as Exclude<Page, "home" | "certificates" | `game:${string}` | `case:${string}`>} />
+        )}
       </div>
 
       {mode === "unconfigured" && (
@@ -451,6 +587,19 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
               </button>
             ))}
           </div>
+          <div className="seg seg--portfolio" role="group" aria-label="Портфолио">
+            {(["main", "game"] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                className={portfolio === p ? "is-active" : ""}
+                onClick={() => edit.goto("home", undefined, p)}
+                title={p === "game" ? "Игровое портфолио: /gamedev" : "Журналистское портфолио"}
+              >
+                {PORTFOLIO_LABELS[p]}
+              </button>
+            ))}
+          </div>
           <div className="seg" role="group" aria-label="Страница">
             <button type="button" className={page === "home" ? "is-active" : ""} onClick={() => edit.goto("home")}>
               Главная
@@ -461,12 +610,12 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
             >
               <FolderIcon />
               <select
-                value={page === "home" ? "" : page}
+                value={page === "home" || detail ? "" : page}
                 onChange={(e) => e.target.value && edit.goto(e.target.value as Page)}
                 aria-label="Папка раздела"
               >
-                {page === "home" && <option value="">Папки</option>}
-                {FOLDERS.map(([p, label]) => (
+                {(page === "home" || detail) && <option value="">{detail ? (detail.kind === "game" ? "Страница игры" : "Страница кейса") : "Папки"}</option>}
+                {folders.map(([p, label]) => (
                   <option key={p} value={p}>
                     {label}
                   </option>
@@ -496,6 +645,15 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         </div>
 
         <div className="admin-bar__group">
+          <button
+            type="button"
+            className={`admin-btn${preview ? " admin-btn--on" : ""}`}
+            onClick={() => setPreview((v) => !v)}
+            aria-pressed={preview}
+            title="Посмотреть страницу так, как её увидят посетители после публикации: без черновиков и кнопок редактора"
+          >
+            {preview ? "✎ К редактированию" : "◉ Предпросмотр"}
+          </button>
           <button type="button" className="admin-btn" onClick={discard} disabled={!dirty || publishing}>
             Отменить
           </button>
@@ -508,7 +666,12 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
           >
             {publishing ? "Публикуем…" : "Опубликовать"}
           </button>
-          <a className="admin-btn admin-btn--icon" href={pageHref(page, locale)} target="_blank" title="Открыть сайт">
+          <a
+            className="admin-btn admin-btn--icon"
+            href={sitePath(page, locale, null, portfolio, view)}
+            target="_blank"
+            title="Открыть опубликованную страницу"
+          >
             ↗
           </a>
           <button type="button" className="admin-btn admin-btn--icon" onClick={logout} title="Выйти">
@@ -517,7 +680,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         </div>
       </div>
 
-      {settings && <SettingsDialog spec={settings} onClose={() => setSettings(null)} />}
+      {settings && !preview && <SettingsDialog spec={settings} onClose={() => setSettings(null)} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (

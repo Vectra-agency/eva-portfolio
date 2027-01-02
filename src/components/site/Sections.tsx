@@ -11,6 +11,7 @@ import {
   hasCertificateFile,
   hasCover,
   hasDownloadFile,
+  isLive,
   onHome,
   prettyValue,
   splitTags,
@@ -31,7 +32,9 @@ import type {
   Path,
   Publication,
 } from "@/lib/types";
-import { AddButton, ItemTools, LocalizedImage, Raw, T } from "@/components/edit/Editable";
+import { AddButton, DraftBadge, EditableImage, ItemTools, LocalizedImage, Raw, T } from "@/components/edit/Editable";
+import { ATTACHMENT_ACCEPT, AttachmentList, FileChip, Gallery, LinkChip, TagLine, UrlInput, useFilePicker } from "./Media";
+import { visibleCertificates } from "./visibility";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import {
   ArrowUpRightIcon,
@@ -51,7 +54,7 @@ import { Section } from "./Section";
 import { useSite } from "./SiteContext";
 import { caseSettings, contactSettings, downloadSettings, publicationSettings, recommendationSettings } from "./specs";
 
-const style = (i: number) => ({ "--i": i }) as React.CSSProperties;
+export const style = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 /** "Full archive" link under a block of the home page: a folder, a label and an arrow. */
 export function ArchiveLink({ page, label }: { page: Exclude<SitePage, "home">; label: Path }) {
@@ -85,9 +88,9 @@ export function archiveName(content: Content, section: ArchiveSection): string {
  * Items of a section with their position in its list: on the home page the featured ones,
  * on the section's own page (`all`) every one. Visitors don't get empty ones (`visible`).
  */
-function useFeatured<X extends { featured?: boolean }>(list: X[], all: boolean, visible: (x: X) => boolean) {
+export function useFeatured<X extends { featured?: boolean; draft?: boolean }>(list: X[], all: boolean, visible: (x: X) => boolean) {
   const { edit } = useSite();
-  const shown = (x: X) => !!edit || visible(x);
+  const shown = (x: X) => !!edit || (isLive(x) && visible(x));
   const items = list.map((x, index) => ({ x, index })).filter(({ x }) => (all || onHome(x)) && shown(x));
   return {
     items,
@@ -99,14 +102,14 @@ function useFeatured<X extends { featured?: boolean }>(list: X[], all: boolean, 
 }
 
 /** Under a section on the home page: the link to its own page, once something is only there. */
-function MoreLink({ section, more }: { section: ArchiveSection; more: boolean }) {
+export function MoreLink({ section, more }: { section: ArchiveSection; more: boolean }) {
   const { edit } = useSite();
   if (!edit && !more) return null;
   return <ArchiveLink page={section} label={["ui", `${section}Link`]} />;
 }
 
 /** The editor's tools of a featured item: the drag handle, "take off the home page / bring back", ⚙, ✕. */
-function FeaturedTools({
+export function FeaturedTools({
   section,
   listPath,
   item,
@@ -119,7 +122,7 @@ function FeaturedTools({
 }: {
   section: ArchiveSection;
   listPath: Path;
-  item: { featured?: boolean };
+  item: { featured?: boolean; draft?: boolean };
   index: number;
   length: number;
   order: number[];
@@ -138,26 +141,37 @@ function FeaturedTools({
       settings={settings}
       transfer={transfer}
       what={what}
+      draft={!!item.draft}
     />
   );
 }
 
-function OffHomeBadge({ item, className }: { item: { featured?: boolean }; className?: string }) {
+export function OffHomeBadge({ item, className }: { item: { featured?: boolean }; className?: string }) {
   const { edit } = useSite();
   if (!edit || onHome(item)) return null;
   return <span className={["ed-badge", className].filter(Boolean).join(" ")}>не на главной</span>;
 }
 
 /** On a section's own page with nothing in it. */
-function EmptyNote({ show }: { show: boolean }) {
+export function EmptyNote({ show }: { show: boolean }) {
   const { edit } = useSite();
   return !edit && show ? <T path={["ui", "empty"]} as="p" className="muted archive-empty" /> : null;
 }
 
 /* ───────────────────────── 02 Experience ───────────────────────── */
 
+/**
+ * The extra fields of the game portfolio (results, a logo, links and documents…): shown there, and in
+ * the journalism one only once filled in.
+ */
+function useRich() {
+  const { content } = useSite();
+  return content.portfolio === "game";
+}
+
 export function ExperienceList({ all = false }: { all?: boolean }) {
   const { content, locale, edit } = useSite();
+  const rich = useRich();
   const list = content.experience;
   const { items, order, more } = useFeatured(list, all, (x) => !!(t(x.org, locale) || t(x.role, locale)));
   const add = (): ExperienceItem => ({
@@ -172,20 +186,54 @@ export function ExperienceList({ all = false }: { all?: boolean }) {
     <>
       <ol className="xp">
         {items.map(({ x, index }, i) => (
-          <li key={x.id} className={`xp__item${edit ? " ed-item" : ""}`} data-reveal style={style(i)}>
+          <li
+            key={x.id}
+            className={`xp__item${edit ? " ed-item" : ""}${x.logo || (edit && rich) ? " xp__item--logo" : ""}`}
+            data-reveal
+            style={style(i)}
+          >
+            {(x.logo || (edit && rich)) && (
+              <EditableImage
+                path={["experience", index, "logo"]}
+                kind="covers"
+                alt=""
+                className="xp__logo"
+                empty={<span className="xp__logo-empty">Лого</span>}
+              />
+            )}
             <div className="xp__head">
-              <T path={["experience", index, "org"]} as="h3" className="xp__org" placeholder="Организация" />
+              <T path={["experience", index, "org"]} as="h3" className="xp__org" placeholder="Организация или проект" />
               <T path={["experience", index, "period"]} className="xp__period" placeholder="Период" />
             </div>
-            <T path={["experience", index, "role"]} as="p" className="xp__role" placeholder="Должность" />
+            <T path={["experience", index, "role"]} as="p" className="xp__role" placeholder="Должность или роль" />
             <T
               path={["experience", index, "description"]}
               as="p"
               className="xp__desc"
               multiline
-              placeholder="Описание (необязательно)"
+              placeholder="Описание работы (необязательно)"
             />
+            {(rich || t(x.results, locale)) && (
+              <div className="xp__results">
+                {(edit || t(x.results, locale)) && <T path={["ui", "results"]} as="span" className="xp__label" />}
+                <T
+                  path={["experience", index, "results"]}
+                  as="p"
+                  className="xp__desc"
+                  multiline
+                  placeholder="Результаты: цифры, запуски, награды (необязательно)"
+                />
+              </div>
+            )}
+            {(rich || x.url || x.files?.length) && (
+              <div className="xp__links">
+                <LinkChip url={x.url} label={prettyValue("website", x.url ?? "") || "↗"} />
+                <UrlInput path={["experience", index, "url"]} placeholder="Ссылка на проект или компанию" />
+                <AttachmentList path={["experience", index, "files"]} addLabel="Подтверждающий файл" what="файл" />
+              </div>
+            )}
             <OffHomeBadge item={x} className="xp__badge" />
+            <DraftBadge item={x} />
             <FeaturedTools
               section="experience"
               listPath={["experience"]}
@@ -227,6 +275,7 @@ function PublicationCard({
   style?: React.CSSProperties;
 }) {
   const { content, locale, edit } = useSite();
+  const rich = useRich();
   const base = ["publications", "items", index];
   const catIndex = content.publications.categories.findIndex((c) => c.id === p.category);
   const cat = content.publications.categories[catIndex];
@@ -254,9 +303,16 @@ function PublicationCard({
       <div className="pub__body">
         <p className="pub__meta">
           {cat && <span>{t(cat.label, locale)}</span>}
-          <T path={[...base, "outlet"]} placeholder="Издание" />
+          <T path={[...base, "outlet"]} placeholder="Издание или площадка" />
           {p.date && <span>{formatMonth(p.date, locale)}</span>}
+          {p.language && !edit && <span>{p.language}</span>}
         </p>
+        {(rich || t(p.author, locale)) && (
+          <p className="pub__author">
+            {(edit || t(p.author, locale)) && <T path={["ui", "author"]} className="pub__author-label" />}{" "}
+            <T path={[...base, "author"]} placeholder="Автор (необязательно)" />
+          </p>
+        )}
         <h3 className="pub__title">
           {edit || !primary ? (
             <T path={[...base, "title"]} placeholder="Заголовок публикации" />
@@ -268,9 +324,10 @@ function PublicationCard({
         </h3>
         <T path={[...base, "description"]} as="p" className="pub__desc" multiline placeholder="Краткое описание" />
         <MaterialLinks links={p.links} files={p.files} title={p.title} />
-        {(edit && !onHome(p)) || ownCovers.length > 0 ? (
+        {(edit && (!onHome(p) || p.draft)) || ownCovers.length > 0 ? (
           <span className="pub__badges">
             <OffHomeBadge item={p} />
+            <DraftBadge item={p} />
             {ownCovers.length > 0 && (
               <span className="ed-badge" title="У этих языков своя обложка">
                 свои обложки: {ownCovers.map((l) => l.toUpperCase()).join(" · ")}
@@ -588,9 +645,10 @@ function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; 
           )
         )}
         <MaterialLinks links={c.links} files={c.files} title={c.title} />
-        {(edit && !onHome(c)) || ownCovers.length > 0 ? (
+        {(edit && (!onHome(c) || c.draft)) || ownCovers.length > 0 ? (
           <span className="pub__badges">
             <OffHomeBadge item={c} />
+            <DraftBadge item={c} />
             {ownCovers.length > 0 && (
               <span className="ed-badge" title="У этих языков своя обложка">
                 свои обложки: {ownCovers.map((l) => l.toUpperCase()).join(" · ")}
@@ -672,6 +730,7 @@ export function Cases({ number }: { number: string }) {
 
 export function EducationList({ all = false }: { all?: boolean }) {
   const { content, locale, edit } = useSite();
+  const rich = useRich();
   const list = content.education;
   const { items, order, more } = useFeatured(list, all, (e) => !!t(e.title, locale));
   const add = (): EducationItem => ({ id: uid("edu"), title: {}, place: {}, period: "", ...(all && { featured: false }) });
@@ -684,9 +743,29 @@ export function EducationList({ all = false }: { all?: boolean }) {
               <GradIcon />
             </span>
             <div className="row__main">
-              <T path={["education", index, "title"]} as="h3" className="row__title" placeholder="Направление" />
-              <T path={["education", index, "place"]} as="p" className="row__sub" placeholder="Где учились" />
+              <T path={["education", index, "title"]} as="h3" className="row__title" placeholder={rich ? "Курс или направление" : "Направление"} />
+              <T
+                path={["education", index, "place"]}
+                as="p"
+                className="row__sub"
+                placeholder={rich ? "Учебное заведение или площадка" : "Где учились"}
+              />
+              {(rich || t(x.program, locale)) && (
+                <T path={["education", index, "program"]} as="p" className="row__sub row__program" multiline placeholder="Программа (необязательно)" />
+              )}
+              {(rich || t(x.skills, locale)) && (
+                <TagLine path={["education", index, "skills"]} className="row__tags" placeholder="Полученные навыки через « · »" />
+              )}
+              {(rich || x.url || x.file) && (
+                <div className="row__links">
+                  <FileChip file={x.file} label={t(content.ui.documents, locale) || "PDF"} />
+                  <LinkChip url={x.url} label={prettyValue("website", x.url ?? "")} />
+                  {edit && <EducationFileButton index={index} file={x.file ?? null} />}
+                  <UrlInput path={["education", index, "url"]} placeholder="Ссылка на курс" />
+                </div>
+              )}
               <OffHomeBadge item={x} />
+              <DraftBadge item={x} />
             </div>
             <Raw path={["education", index, "period"]} className="row__aside" placeholder="Годы" />
             <FeaturedTools
@@ -708,34 +787,70 @@ export function EducationList({ all = false }: { all?: boolean }) {
   );
 }
 
-export function Education({ number }: { number: string }) {
+/** The diploma or certificate of completion of a course. */
+function EducationFileButton({ index, file }: { index: number; file: string | null }) {
+  const { edit } = useSite();
+  const picker = useFilePicker(ATTACHMENT_ACCEPT);
+  if (!edit) return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="ed-btn"
+        disabled={picker.busy}
+        onClick={() => picker.open(async (f, progress) => edit.update(["education", index, "file"], await edit.upload(f, "files", progress)))}
+      >
+        {picker.busy ? "Загрузка…" : file ? "Заменить документ" : "+ Документ о завершении"}
+      </button>
+      {file && (
+        <button type="button" className="ed-btn" onClick={() => edit.update(["education", index, "file"], null)}>
+          Убрать документ
+        </button>
+      )}
+      {picker.element}
+    </>
+  );
+}
+
+/** The chosen certificates of the home page (`featured`), with the link to all of them. */
+function FeaturedCertificates() {
   const { content, locale, edit } = useSite();
   const featured = content.certificates.items
     .map((cert, index) => ({ cert, index }))
-    .filter((x) => x.cert.featured && (edit || hasCertificateFile(certificateFor(x.cert, locale))));
+    .filter((x) => x.cert.featured && (edit || (isLive(x.cert) && hasCertificateFile(certificateFor(x.cert, locale)))));
+  if (featured.length === 0 && !edit) return null;
+  return (
+    <div className="certs-card" data-reveal>
+      <div className="certs-card__head">
+        <T path={["certificates", "title"]} as="h3" className="certs-card__title" />
+      </div>
+      <CertGrid
+        items={featured}
+        addLabel="Сертификат"
+        onAdd={() =>
+          edit?.listAdd(["certificates", "items"], newCertificate(content.certificates.themes[0]?.id ?? "", true), 0)
+        }
+      />
+      <ArchiveLink page="certificates" label={["certificates", "archiveLink"]} />
+    </div>
+  );
+}
 
+/** The game portfolio's certificates: a section of their own (the journalism one shows them under education). */
+export function CertificatesSection({ number }: { number: string }) {
+  return (
+    <Section id="certificates" number={number}>
+      <FeaturedCertificates />
+    </Section>
+  );
+}
+
+export function Education({ number }: { number: string }) {
+  const { content } = useSite();
   return (
     <Section id="education" number={number}>
       <EducationList />
-      {(featured.length > 0 || edit) && (
-        <div className="certs-card" data-reveal>
-          <div className="certs-card__head">
-            <T path={["certificates", "title"]} as="h3" className="certs-card__title" />
-          </div>
-          <CertGrid
-            items={featured}
-            addLabel="Сертификат"
-            onAdd={() =>
-              edit?.listAdd(
-                ["certificates", "items"],
-                newCertificate(content.certificates.themes[0]?.id ?? "", true),
-                0,
-              )
-            }
-          />
-          <ArchiveLink page="certificates" label={["certificates", "archiveLink"]} />
-        </div>
-      )}
+      {content.portfolio !== "game" && <FeaturedCertificates />}
     </Section>
   );
 }
@@ -767,12 +882,38 @@ const RECORDS: Record<
   },
 };
 
+/** The diploma of an award or an achievement. */
+function RecordFileButton({ section, index, file }: { section: RecordSection; index: number; file: string | null }) {
+  const { edit } = useSite();
+  const picker = useFilePicker(ATTACHMENT_ACCEPT);
+  if (!edit) return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="ed-btn"
+        disabled={picker.busy}
+        onClick={() => picker.open(async (f, progress) => edit.update([section, index, "file"], await edit.upload(f, "files", progress)))}
+      >
+        {picker.busy ? "Загрузка…" : file ? "Заменить диплом" : "+ Диплом / сертификат"}
+      </button>
+      {file && (
+        <button type="button" className="ed-btn" onClick={() => edit.update([section, index, "file"], null)}>
+          Убрать
+        </button>
+      )}
+      {picker.element}
+    </>
+  );
+}
+
 export function newRecord(prefix: string, featured: boolean): Achievement {
   return { id: uid(prefix), title: {}, description: {}, year: "", featured };
 }
 
 export function RecordList({ section, all = false }: { section: RecordSection; all?: boolean }) {
   const { content, locale, edit } = useSite();
+  const rich = useRich();
   const list: Achievement[] = content[section] ?? [];
   const spec = RECORDS[section];
   const { items, order, more } = useFeatured(list, all, (a) => !!t(a.title, locale));
@@ -795,6 +936,12 @@ export function RecordList({ section, all = false }: { section: RecordSection; a
             <span className="row__icon">{spec.icon()}</span>
             <div className="row__main">
               <T path={[section, index, "title"]} as="h3" className="row__title" placeholder={spec.placeholder} />
+              {(rich || t(x.organizer, locale) || t(x.place, locale)) && (
+                <p className="row__sub row__facts">
+                  <T path={[section, index, "organizer"]} placeholder="Организатор" />
+                  <T path={[section, index, "place"]} className="row__place" placeholder="Место или номинация" />
+                </p>
+              )}
               <T
                 path={[section, index, "description"]}
                 as="p"
@@ -802,7 +949,19 @@ export function RecordList({ section, all = false }: { section: RecordSection; a
                 multiline
                 placeholder="Подробности (необязательно)"
               />
+              {(rich || x.file || x.url) && (
+                <div className="row__links">
+                  <FileChip file={x.file} label={t(content.ui.documents, locale) || "PDF"} />
+                  <LinkChip url={x.url} label={t(content.ui.officialPage, locale) || "↗"} />
+                  {edit && <RecordFileButton section={section} index={index} file={x.file ?? null} />}
+                  <UrlInput path={[section, index, "url"]} placeholder="Официальная ссылка" />
+                </div>
+              )}
+              {(rich || (x.photos?.length ?? 0) > 0) && (
+                <Gallery path={[section, index, "photos"]} className="gallery--small" addLabel="Фото" what="фото" />
+              )}
               <OffHomeBadge item={x} />
+              <DraftBadge item={x} />
             </div>
             <Raw path={[section, index, "year"]} className="row__aside" placeholder="Год" />
             <FeaturedTools
@@ -853,6 +1012,7 @@ export function Recommendations({ number }: { number: string }) {
     <Section id="recommendations" number={number}>
       <ul className="rows">
         {list.map((r, i) => {
+          if (!edit && !isLive(r)) return null;
           const link = r.file ? asset(r.file) : r.url.trim();
           return (
             <li key={r.id} className={`row${edit ? " ed-item" : ""}`} data-reveal style={style(i)}>
@@ -880,6 +1040,7 @@ export function Recommendations({ number }: { number: string }) {
                 length={list.length}
                 settings={recommendationSettings(["recommendations", i])}
                 what="документ"
+                draft={!!r.draft}
               />
             </li>
           );
@@ -904,7 +1065,7 @@ export function Contacts({ number }: { number: string }) {
     <Section id="contacts" number={number}>
       <ul className="contacts">
         {list.map((c, i) => {
-          if (!edit && !c.value.trim()) return null;
+          if (!edit && (!c.value.trim() || !isLive(c))) return null;
           const href = contactHref(c.type, c.value);
           const external = !href.startsWith("mailto:") && !href.startsWith("tel:");
           const inner = (
@@ -932,12 +1093,14 @@ export function Contacts({ number }: { number: string }) {
                   {inner}
                 </a>
               )}
+              <DraftBadge item={c} />
               <ItemTools
                 listPath={["contacts"]}
                 index={i}
                 length={list.length}
                 settings={contactSettings(["contacts", i])}
                 what="контакт"
+                draft={!!c.draft}
               />
             </li>
           );
@@ -957,7 +1120,7 @@ export function DownloadList({ all = false }: { all?: boolean }) {
   const { content, locale, edit, asset } = useSite();
   const list = content.downloads;
   const zip = useZipDownload();
-  const hasCerts = content.certificates.items.some((x) => hasCertificateFile(certificateFor(x, locale)));
+  const hasCerts = visibleCertificates(content, locale).length > 0;
   const visible = (d: DownloadItem) =>
     d.kind === "certificates-zip" ? hasCerts : hasDownloadFile(downloadFor(d, locale));
   const { items, order, more } = useFeatured(list, all, visible);
@@ -1004,6 +1167,7 @@ export function DownloadList({ all = false }: { all?: boolean }) {
                 {inner}
                 {!isZip && !link && <span className="ed-badge">нет файла — скрыто на сайте</span>}
                 <OffHomeBadge item={d} />
+                <DraftBadge item={d} />
                 {own.length > 0 && (
                   <span className="ed-badge" title="У этих языков свой файл">
                     свои файлы: {own.map((l) => l.toUpperCase()).join(" · ")}

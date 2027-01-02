@@ -1,6 +1,15 @@
 import { t } from "@/lib/i18n";
 import { getAt } from "@/lib/content";
-import { CONTACT_TYPES, DESIGNS, type Content, type Design, type DownloadItem, type Path } from "@/lib/types";
+import {
+  CONTACT_TYPES,
+  DESIGNS,
+  GAME_STATUSES,
+  type Content,
+  type Design,
+  type DownloadItem,
+  type Path,
+  type UiKey,
+} from "@/lib/types";
 import type { FieldSpec, SettingsSpec } from "./SiteContext";
 
 const CONTACT_LABELS: Record<string, string> = {
@@ -11,6 +20,10 @@ const CONTACT_LABELS: Record<string, string> = {
   instagram: "Instagram",
   website: "Сайт",
   phone: "Телефон",
+  github: "GitHub / профиль разработчика",
+  itch: "itch.io",
+  steam: "Steam",
+  portfolio: "Журналистское портфолио",
   other: "Другая ссылка",
 };
 
@@ -21,7 +34,7 @@ const articleFiles: FieldSpec = {
   type: "localeFiles",
   key: "files",
   label: "Файл статьи (по языкам)",
-  hint: "DOCX или PDF до 4 МБ. На карточке появится кнопка скачивания для каждого языка, у которого есть файл.",
+  hint: "DOCX, PDF или скриншот. На карточке появится кнопка скачивания для каждого языка, у которого есть файл.",
 };
 
 export const publicationSettings = (path: Path): SettingsSpec => ({
@@ -51,6 +64,7 @@ export const publicationSettings = (path: Path): SettingsSpec => ({
     },
     { type: "links", key: "links", label: "Ссылки на оригинал (по языкам)" },
     articleFiles,
+    { type: "text", key: "language", label: "Язык публикации", placeholder: "RU, EN" },
   ],
 });
 
@@ -98,7 +112,9 @@ export const certificateSettings = (path: Path): SettingsSpec => ({
       options: c.certificates.themes.map((x) => ({ value: x.id, label: t(x.label, "ru") || x.id })),
     },
     { type: "month", key: "date", label: "Дата" },
+    { type: "text", key: "url", label: "Ссылка для проверки подлинности", placeholder: "https://…" },
     { type: "checkbox", key: "featured", label: "Показывать на главной (избранный)" },
+    { type: "checkbox", key: "draft", label: "Черновик: скрыть от посетителей" },
   ],
 });
 
@@ -168,6 +184,73 @@ export const recommendationSettings = (path: Path): SettingsSpec => ({
   ],
 });
 
+const SLUG_HINT =
+  "Латинские буквы, цифры и дефис, например moon-runner. Пусто — адрес из внутреннего номера. Если поменять адрес, старые ссылки перестанут открываться.";
+
+/** The page address of a game or a case, with a note of the full link. */
+function slugField(c: Content, path: Path, section: "games" | "cases"): FieldSpec[] {
+  const item = getAt<{ id: string; slug?: string } | undefined>(c, path);
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const slug = item?.slug?.trim() || item?.id || "";
+  return [
+    { type: "text", key: "slug", label: "Адрес страницы", placeholder: item?.id, hint: SLUG_HINT },
+    { type: "note", key: "link", text: "Ссылка на страницу:", code: [`${origin}/ru/gamedev/${section}/${slug}`] },
+  ];
+}
+
+export const gameSettings = (path: Path): SettingsSpec => ({
+  title: "Игра",
+  path,
+  fields: (c: Content): FieldSpec[] => [
+    ...slugField(c, path, "games"),
+    {
+      type: "select",
+      key: "status",
+      label: "Статус разработки",
+      options: GAME_STATUSES.map((s) => ({ value: s, label: t(c.ui[STATUS_KEYS[s]], "ru") || s })),
+    },
+    { type: "month", key: "released", label: "Дата выпуска" },
+    { type: "image", key: "cover", label: "Горизонтальная обложка (16:9)", kind: "covers" },
+    { type: "image", key: "poster", label: "Вертикальная обложка (2:3)", kind: "covers" },
+    {
+      type: "multi",
+      key: "cases",
+      label: "Связанные кейсы",
+      options: (c.gameCases ?? []).map((x) => ({ value: x.id, label: t(x.title, "ru") || t(x.title, "en") || x.id })),
+      hint: "Появятся внизу страницы игры. Кейс, в котором выбрана эта игра, показывается и так.",
+    },
+    { type: "checkbox", key: "draft", label: "Черновик: скрыть от посетителей" },
+  ],
+});
+
+export const gameCaseSettings = (path: Path): SettingsSpec => ({
+  title: "Кейс",
+  path,
+  fields: (c: Content): FieldSpec[] => [
+    ...slugField(c, path, "cases"),
+    { type: "month", key: "date", label: "Дата" },
+    { type: "image", key: "cover", label: "Обложка", kind: "covers" },
+    {
+      type: "select",
+      key: "game",
+      label: "Игра",
+      options: [
+        { value: "", label: "— не выбрана —" },
+        ...(c.games ?? []).map((g) => ({ value: g.id, label: t(g.title, "ru") || t(g.title, "en") || g.id })),
+      ],
+    },
+    { type: "checkbox", key: "draft", label: "Черновик: скрыть от посетителей" },
+  ],
+});
+
+const STATUS_KEYS: Record<(typeof GAME_STATUSES)[number], UiKey> = {
+  released: "statusReleased",
+  earlyAccess: "statusEarlyAccess",
+  development: "statusDevelopment",
+  prototype: "statusPrototype",
+  concept: "statusConcept",
+};
+
 const DESIGN_NAMES: Record<Design, string> = {
   minimal: "Минимал — белый, как в исходном макете",
   editorial: "Журнал — тёплая бумага, антиква",
@@ -197,3 +280,4 @@ export const designSwitchSettings: SettingsSpec = {
     ];
   },
 };
+

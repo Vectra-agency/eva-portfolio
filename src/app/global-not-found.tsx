@@ -7,6 +7,7 @@ import type { Content } from "@/lib/types";
 import "@/styles/site.css";
 import "@/styles/minimal.css";
 import "@/styles/studio.css";
+import "@/styles/game.css";
 
 export const metadata: Metadata = {
   title: "404",
