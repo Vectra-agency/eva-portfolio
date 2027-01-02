@@ -4300,6 +4300,21 @@
     },
     "awards": [
       {
+        "id": "award-b2ueifg",
+        "title": {
+          "ru": "3-е место в DevRel Hack 2.0",
+          "en": "3rd Place in DevRel Hack 2.0",
+          "ko": "DevRel Hack 2.0 해커톤 3위"
+        },
+        "description": {
+          "ru": "Дизайнер и аналитик проекта по разработке CRM-системы для работы с участниками IT-сообщества компании.",
+          "en": "Designer and analyst on a project to develop a CRM system for managing a company's IT community.",
+          "ko": "기업의 IT 커뮤니티 구성원 관리를 위한 CRM 시스템 개발 프로젝트에 디자이너 및 분석가로 참여."
+        },
+        "year": "2023",
+        "featured": true
+      },
+      {
         "id": "award-l1jnc02",
         "title": {
           "ru": "Midnight Meadow — выбор редакции",
@@ -4324,31 +4339,6 @@
           "ko": "Editor’s Pick / Storybook 3D Gem"
         },
         "url": "https://duomika.com/play/midnight-meadow-pho2"
-      },
-      {
-        "id": "award-j312kis",
-        "title": {
-          "ru": "Founding Creator №66",
-          "en": "Founding Creator No. 66",
-          "ko": "Founding Creator 66번"
-        },
-        "description": {
-          "ru": "Один из первых авторов платформы. Значок Founding Creator отображается в профиле и на играх.",
-          "en": "One of the platform’s early creators. The Founding Creator badge recognises participation.",
-          "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다."
-        },
-        "year": "2026",
-        "featured": true,
-        "organizer": {
-          "ru": "Netcade",
-          "en": "Netcade",
-          "ko": "Netcade"
-        },
-        "place": {
-          "ru": "Постоянный статус автора",
-          "en": "Permanent creator badge",
-          "ko": "영구 창작자 배지"
-        }
       },
       {
         "id": "award-z0sh7l3",
@@ -4376,19 +4366,29 @@
         }
       },
       {
-        "id": "award-b2ueifg",
+        "id": "award-j312kis",
         "title": {
-          "ru": "3-е место в DevRel Hack 2.0",
-          "en": "3rd Place in DevRel Hack 2.0",
-          "ko": "DevRel Hack 2.0 해커톤 3위"
+          "ru": "Founding Creator №66",
+          "en": "Founding Creator No. 66",
+          "ko": "Founding Creator 66번"
         },
         "description": {
-          "ru": "Дизайнер и аналитик проекта по разработке CRM-системы для работы с участниками IT-сообщества компании.",
-          "en": "Designer and analyst on a project to develop a CRM system for managing a company's IT community.",
-          "ko": "기업의 IT 커뮤니티 구성원 관리를 위한 CRM 시스템 개발 프로젝트에 디자이너 및 분석가로 참여."
+          "ru": "Один из первых авторов платформы. Значок Founding Creator отображается в профиле и на играх.",
+          "en": "One of the platform’s early creators. The Founding Creator badge recognises participation.",
+          "ko": "플랫폼의 초기 창작자에게 주어진 Founding Creator 배지입니다."
         },
-        "year": "2023",
-        "featured": false
+        "year": "2026",
+        "featured": true,
+        "organizer": {
+          "ru": "Netcade",
+          "en": "Netcade",
+          "ko": "Netcade"
+        },
+        "place": {
+          "ru": "Постоянный статус автора",
+          "en": "Permanent creator badge",
+          "ko": "영구 창작자 배지"
+        }
       }
     ],
     "publications": {
