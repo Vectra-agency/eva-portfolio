@@ -4535,7 +4535,7 @@
             "en": "The official Duomika mid-jam community post on 30 December highlighted Eva’s learning story and 50 puzzles with letters from woodland residents.",
             "ko": "12월 30일 Duomika의 공식 커뮤니티 게시물이 에바의 학습 과정과 숲속 주민의 편지를 담은 50개의 퍼즐을 소개했다."
           },
-          "cover": "/uploads/covers/duomika-community-93azxi.webp",
+          "cover": "/uploads/covers/07-duomika-community-en-8iet8n.webp",
           "links": {
             "en": "https://duomika.com/community/p-1798603361020-y94c"
           },
@@ -4545,7 +4545,15 @@
             "en": "Jack / Duomika",
             "ko": "Jack / Duomika"
           },
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/07-duomika-community-ru-tawzyq.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/07-duomika-community-ko-umgxzf.webp"
+            }
+          }
         },
         {
           "id": "pub-w1z5wr4",
@@ -4566,12 +4574,20 @@
             "en": "An entry for the daily logic game about arranging rare objects in the GameSlash directory.",
             "ko": "희귀 물건을 정리하는 일일 논리 퍼즐 게임의 GameSlash 소개 페이지."
           },
-          "cover": "/uploads/covers/gameslash-curiosity-kd25p5.webp",
+          "cover": "/uploads/covers/06-gameslash-curiosity-en-sotsdt.webp",
           "links": {
             "en": "https://gameslash.app/en/item/2edae971-fae1-4860-87c2-c1b558dd6041"
           },
           "featured": false,
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/06-gameslash-curiosity-ru-mcol9y.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/06-gameslash-curiosity-ko-3vr1pz.webp"
+            }
+          }
         },
         {
           "id": "pub-185vcme",
@@ -4592,12 +4608,20 @@
             "en": "An entry for the atmospheric paper-boat adventure in the GameSlash directory.",
             "ko": "종이배의 여정을 그린 분위기 있는 어드벤처 게임의 GameSlash 소개 페이지."
           },
-          "cover": "/uploads/covers/gameslash-float-tozmqe.webp",
+          "cover": "/uploads/covers/05-gameslash-float-en-sud5u7.webp",
           "links": {
             "en": "https://gameslash.app/en/item/558c4b4b-cf43-4d88-af8f-75af21880b06"
           },
           "featured": false,
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/05-gameslash-float-ru-y1uxps.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/05-gameslash-float-ko-ehq366.webp"
+            }
+          }
         },
         {
           "id": "pub-xv6dy34",
@@ -4618,12 +4642,20 @@
             "en": "An entry for the winter puzzle game in the international browser game directory GameSlash.",
             "ko": "국제 브라우저 게임 디렉터리 GameSlash에 소개된 겨울 퍼즐 게임."
           },
-          "cover": "/uploads/covers/gameslash-midnight-x6ukbz.webp",
+          "cover": "/uploads/covers/04-gameslash-midnight-en-ey11cw.webp",
           "links": {
             "en": "https://gameslash.app/en/item/6e9b7a6f-6274-4046-833b-9cba0f651e4f"
           },
           "featured": false,
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/04-gameslash-midnight-ru-1vgonp.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/04-gameslash-midnight-ko-09dmfk.webp"
+            }
+          }
         },
         {
           "id": "pub-ytqvjy0",
@@ -4644,7 +4676,7 @@
             "en": "An AI-assisted digital artwork presented at THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026. Exhibition: https://thirdplat.com/open-call/2026-12-reflection-ai/ · Artwork: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
             "ko": "2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개된 AI 활용 디지털 작품. 전시: https://thirdplat.com/open-call/2026-12-reflection-ai/ · 작품: https://thirdplat.com/artwork/vasilisa-and-the-machine/."
           },
-          "cover": "/uploads/covers/thirdplat-vasilisa-original-dxgz2q.webp",
+          "cover": "/uploads/covers/08-thirdplat-vasilisa-en-mxo81u.webp",
           "links": {
             "en": "https://thirdplat.com/artwork/vasilisa-and-the-machine/"
           },
@@ -4657,6 +4689,14 @@
           "language": "EN",
           "files": {
             "en": "/uploads/files/thirdplat-vasilisa-8qs60c.jpg"
+          },
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/08-thirdplat-vasilisa-ru-4dkm42.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/08-thirdplat-vasilisa-ko-2pkxr7.webp"
+            }
           }
         },
         {
@@ -4678,7 +4718,7 @@
             "en": "A post about The Curiosity Shop and connecting with fellow creators of daily puzzles.",
             "ko": "The Curiosity Shop을 소개하고 다른 일일 퍼즐 창작자들의 작품을 만나기 위한 글입니다."
           },
-          "cover": null,
+          "cover": "/uploads/covers/09-dev-daily-puzzle-en-1o432q.webp",
           "links": {
             "en": "https://dev.to/eva_53/anyone-else-making-a-daily-puzzle-for-the-fresh-batch-jam-4b5d"
           },
@@ -4688,7 +4728,15 @@
             "en": "Eva Rovenskaia",
             "ko": "Eva Rovenskaia"
           },
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/09-dev-daily-puzzle-ru-2hu7ix.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/09-dev-daily-puzzle-ko-z9dnvl.webp"
+            }
+          }
         },
         {
           "id": "pub-652pio7",
@@ -4709,7 +4757,7 @@
             "en": "A personal devlog about making my first updates to two games in response to player feedback.",
             "ko": "플레이어의 피드백을 반영해 두 게임을 처음 업데이트한 과정에 대한 개발 일지입니다."
           },
-          "cover": null,
+          "cover": "/uploads/covers/10-dev-updates-en-cqj1qu.webp",
           "links": {
             "en": "https://dev.to/eva_53/my-first-game-updates-taught-me-to-let-go-of-little-things-2mlf"
           },
@@ -4719,7 +4767,15 @@
             "en": "Eva Rovenskaia",
             "ko": "Eva Rovenskaia"
           },
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/10-dev-updates-ru-x2tksi.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/10-dev-updates-ko-k3j97n.webp"
+            }
+          }
         },
         {
           "id": "pub-i9ouavc",
@@ -4740,7 +4796,7 @@
             "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
             "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
           },
-          "cover": "/uploads/covers/duomika-editorial-jmefyn.webp",
+          "cover": "/uploads/covers/03-duomika-editors-pick-en-qlwvdl.webp",
           "links": {
             "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
           },
@@ -4750,7 +4806,15 @@
             "en": "Duomika",
             "ko": "Duomika"
           },
-          "language": "EN"
+          "language": "EN",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/03-duomika-editors-pick-ru-c2285o.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/03-duomika-editors-pick-ko-3a9w6j.webp"
+            }
+          }
         },
         {
           "id": "pub-lx4d1me",
@@ -4771,7 +4835,7 @@
             "en": "The Korean gaming outlet covered the paper boat game. The editor shared the link and confirmation on 31 December 2026.",
             "ko": "한국 게임 매체에서 종이배 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
           },
-          "cover": "/uploads/covers/gigle-float-phw3ud.webp",
+          "cover": "/uploads/covers/02-gigle-float-en-fcyr0w.webp",
           "links": {
             "ko": "https://gigle.kr/news/float-to-dawn-intro"
           },
@@ -4781,7 +4845,15 @@
             "en": "Gigle",
             "ko": "Gigle"
           },
-          "language": "KO"
+          "language": "KO",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/02-gigle-float-ru-wth1pe.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/02-gigle-float-ko-htbln0.webp"
+            }
+          }
         },
         {
           "id": "pub-6dt4lu4",
@@ -4802,7 +4874,7 @@
             "en": "The Korean gaming outlet covered the game. The editor shared the link and confirmation on 31 December 2026.",
             "ko": "한국 게임 매체에서 이 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
           },
-          "cover": "/uploads/covers/gigle-midnight-7d01dz.webp",
+          "cover": "/uploads/covers/01-gigle-midnight-en-0itvjm.webp",
           "links": {
             "ko": "https://gigle.kr/news/midnight-meadow-intro"
           },
@@ -4812,7 +4884,15 @@
             "en": "Gigle",
             "ko": "Gigle"
           },
-          "language": "KO"
+          "language": "KO",
+          "versions": {
+            "ru": {
+              "cover": "/uploads/covers/01-gigle-midnight-ru-3r9tdn.webp"
+            },
+            "ko": {
+              "cover": "/uploads/covers/01-gigle-midnight-ko-2z88c5.webp"
+            }
+          }
         }
       ]
     },
@@ -4826,15 +4906,15 @@
         },
         "format": "PDF",
         "kind": "file",
-        "file": "/uploads/files/eva-rovenskaia-game-portfolio-en-v4-23l8sz.pdf",
+        "file": "/uploads/files/eva-rovenskaia-game-portfolio-en-v5-ybdp48.pdf",
         "url": "",
         "versions": {
           "ru": {
-            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ru-v4-8tey0c.pdf",
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ru-v5-d59qcc.pdf",
             "url": ""
           },
           "ko": {
-            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ko-v4-bnrg8y.pdf",
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ko-v5-v5ya12.pdf",
             "url": ""
           }
         }
