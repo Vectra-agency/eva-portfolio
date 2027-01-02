@@ -3926,7 +3926,7 @@
         },
         "released": "2027-01",
         "status": "released",
-        "cover": "/uploads/covers/the-curiosity-shop-landscape-poster-ppjhdr.webp",
+        "cover": "/uploads/covers/the-curiosity-shop-official-cover-pxizla.webp",
         "poster": "/uploads/covers/the-curiosity-shop-portrait-poster-axz7r3.webp",
         "trailer": {
           "mp4": "/uploads/media/the-curiosity-shop-landscape-trailer-with-sound-d78wuk.mp4",
@@ -5020,11 +5020,13 @@
       "about",
       "experience",
       "games",
+      "custom:digital",
       "awards",
       "cases",
       "education",
       "certificates",
       "publications",
+      "custom:sec-0mk7fgg",
       "contacts",
       "downloads"
     ],
@@ -5054,6 +5056,41 @@
           "ko": "디지털 프로젝트"
         },
         "items": []
+      },
+      {
+        "id": "sec-0mk7fgg",
+        "slug": "author-articles",
+        "title": {
+          "ru": "Авторские статьи",
+          "en": "Author Articles",
+          "ko": "저자 글"
+        },
+        "nav": {
+          "ru": "Авторские статьи",
+          "en": "Author Articles",
+          "ko": "저자 글"
+        },
+        "intro": {},
+        "link": {
+          "ru": "Все авторские статьи",
+          "en": "All author articles",
+          "ko": "모든 저자 글"
+        },
+        "pageTitle": {},
+        "items": [
+          {
+            "id": "work-bpx3vgl",
+            "title": {},
+            "subtitle": {},
+            "date": "",
+            "description": {},
+            "tags": {},
+            "cover": null,
+            "materials": [],
+            "featured": true,
+            "draft": true
+          }
+        ]
       }
     ]
   }
