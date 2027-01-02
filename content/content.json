@@ -5974,6 +5974,221 @@
                 "cover": "/uploads/covers/17-playtested-fair-puzzle-ko-2lj4ze.webp"
               }
             }
+          },
+          {
+            "id": "work-ujz7627",
+            "title": {
+              "ru": "Путь бумажного кораблика до рассвета",
+              "en": "The paper boat’s journey to dawn",
+              "ko": "종이배가 새벽까지 흐르는 길"
+            },
+            "subtitle": {
+              "ru": "Zampety · 02.01.2027",
+              "en": "Zampety · 1/2/2027",
+              "ko": "Zampety · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Воспоминания о бумажных корабликах, превратившиеся в игру, и доработка управления, воды и загрузки по отзывам.",
+              "en": "How a childhood memory became a game, with feedback-driven improvements to touch controls, water reflections and loading.",
+              "ko": "어린 시절의 종이배 기억을 게임으로 옮기고, 피드백을 반영해 터치 조작과 물의 반사, 로딩을 다듬은 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/18-zampety-paper-boat-en-p8hlpa.webp",
+            "materials": [
+              {
+                "id": "file-dwf700x",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://zampety.com/?tab=devlog&devlog=edd9acb7-52f8-4212-887d-01f5d693a0c7"
+              }
+            ],
+            "featured": false,
+            "category": "cat-float-to-dawn",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/18-zampety-paper-boat-ru-o5yxe7.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/18-zampety-paper-boat-ko-7f790r.webp"
+              }
+            }
+          },
+          {
+            "id": "work-zork8ov",
+            "title": {
+              "ru": "Головоломка, дарящая тепло маленьким лесным домам",
+              "en": "A puzzle bringing warmth to little woodland homes",
+              "ko": "숲속의 작은 집에 온기를 전하는 퍼즐"
+            },
+            "subtitle": {
+              "ru": "Zampety · 02.01.2027",
+              "en": "Zampety · 1/2/2027",
+              "ko": "Zampety · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Как обратная связь помогла сделать доставку подарков и скольжение яснее, оставив удовольствие самостоятельного поиска.",
+              "en": "How player feedback clarified gift delivery and ice sliding without spoiling the pleasure of solving puzzles.",
+              "ko": "선물 배달과 얼음 위 이동을 명확하게 개선하면서 스스로 길을 찾는 즐거움을 지킨 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/19-zampety-woodland-warmth-en-jcfj6z.webp",
+            "materials": [
+              {
+                "id": "file-jjfi6dx",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://zampety.com/?tab=devlog&devlog=eba20f68-030b-41d8-9219-5306f5e81853"
+              }
+            ],
+            "featured": false,
+            "category": "cat-midnight-meadow",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/19-zampety-woodland-warmth-ru-lc8mv9.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/19-zampety-woodland-warmth-ko-rt9am1.webp"
+              }
+            }
+          },
+          {
+            "id": "work-iqv0r0h",
+            "title": {
+              "ru": "Маленький магазин редкостей, открывающийся раз в день",
+              "en": "A little curiosities shop that opens once a day",
+              "ko": "하루 한 번 문을 여는 작은 수집품 가게"
+            },
+            "subtitle": {
+              "ru": "Zampety · 02.01.2027",
+              "en": "Zampety · 1/2/2027",
+              "ko": "Zampety · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "От любви к порядку к ежедневным головоломкам, письмам куратора и ощущению живого магазина.",
+              "en": "Turning the pleasure of tidying into a daily logic puzzle with curator letters and glimpses of shop life.",
+              "ko": "정리의 즐거움을 하루 한 번의 논리 퍼즐로 옮기고, 큐레이터의 편지로 살아 있는 가게를 만든 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/20-zampety-daily-shop-en-c5hv4q.webp",
+            "materials": [
+              {
+                "id": "file-x5fw77i",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://zampety.com/?tab=devlog&devlog=115de6a2-fa75-4bfa-92b8-9767acc08156"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/20-zampety-daily-shop-ru-bpr22i.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/20-zampety-daily-shop-ko-zk08tl.webp"
+              }
+            }
+          },
+          {
+            "id": "work-zm1r9vn",
+            "title": {
+              "ru": "Что стало интереснее после первой игры: работа с небольшими отзывами",
+              "en": "What became more interesting after making my first game: applying small pieces of feedback",
+              "ko": "첫 게임을 만든 뒤 더 재미있어진 일: 작은 피드백을 반영하는 과정"
+            },
+            "subtitle": {
+              "ru": "VibeGame · 02.01.2027",
+              "en": "VibeGame · 1/2/2027",
+              "ko": "VibeGame · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Что изменилось в первых двух играх после отзывов игроков: ясность правил, автоматическое скольжение, управление и производительность.",
+              "en": "Feedback on the first two games helped clarify rules and refine touch controls, visuals and performance.",
+              "ko": "첫 두 게임에 대한 플레이어 피드백을 바탕으로 규칙의 명확성과 조작, 그래픽, 성능을 개선한 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/21-vibegame-feedback-en-mgg7qn.webp",
+            "materials": [
+              {
+                "id": "file-ksgvkkw",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://vibegame.kr/community/ea70132e-df40-41ad-902c-66ef9907edb7"
+              }
+            ],
+            "featured": false,
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/21-vibegame-feedback-ru-rny78c.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/21-vibegame-feedback-ko-mi4fh4.webp"
+              }
+            }
+          },
+          {
+            "id": "work-m8b0fay",
+            "title": {
+              "ru": "Я превратила удовольствие от порядка в ежедневную головоломку",
+              "en": "I turned the pleasure of tidying into a daily puzzle",
+              "ko": "정리하는 즐거움을 하루 한 번의 퍼즐로 만들었습니다"
+            },
+            "subtitle": {
+              "ru": "VibeGame · 02.01.2027",
+              "en": "VibeGame · 1/2/2027",
+              "ko": "VibeGame · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Как любовь к расстановке вещей стала спокойной ежедневной головоломкой с редкостями и маленькими историями.",
+              "en": "A daily puzzle inspired by the quiet pleasure of putting things in order, with curiosities and little stories.",
+              "ko": "물건을 정리하는 소소한 즐거움에서 시작된 하루 한 번의 희귀품 퍼즐과 작은 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/22-vibegame-tidying-en-ayopu2.webp",
+            "materials": [
+              {
+                "id": "file-0fdbe4c",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://vibegame.kr/community/6478aee3-70b2-4a48-991b-29167d351c97"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/22-vibegame-tidying-ru-6jfw1u.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/22-vibegame-tidying-ko-ihe261.webp"
+              }
+            }
           }
         ],
         "categories": [
