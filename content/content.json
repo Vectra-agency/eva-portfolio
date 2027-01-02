@@ -5203,15 +5203,46 @@
         "items": [
           {
             "id": "work-bpx3vgl",
-            "title": {},
-            "subtitle": {},
-            "date": "",
-            "description": {},
+            "title": {
+              "ru": "В последние дни 2026 года я открыла новый мир: создание игр",
+              "en": "In the last days of 2026, I discovered a whole new world: making games",
+              "ko": "2026년의 마지막 날들, 게임 제작이라는 새로운 세상을 발견했다"
+            },
+            "subtitle": {
+              "ru": "DEV · 30.12.2026",
+              "en": "DEV · December 30, 2026",
+              "ko": "DEV · 2026년 12월 30일"
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "О том, как обучение игровому сторителлингу и первые отзывы превратили создание игр в новое увлечение.",
+              "en": "How game storytelling courses, first projects and player feedback led to a new creative hobby.",
+              "ko": "게임 스토리텔링 수업과 첫 프로젝트, 이용자 피드백을 통해 게임 제작이라는 새로운 취미를 발견한 이야기."
+            },
             "tags": {},
-            "cover": null,
-            "materials": [],
+            "cover": "/uploads/covers/01-dev-new-world-en-2a0urz.webp",
+            "materials": [
+              {
+                "id": "file-rdir5as",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/in-the-last-days-of-2026-i-discovered-a-whole-new-world-making-games-ag4"
+              }
+            ],
             "featured": true,
-            "draft": true
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/01-dev-new-world-ru-ks9geb.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/01-dev-new-world-ko-h9uscc.webp"
+              }
+            }
           }
         ],
         "categories": [
@@ -5245,6 +5276,14 @@
               "ru": "The Curiosity Shop",
               "en": "The Curiosity Shop",
               "ko": "The Curiosity Shop"
+            }
+          },
+          {
+            "id": "cat-ichd6pm",
+            "label": {
+              "ru": "The Morning Woofs",
+              "en": "The Morning Woofs",
+              "ko": "The Morning Woofs"
             }
           }
         ]
