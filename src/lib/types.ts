@@ -42,6 +42,12 @@ export type GameSectionId = (typeof GAME_SECTION_IDS)[number];
 export type SectionId = MainSectionId | GameSectionId;
 
 /**
+ * A section of a home page: a built-in one, or one the owner created (`custom:{id}`, see
+ * CustomSection). `sectionOrder` lists these.
+ */
+export type SectionKey = SectionId | `custom:${string}`;
+
+/**
  * Sections whose items can be taken off the home page (`featured: false`): they stay on the
  * section's own page, /{lang}/{section}, which lists all of them.
  */
@@ -91,13 +97,27 @@ export interface Listed {
   draft?: boolean;
 }
 
-/** A file to download or open (a diploma, a press kit ZIP), or an external link when `file` is null. */
-export interface Attachment {
-  id: string;
-  title: L;
+/** A file, or a link when `file` is null: one language's own version of a material. */
+export interface MaterialVersion {
   file: string | null;
   url: string;
 }
+
+/**
+ * A material under a card: a file (a picture, a PDF, a document, a video) or an external link, with a
+ * caption in each language. Like a download, it may have its own version for some languages, shown to
+ * their visitors instead of the main one.
+ */
+export interface Material extends MaterialVersion {
+  id: string;
+  title: L;
+  versions?: Partial<Record<Locale, MaterialVersion>>;
+  /** A video shot vertically (9:16). */
+  vertical?: boolean;
+}
+
+/** A file to download or open (a diploma, a press kit ZIP), or an external link: a material. */
+export type Attachment = Material;
 
 /** A picture of a gallery (screenshots, promo art, photos from an award ceremony). */
 export interface GalleryImage {
@@ -142,6 +162,8 @@ export interface PublicationVersion {
 }
 
 export interface Publication extends Listed {
+  /** Captioned links and files under the card. */
+  materials?: Material[];
   id: string;
   category: string;
   title: L;
@@ -166,6 +188,8 @@ export interface Publication extends Listed {
  * the sources, her own part and the result.
  */
 export interface CaseStudy extends Listed {
+  /** Captioned links and files under the card. */
+  materials?: Material[];
   id: string;
   title: L;
   /** Where it was published, or for whom. */
@@ -190,6 +214,8 @@ export interface CaseStudy extends Listed {
 }
 
 export interface EducationItem extends Listed {
+  /** Captioned links and files under the card. */
+  materials?: Material[];
   id: string;
   /** The course or the field of study. */
   title: L;
@@ -227,6 +253,8 @@ export interface Certificate extends CertificateVersion {
 }
 
 export interface Achievement extends Listed {
+  /** Captioned links and files under the card. */
+  materials?: Material[];
   id: string;
   title: L;
   description: L;
@@ -336,6 +364,8 @@ export interface GameAward {
 /** A game of hers: a card on the home page and a page of its own, /ru/gamedev/games/{slug}. */
 export interface Game extends Listed {
   id: string;
+  /** Captioned links and files on the card and the page. */
+  materials?: Material[];
   /** The page's address (latin letters, digits, "-"); empty: the id. */
   slug: string;
   title: L;
@@ -411,6 +441,8 @@ export type CaseBlock = { id: string; heading: L } & (
 /** A case of the game portfolio: a card and a page of its own, /ru/gamedev/cases/{slug}. */
 export interface GameCase extends Listed {
   id: string;
+  /** Captioned links and files on the card. */
+  materials?: Material[];
   slug: string;
   title: L;
   summary: L;
@@ -527,8 +559,52 @@ export const UI_KEYS = [
   "skillsGained",
   "author",
   "watchVideo",
+  // Materials under cards: what a material is called when it has no caption; the game page's block.
+  "materialLink",
+  "materialFile",
+  "materialImage",
+  "materialVideo",
+  "gameMaterials",
 ] as const;
 export type UiKey = (typeof UI_KEYS)[number];
+
+/** A card of a section the owner created. */
+export interface CustomItem extends Listed {
+  id: string;
+  title: L;
+  /** The small line above the title: a kind of work, a client, a platform. */
+  subtitle: L;
+  /** YYYY-MM, or empty. */
+  date: string;
+  description: L;
+  /** Separated by "·". */
+  tags: L;
+  cover: string | null;
+  /** Its own cover for some languages. */
+  versions?: Partial<Record<Locale, PublicationVersion>>;
+  materials: Material[];
+}
+
+/**
+ * A section the owner created in the editor, in either portfolio: a block of cards on the home page
+ * (the featured ones), its own page with all of them (/ru/{slug}, /ru/gamedev/{slug}) and a menu item.
+ */
+export interface CustomSection {
+  id: string;
+  /** Its page's address and its anchor on the home page: latin letters, digits, "-". */
+  slug: string;
+  title: L;
+  /** The menu item; empty: not in the menu. */
+  nav: L;
+  /** A line under the title, on the home page and on its own page. */
+  intro: L;
+  /** The link from the home page to its own page ("All digital projects"). */
+  link: L;
+  /** The heading of its own page; empty: the title. */
+  pageTitle: L;
+  hidden?: boolean;
+  items: CustomItem[];
+}
 
 /** "About me" of the game portfolio, under its first screen. */
 export interface About {
@@ -586,7 +662,9 @@ export interface Content {
   hero: { eyebrow: L; name: L; title: L; tags: L; greeting?: L; photo: string | null };
   sections: Partial<Record<SectionId, SectionMeta>>;
   /** Order of the sections on the home page; missing ones keep their place from SECTION_IDS. */
-  sectionOrder?: SectionId[];
+  sectionOrder?: SectionKey[];
+  /** Sections the owner created, placed by `sectionOrder`. */
+  customSections?: CustomSection[];
   experience: ExperienceItem[];
   publications: { categories: Category[]; items: Publication[] };
   cases: CaseStudy[];

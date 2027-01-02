@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LANG_COOKIE, detectLocale, isLocale } from "@/lib/i18n";
+import content from "@content/content.json";
 import { DEFAULT_DESIGN_SEGMENT, GAME_PAGES, GAME_SEGMENT, SITE_PAGES, isDesign } from "@/lib/content";
+import { contentSlugs } from "@/lib/routes";
+import type { Content } from "@/lib/types";
+
+/** Addresses of created sections, games and cases: built into the proxy, which every publish rebuilds. */
+const SLUGS = contentSlugs(content as unknown as Content);
 
 /**
  * - "/", "/certificates", "/studio", "/studio/certificates" → the visitor's language: /ko, /ru or /en (+ the rest).
@@ -9,16 +15,20 @@ import { DEFAULT_DESIGN_SEGMENT, GAME_PAGES, GAME_SEGMENT, SITE_PAGES, isDesign 
  * - "/ru/_…" is the internal address of the above, so it redirects back to the public one.
  * - The game portfolio is the same under /gamedev: "/ru/gamedev", "/ru/studio/gamedev/games",
  *   "/ru/gamedev/games/{slug}", "/ru/gamedev/cases/{slug}"; "/gamedev" picks the language.
+ * - "/ru/{slug}", "/ru/gamedev/{slug}": the pages of sections the owner created.
  * - anything else that looks like a page → the 404 page.
  */
 export function proxy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
   const url = req.nextUrl.clone();
-  const onePage = (rest: string[], pages: readonly string[]) =>
-    rest.length === 0 || (rest.length === 1 && rest[0] !== "home" && pages.includes(rest[0]));
+  // A built-in page, or the page of a section the owner created.
+  const onePage = (rest: string[], pages: readonly string[], custom: Set<string>) =>
+    rest.length === 0 || (rest.length === 1 && rest[0] !== "home" && (pages.includes(rest[0]) || custom.has(rest[0])));
   const isGamePage = (rest: string[]) =>
-    onePage(rest, GAME_PAGES) || (rest.length === 2 && (rest[0] === "games" || rest[0] === "cases") && /^[\w-]{1,80}$/.test(rest[1]));
-  const isPage = (rest: string[]) => onePage(rest, SITE_PAGES) || (rest[0] === GAME_SEGMENT && isGamePage(rest.slice(1)));
+    onePage(rest, GAME_PAGES, SLUGS.gameCustom) ||
+    (rest.length === 2 && ((rest[0] === "games" && SLUGS.games.has(rest[1])) || (rest[0] === "cases" && SLUGS.cases.has(rest[1]))));
+  const isPage = (rest: string[]) =>
+    onePage(rest, SITE_PAGES, SLUGS.mainCustom) || (rest[0] === GAME_SEGMENT && isGamePage(rest.slice(1)));
 
   if (isLocale(parts[0])) {
     const [locale, ...rest] = parts;

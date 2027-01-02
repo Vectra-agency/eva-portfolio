@@ -7,7 +7,7 @@ import { AddButton, DraftBadge, EditableImage, Img, ItemTools, Raw, T } from "@/
 import { BackLink, PageLink, PageShell } from "./Chrome";
 import { GameCaseMini } from "./GameCases";
 import { ArrowUpRightIcon, ChevronIcon, GamepadIcon, PlatformIcon, QuoteIcon, TrophyIcon } from "./Icons";
-import { AttachmentList, EditableVideo, Gallery, TagLine, hasVideo } from "./Media";
+import { AttachmentList, EditableVideo, Gallery, MaterialList, TagLine, hasVideo } from "./Media";
 import { Section } from "./Section";
 import { EmptyNote, FeaturedTools, MoreLink, OffHomeBadge, style, useFeatured } from "./Sections";
 import { useSite } from "./SiteContext";
@@ -130,9 +130,19 @@ function GameCard({ g, index, order, style: s }: { g: Game; index: number; order
         </h3>
         <T path={[...base, "summary"]} as="p" className="game-card__summary" multiline placeholder="Коротко об игре: 1–2 предложения" />
         <TagLine path={[...base, "platforms"]} className="game-card__tags" placeholder="Платформы через « · »" hint="Платформы: разделяйте точкой «·»" />
-        <PageLink page={page} className="game-card__more">
-          {edit ? "Открыть страницу игры" : t(content.ui.gameMore, locale)} <ChevronIcon />
-        </PageLink>
+        <MaterialList path={[...base, "materials"]} addLabel="Материал" />
+        {edit ? (
+          <span className="game-card__more-edit">
+            <T path={["ui", "gameMore"]} className="game-card__more-label" />
+            <PageLink page={page} className="game-card__more">
+              Открыть страницу игры <ChevronIcon />
+            </PageLink>
+          </span>
+        ) : (
+          <PageLink page={page} className="game-card__more">
+            {t(content.ui.gameMore, locale)} <ChevronIcon />
+          </PageLink>
+        )}
         {edit && (!onHome(g) || g.draft) && (
           <span className="pub__badges">
             <OffHomeBadge item={g} />
@@ -414,7 +424,11 @@ export function GamePage({ id }: { id: string }) {
         <Gallery path={[...base, "gallery"]} addLabel="Скриншоты и промо" what="изображение" />
       </GameBlock>
 
-      <GameBlock label="gamePressKit" show={g.pressKit.some((x) => x.file || x.url.trim())}>
+      <GameBlock label="gameMaterials" show={(g.materials ?? []).some((x) => x.file || x.url?.trim() || Object.values(x.versions ?? {}).some((v) => v?.file || v?.url?.trim()))}>
+        <MaterialList path={[...base, "materials"]} variant="rows" addLabel="Материал (файл, изображение, видео)" />
+      </GameBlock>
+
+      <GameBlock label="gamePressKit" show={g.pressKit.some((x) => x.file || x.url.trim() || Object.values(x.versions ?? {}).some((v) => v?.file || v?.url?.trim()))}>
         <AttachmentList path={[...base, "pressKit"]} addLabel="Файл пресс-кита (PDF, ZIP, изображения, видео)" />
       </GameBlock>
 

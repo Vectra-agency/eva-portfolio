@@ -503,8 +503,10 @@ html[data-design="studio"] .xp__badge {
   z-index: 100;
   transform: translateX(-50%);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
   width: max-content;
   max-width: calc(100vw - 24px);
   padding: 8px 8px 8px 10px;
@@ -527,6 +529,8 @@ html[data-design="studio"] .xp__badge {
 
 .admin-bar__group {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 6px;
 }
@@ -1062,8 +1066,12 @@ html[data-design="studio"] .xp__badge {
     padding: 6px 8px;
   }
 
+  .seg--design .seg__label {
+    display: none;
+  }
+
   .is-editing {
-    padding-bottom: 170px;
+    padding-bottom: 230px;
   }
 }
 
@@ -1338,4 +1346,91 @@ html[data-design="studio"] .archive-list--downloads {
 /* The preview shows the page as visitors will: links inside the site open here. */
 .admin-preview {
   min-height: 100vh;
+}
+
+/* ───────── Created sections, materials, all texts ───────── */
+
+.ed-add-section {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.ed-btn--danger:hover {
+  background: #b3261e !important;
+  color: #fff !important;
+}
+
+.game-card__more-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+}
+
+.game-card__more-edit .game-card__more {
+  margin-top: 0;
+  opacity: 0.7;
+}
+
+.game-card__more-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.material-edit .attachment {
+  flex-wrap: wrap;
+}
+
+.material-edit__which {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.material-edit__which.is-own {
+  background: #dbe7ff;
+  color: #1f4bb8;
+}
+
+.material-edit__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.dialog--wide {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.texts__search {
+  margin: 0 24px 8px;
+  width: calc(100% - 48px);
+}
+
+.texts__group + .texts__group {
+  margin-top: 18px;
+}
+
+.texts__title {
+  position: sticky;
+  top: -1px;
+  z-index: 1;
+  margin: 0 0 8px;
+  padding: 6px 0;
+  background: var(--paper);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.texts__entry {
+  margin-bottom: 10px;
 }

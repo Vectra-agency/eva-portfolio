@@ -55,13 +55,13 @@ export function useReveal() {
 }
 
 export function Footer() {
-  const { locale, content } = useSite();
+  const { locale, content, edit } = useSite();
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
         <T path={["footer", "text"]} as="p" className="site-footer__text" />
-        <a href="#top" className="site-footer__top">
-          {t(content.ui.toTop, locale)} <ArrowUpIcon />
+        <a href="#top" className="site-footer__top" onClick={(e) => edit && e.preventDefault()}>
+          {edit ? <T path={["ui", "toTop"]} /> : t(content.ui.toTop, locale)} <ArrowUpIcon />
         </a>
       </div>
     </footer>

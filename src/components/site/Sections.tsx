@@ -33,7 +33,7 @@ import type {
   Publication,
 } from "@/lib/types";
 import { AddButton, DraftBadge, EditableImage, ItemTools, LocalizedImage, Raw, T } from "@/components/edit/Editable";
-import { ATTACHMENT_ACCEPT, AttachmentList, FileChip, Gallery, LinkChip, TagLine, UrlInput, useFilePicker } from "./Media";
+import { ATTACHMENT_ACCEPT, AttachmentList, FileChip, Gallery, LinkChip, MaterialList, TagLine, UrlInput, useFilePicker } from "./Media";
 import { visibleCertificates } from "./visibility";
 import { CertGrid, newCertificate, useZipDownload } from "./Certificates";
 import {
@@ -225,11 +225,11 @@ export function ExperienceList({ all = false }: { all?: boolean }) {
                 />
               </div>
             )}
-            {(rich || x.url || x.files?.length) && (
+            {(edit || x.url || x.files?.length) && (
               <div className="xp__links">
                 <LinkChip url={x.url} label={prettyValue("website", x.url ?? "") || "↗"} />
-                <UrlInput path={["experience", index, "url"]} placeholder="Ссылка на проект или компанию" />
-                <AttachmentList path={["experience", index, "files"]} addLabel="Подтверждающий файл" what="файл" />
+                {rich && <UrlInput path={["experience", index, "url"]} placeholder="Ссылка на проект или компанию" />}
+                <AttachmentList path={["experience", index, "files"]} addLabel="Файл (документ, изображение, видео)" what="материал" />
               </div>
             )}
             <OffHomeBadge item={x} className="xp__badge" />
@@ -324,6 +324,7 @@ function PublicationCard({
         </h3>
         <T path={[...base, "description"]} as="p" className="pub__desc" multiline placeholder="Краткое описание" />
         <MaterialLinks links={p.links} files={p.files} title={p.title} />
+        <MaterialList path={[...base, "materials"]} addLabel="Материал" />
         {(edit && (!onHome(p) || p.draft)) || ownCovers.length > 0 ? (
           <span className="pub__badges">
             <OffHomeBadge item={p} />
@@ -470,7 +471,11 @@ export function PublicationList({ all = false }: { all?: boolean }) {
             <section key={key || "-"} className="pub-group" aria-label={name || t(content.ui.otherOutlets, locale)}>
               {(key || groups.length > 1) && (
                 <header className="archive-group__head pub-group__head" data-reveal>
-                  <h2 className="archive-group__title pub-group__title">{name || t(content.ui.otherOutlets, locale)}</h2>
+                  {name || !edit ? (
+                    <h2 className="archive-group__title pub-group__title">{name || t(content.ui.otherOutlets, locale)}</h2>
+                  ) : (
+                    <T path={["ui", "otherOutlets"]} as="h2" className="archive-group__title pub-group__title" />
+                  )}
                   <span className="archive-group__count">{String(list.length).padStart(2, "0")}</span>
                 </header>
               )}
@@ -645,6 +650,7 @@ function CaseCard({ c, index, order, style: s }: { c: CaseStudy; index: number; 
           )
         )}
         <MaterialLinks links={c.links} files={c.files} title={c.title} />
+        <MaterialList path={[...base, "materials"]} addLabel="Материал" />
         {(edit && (!onHome(c) || c.draft)) || ownCovers.length > 0 ? (
           <span className="pub__badges">
             <OffHomeBadge item={c} />
@@ -764,6 +770,7 @@ export function EducationList({ all = false }: { all?: boolean }) {
                   <UrlInput path={["education", index, "url"]} placeholder="Ссылка на курс" />
                 </div>
               )}
+              <MaterialList path={["education", index, "materials"]} addLabel="Материал" className="row__materials" />
               <OffHomeBadge item={x} />
               <DraftBadge item={x} />
             </div>
@@ -960,6 +967,7 @@ export function RecordList({ section, all = false }: { section: RecordSection; a
               {(rich || (x.photos?.length ?? 0) > 0) && (
                 <Gallery path={[section, index, "photos"]} className="gallery--small" addLabel="Фото" what="фото" />
               )}
+              <MaterialList path={[section, index, "materials"]} addLabel="Материал" className="row__materials" />
               <OffHomeBadge item={x} />
               <DraftBadge item={x} />
             </div>
@@ -1033,6 +1041,11 @@ export function Recommendations({ number }: { number: string }) {
                 <a href={link} target="_blank" rel="noopener noreferrer" className="row__action">
                   {t(content.ui.read, locale)} <ArrowUpRightIcon />
                 </a>
+              )}
+              {link && edit && (
+                <span className="row__action">
+                  <T path={["ui", "read"]} /> <ArrowUpRightIcon />
+                </span>
               )}
               <ItemTools
                 listPath={["recommendations"]}

@@ -39,6 +39,7 @@ export function portfolioView(content: Content, portfolio: Portfolio): Content {
     about: game.about ?? { bio: {}, skills: {}, tools: {} },
     games: game.games ?? [],
     gameCases: game.gameCases ?? [],
+    customSections: game.customSections ?? [],
     design: content.design,
     designSwitch: content.designSwitch,
     studio: content.studio,

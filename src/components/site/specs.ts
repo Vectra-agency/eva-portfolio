@@ -1,10 +1,11 @@
 import { t } from "@/lib/i18n";
-import { getAt } from "@/lib/content";
+import { RESERVED_SLUGS, getAt, sectionSlug } from "@/lib/content";
 import {
   CONTACT_TYPES,
   DESIGNS,
   GAME_STATUSES,
   type Content,
+  type CustomSection,
   type Design,
   type DownloadItem,
   type Path,
@@ -250,6 +251,58 @@ const STATUS_KEYS: Record<(typeof GAME_STATUSES)[number], UiKey> = {
   prototype: "statusPrototype",
   concept: "statusConcept",
 };
+
+/** A created section: its page's address (the texts are edited on the page itself). */
+export const customSectionSettings = (path: Path): SettingsSpec => ({
+  title: "Раздел",
+  path,
+  fields: (c: Content): FieldSpec[] => {
+    const section = getAt<CustomSection | undefined>(c, path);
+    const origin = typeof window === "undefined" ? "" : window.location.origin;
+    const root = c.portfolio === "game" ? "/ru/gamedev" : "/ru";
+    const slug = section ? sectionSlug(section, c.customSections) : "";
+    const wanted = section?.slug?.trim() ?? "";
+    const taken =
+      wanted &&
+      (RESERVED_SLUGS.has(wanted) ||
+        (c.customSections ?? []).some((x) => x.id !== section?.id && sectionSlug(x, c.customSections) === wanted));
+    return [
+      {
+        type: "text",
+        key: "slug",
+        label: "Адрес страницы раздела",
+        placeholder: section?.id,
+        hint: "Латинские буквы, цифры и дефис, например digital-projects. Пусто — внутренний номер.",
+      },
+      ...(taken
+        ? [
+            {
+              type: "note",
+              key: "taken",
+              text: "Этот адрес уже занят другой страницей сайта — выберите другой, иначе останется внутренний номер.",
+            } as FieldSpec,
+          ]
+        : []),
+      { type: "note", key: "link", text: "Ссылка на страницу со всеми карточками:", code: [`${origin}${root}/${slug}`] },
+      {
+        type: "note",
+        key: "texts",
+        text: "Название, пункт меню и описание правятся прямо на главной, текст ссылки «Все …» — под карточками, заголовок страницы — на самой странице раздела. Пока в разделе нет карточек, посетители его не видят.",
+      },
+    ];
+  },
+});
+
+export const customItemSettings = (path: Path): SettingsSpec => ({
+  title: "Карточка",
+  path,
+  fields: (): FieldSpec[] => [
+    { type: "month", key: "date", label: "Дата (необязательно)" },
+    { type: "image", key: "cover", label: "Основная обложка", kind: "covers", hint: "Её видят на всех языках, у которых нет своей обложки." },
+    { type: "versions", key: "versions", of: "cover", label: "Своя обложка для языка" },
+    { type: "checkbox", key: "draft", label: "Черновик: скрыть от посетителей" },
+  ],
+});
 
 /** The names of the two tabs of the portfolio switch, in every language; common to both portfolios. */
 export const portfolioSwitchSettings: SettingsSpec = {

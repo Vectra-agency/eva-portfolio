@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n";
-import { certificateFor, downloadFor, hasCertificateFile, hasDownloadFile, isLive, sectionOrder } from "@/lib/content";
-import type { Content, Locale, SectionId } from "@/lib/types";
+import { certificateFor, customIdOf, downloadFor, hasCertificateFile, hasDownloadFile, isLive, sectionOrder } from "@/lib/content";
+import type { Content, CustomSection, Locale, SectionId, SectionKey } from "@/lib/types";
 
 /** The certificates visitors see (drafts and ones without a picture or a PDF aren't shown). */
 export function visibleCertificates(c: Content, locale: Locale) {
@@ -50,7 +50,24 @@ export function sectionHasContent(c: Content, id: SectionId, locale: Locale): bo
   }
 }
 
-export function isSectionVisible(c: Content, id: SectionId, locale: Locale): boolean {
+/** A section the owner created, by its key or id, with its place in `customSections`. */
+export function customSectionOf(c: Content, key: string): { section: CustomSection; index: number } | null {
+  const id = customIdOf(key) ?? key;
+  const index = (c.customSections ?? []).findIndex((x) => x.id === id);
+  return index < 0 ? null : { section: c.customSections![index], index };
+}
+
+/** Whether a created section has a card for visitors (with no card it is hidden, and has no page). */
+export function customHasContent(section: CustomSection, locale: Locale): boolean {
+  return section.items.some((x) => isLive(x) && t(x.title, locale));
+}
+
+export function isSectionVisible(c: Content, key: SectionKey, locale: Locale): boolean {
+  if (customIdOf(key)) {
+    const found = customSectionOf(c, key);
+    return !!found && !found.section.hidden && customHasContent(found.section, locale);
+  }
+  const id = key as SectionId;
   return !c.sections[id]?.hidden && sectionHasContent(c, id, locale);
 }
 
@@ -58,7 +75,7 @@ export function isSectionVisible(c: Content, id: SectionId, locale: Locale): boo
  * The home page's sections in their order, numbered as on the page: 01 is the first screen, and
  * sections hidden from visitors get "—" and don't take a number.
  */
-export function numberedSections(c: Content, locale: Locale): { id: SectionId; number: string; visible: boolean }[] {
+export function numberedSections(c: Content, locale: Locale): { id: SectionKey; number: string; visible: boolean }[] {
   let n = 1;
   return sectionOrder(c).map((id) => {
     const visible = isSectionVisible(c, id, locale);

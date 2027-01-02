@@ -17,8 +17,10 @@ import {
   type DownloadVersion,
   type Locale,
   type Path,
+  type Material,
   type Publication,
   type SectionId,
+  type SectionKey,
   SECTION_IDS,
 } from "./types";
 
@@ -59,7 +61,14 @@ export const GAME_SEGMENT = "gamedev";
  * A page of either portfolio: the home page, a section's own page, or a page of one game or game case
  * (`game:{id}`, `case:{id}`; their address uses the slug).
  */
-export type SitePage = "home" | "certificates" | ArchiveSection | `game:${string}` | `case:${string}`;
+export type SitePage =
+  | "home"
+  | "certificates"
+  | ArchiveSection
+  | `game:${string}`
+  | `case:${string}`
+  /** The page of a section the owner created (its id; the address uses its slug). */
+  | `custom:${string}`;
 
 export function isArchiveSection(value: unknown): value is MainArchiveSection {
   return (ARCHIVE_SECTIONS as readonly unknown[]).includes(value);
@@ -74,20 +83,56 @@ export function sectionIds(content: Pick<Content, "portfolio">): readonly Sectio
   return content.portfolio === "game" ? GAME_SECTION_IDS : SECTION_IDS;
 }
 
+/** The key of a section the owner created, as `sectionOrder` lists it. */
+export const customKey = (id: string): SectionKey => `custom:${id}`;
+
 /**
- * The sections of the home page in the order the editor set. Unknown and repeated ids are dropped.
- * The saved sections take the places they have in SECTION_IDS, in the saved order; a section missing
- * from it (e.g. one added to the site later) keeps its default place.
+ * The address (and anchor) of a created section: its slug, unless a built-in page or a section before
+ * it in `all` (the portfolio's created sections) has it — then its id.
  */
-export function sectionOrder(content: Pick<Content, "sectionOrder" | "portfolio">): SectionId[] {
-  const ids = sectionIds(content);
-  const saved: SectionId[] = [];
+export function sectionSlug(section: { id: string; slug?: string }, all?: { id: string; slug?: string }[]): string {
+  const s = section.slug?.trim();
+  if (!s || RESERVED_SLUGS.has(s)) return section.id;
+  for (const other of all ?? []) {
+    if (other.id === section.id) break;
+    if (other.slug?.trim() === s) return section.id;
+  }
+  return s;
+}
+
+/** The id of the created section a key names, or null for a built-in one. */
+export const customIdOf = (key: string): string | null => (key.startsWith("custom:") ? key.slice(7) : null);
+
+/**
+ * The sections of the home page in the order the editor set: the built-in ones of the portfolio and the
+ * ones the owner created (after them by default). Unknown and repeated keys are dropped. The saved
+ * sections take the places they have in the default order, in the saved order; a section missing from
+ * it (e.g. one added to the site later) keeps its default place.
+ */
+export function sectionOrder(content: Pick<Content, "sectionOrder" | "portfolio" | "customSections">): SectionKey[] {
+  const ids: SectionKey[] = [...sectionIds(content), ...(content.customSections ?? []).map((x) => customKey(x.id))];
+  const saved: SectionKey[] = [];
   for (const id of content.sectionOrder ?? []) {
     if (ids.includes(id) && !saved.includes(id)) saved.push(id);
   }
   let next = 0;
   return ids.map((id) => (saved.includes(id) ? saved[next++] : id));
 }
+
+/** Addresses a created section can't take: those of the built-in pages and designs. */
+export const RESERVED_SLUGS = new Set<string>([
+  "home",
+  "certificates",
+  "recommendations",
+  "contacts",
+  "about",
+  GAME_SEGMENT,
+  ...ARCHIVE_SECTIONS,
+  ...GAME_ARCHIVE_SECTIONS,
+  ...DESIGNS,
+  ...GAME_SECTION_IDS,
+  ...SECTION_IDS,
+]);
 
 /** Whether an item is shown on the home page too: only `featured: false` takes it off. */
 export const onHome = (item: { featured?: boolean }) => item.featured !== false;
@@ -113,10 +158,15 @@ export function sitePath(
   locale: Locale,
   design: Design | null = null,
   portfolio: Portfolio = "main",
-  content?: Pick<Content, "games" | "gameCases">,
+  content?: Pick<Content, "games" | "gameCases" | "customSections">,
 ): string {
   const root = `/${locale}${design ? `/${design}` : ""}${portfolio === "game" ? `/${GAME_SEGMENT}` : ""}`;
   if (page === "home") return root;
+  const custom = customIdOf(page);
+  if (custom) {
+    const section = content?.customSections?.find((x) => x.id === custom);
+    return `${root}/${section ? sectionSlug(section, content?.customSections) : custom}`;
+  }
   const detail = detailOf(page);
   if (detail) {
     const list: { id: string; slug?: string }[] = (detail.kind === "game" ? content?.games : content?.gameCases) ?? [];
@@ -170,6 +220,33 @@ export function downloadFor(item: DownloadItem, locale: Locale) {
 }
 
 export const hasCover = (v: { cover: string | null } | undefined) => !!v?.cover;
+
+export const hasMaterial = (v: { file: string | null; url: string } | undefined) => !!(v && (v.file || v.url?.trim()));
+
+/** The file or link of a material a visitor in `locale` gets: their language's own, else the main one. */
+export function materialFor(m: Material, locale: Locale) {
+  const v = pickVersion({ file: m.file, url: m.url ?? "" }, m.versions, locale, hasMaterial);
+  return { file: v.file, url: (v.url ?? "").trim(), lang: v.lang };
+}
+
+export type MaterialKind = "image" | "pdf" | "document" | "video" | "link";
+
+const IMAGE_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+const VIDEO_RE = /\.(mp4|webm|m4v|mov)$/i;
+const VIDEO_HOSTS = /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com|vimeo\.com|vk\.com|vk\.ru|vkvideo\.ru|rutube\.ru)$/i;
+
+/** What a material is, from its file or link: how it opens and which icon it gets. */
+export function materialKind(src: { file: string | null; url: string }): MaterialKind {
+  const path = (src.file ?? src.url ?? "").split(/[?#]/)[0];
+  if (IMAGE_RE.test(path)) return "image";
+  if (VIDEO_RE.test(path)) return "video";
+  if (/\.pdf$/i.test(path)) return "pdf";
+  if (src.file) return "document";
+  try {
+    if (VIDEO_HOSTS.test(new URL(src.url).hostname)) return "video";
+  } catch {}
+  return "link";
+}
 
 /** The cover of a publication (or a case study) a visitor in `locale` sees. */
 export function coverFor(p: Pick<Publication, "cover" | "versions">, locale: Locale) {

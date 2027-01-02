@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { LANG_COOKIE, LOCALES, LOCALE_LABELS, LOCALE_NAMES, t } from "@/lib/i18n";
-import { sectionOrder, switchDesigns } from "@/lib/content";
+import { getAt, sectionOrder, switchDesigns } from "@/lib/content";
 import { gameOffered } from "@/lib/portfolio";
-import type { Design, Locale, Portfolio, SectionId, UiKey } from "@/lib/types";
+import type { Design, L, Locale, Portfolio, UiKey } from "@/lib/types";
 import { T } from "@/components/edit/Editable";
 import { ChevronIcon, CloseIcon, GamepadIcon, MenuIcon, PenIcon } from "./Icons";
 import { useSite } from "./SiteContext";
 import { designSwitchSettings, portfolioSwitchSettings } from "./specs";
+import { sectionInfo } from "./Section";
 import { isSectionVisible, numberedSections } from "./visibility";
 
 function rememberLocale(l: Locale) {
@@ -123,6 +124,7 @@ export function PortfolioSwitch() {
   const offered = gameOffered(root);
   if (!edit && !offered && portfolio === "main") return null;
   const hidden = !!root.game?.hidden;
+  const second = t(root.ui.portfolioGame, "ru") || "второе портфолио";
 
   return (
     <div className="portfolio-switch">
@@ -168,13 +170,13 @@ export function PortfolioSwitch() {
               edit.update(portfolio === "game" ? ["hidden"] : ["game", "hidden"], hidden ? undefined : true);
               edit.notify(
                 hidden
-                  ? "После публикации посетители увидят переключатель и игровое портфолио"
-                  : "Игровое портфолио скрыто от посетителей: переключателя не будет, страницы открываются только по прямой ссылке",
+                  ? `После публикации посетители увидят переключатель и «${second}»`
+                  : `«${second}» скрыто от посетителей: переключателя не будет, страницы открываются только по прямой ссылке`,
               );
             }}
-            title="Показывать ли игровое портфолио посетителям"
+            title="Показывать ли второе портфолио посетителям"
           >
-            {hidden ? "◌ Игровое портфолио скрыто от посетителей — показать" : "◉ Игровое портфолио видно посетителям — скрыть"}
+            {hidden ? `◌ «${second}» скрыто от посетителей — показать` : `◉ «${second}» видно посетителям — скрыть`}
           </button>
         </div>
       )}
@@ -226,7 +228,8 @@ function useCrowded(row: RefObject<HTMLDivElement | null>, probe: RefObject<HTML
   return crowded;
 }
 
-type NavItem = { id: SectionId; number: string; label: string };
+/** A menu item: the section (`key`), its anchor on the home page, its number and its menu label. */
+type NavItem = { key: string; id: string; number: string; label: string };
 
 /**
  * "Sections ▾" of the minimal design: its header has no room for a row of links, so they open as a
@@ -276,8 +279,8 @@ function SectionsMenu({ items, href, onGo }: { items: NavItem[]; href: (id: stri
       </button>
       <nav id="sections-menu" className="sections-menu__panel" hidden={!open} aria-label={t(content.ui.sectionsMenu, locale)}>
         <ol>
-          {items.map(({ id, number, label }) => (
-            <li key={id}>
+          {items.map(({ key, id, number, label }) => (
+            <li key={key}>
               <a
                 href={href(id)}
                 onClick={(e) => {
@@ -323,8 +326,8 @@ function SideNav({ items }: { items: NavItem[] }) {
   return (
     <nav className="side-nav" aria-label={t(content.ui.sectionsMenu, locale)}>
       <ol>
-        {items.map(({ id, number, label }) => (
-          <li key={id}>
+        {items.map(({ key, id, number, label }) => (
+          <li key={key}>
             <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
               <span className="side-nav__num">{number}</span>
               {label}
@@ -357,8 +360,10 @@ export function Header() {
 
   const numbers = new Map(numberedSections(content, locale).map((s) => [s.id, s.number]));
   const nav: NavItem[] = sectionOrder(content)
-    .filter((id) => (edit || isSectionVisible(content, id, locale)) && t(content.sections[id]?.nav, locale))
-    .map((id) => ({ id, number: numbers.get(id) ?? "—", label: t(content.sections[id]?.nav, locale) }));
+    .map((key) => ({ key, info: sectionInfo(content, key) }))
+    .map(({ key, info }) => ({ key, anchor: info.anchor, label: t(getAt<L>(content, info.nav), locale) }))
+    .filter(({ key, label }) => (edit || isSectionVisible(content, key, locale)) && label)
+    .map(({ key, anchor, label }) => ({ key, id: anchor, number: numbers.get(key) ?? "—", label }));
   const minimal = design === "minimal";
   const crowded = useCrowded(inner, probe, `${design}|${nav.map((n) => n.label).join("|")}`);
   const homeHref = href("home");
@@ -396,8 +401,8 @@ export function Header() {
           {minimal && <SectionsMenu items={nav} href={sectionHref} onGo={go} />}
 
           <nav className="site-nav" aria-label="Sections">
-            {nav.map(({ id, label }) => (
-              <a key={id} href={sectionHref(id)} className="site-nav__link" onClick={(e) => go(e, id)}>
+            {nav.map(({ key, id, label }) => (
+              <a key={key} href={sectionHref(id)} className="site-nav__link" onClick={(e) => go(e, id)}>
                 {label}
               </a>
             ))}
@@ -406,8 +411,8 @@ export function Header() {
             // In a box of no size, so the long invisible row never widens the page.
             <div className="site-nav-probe" aria-hidden="true">
               <div className="site-nav site-nav--probe" ref={probe}>
-                {nav.map(({ id, label }) => (
-                  <span key={id} className="site-nav__link">
+                {nav.map(({ key, label }) => (
+                  <span key={key} className="site-nav__link">
                     {label}
                   </span>
                 ))}
@@ -432,9 +437,9 @@ export function Header() {
 
         <div className="mobile-menu" aria-hidden={!open}>
           <nav>
-            {nav.map(({ id, label }, i) => (
+            {nav.map(({ key, id, label }, i) => (
               <a
-                key={id}
+                key={key}
                 href={sectionHref(id)}
                 className="mobile-menu__link"
                 style={{ "--i": i } as React.CSSProperties}

@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { collectUploads, thisMonth, uid } from "@/lib/content";
+import { RESERVED_SLUGS, collectUploads, thisMonth, uid } from "@/lib/content";
 import {
   CONTACT_TYPES,
   DESIGNS,
@@ -47,7 +47,17 @@ const localeFiles = keyed(LOCALES, fileRef.unwrap().optional()).optional();
 const featured = z.boolean().optional();
 /** true: a draft, hidden from visitors. */
 const draft = z.boolean().optional();
-const attachment = z.strictObject({ id, title: L, file: fileRef, url });
+const materialVersion = z.strictObject({ file: fileRef, url });
+/** A captioned file or link (also an attachment: a press kit file, a supporting document). */
+const attachment = z.strictObject({
+  id,
+  title: L,
+  file: fileRef,
+  url,
+  versions: versions(materialVersion),
+  vertical: z.boolean().optional(),
+});
+const materials = z.array(attachment).optional();
 const galleryImage = z.strictObject({ id, image: fileRef, caption: L });
 const video = z.strictObject({ mp4: fileRef, webm: fileRef, poster: fileRef, url });
 const slug = z.string().regex(/^[a-z0-9-]{0,64}$/, "a slug is latin lowercase letters, digits and '-' (or empty)");
@@ -62,6 +72,7 @@ const record = z.strictObject({
   file: fileRef.optional(),
   photos: z.array(galleryImage).optional(),
   url: url.optional(),
+  materials,
   featured,
   draft,
 });
@@ -82,6 +93,7 @@ const caseStudy = z.strictObject({
   versions: versions(publicationVersion),
   links: keyed(LOCALES, url.optional()),
   files: localeFiles,
+  materials,
   featured,
   draft,
 });
@@ -123,6 +135,7 @@ const portfolioParts = {
         versions: versions(publicationVersion),
         links: keyed(LOCALES, url.optional()),
         files: localeFiles,
+        materials,
         featured,
         draft,
       }),
@@ -138,6 +151,7 @@ const portfolioParts = {
       skills: L.optional(),
       url: url.optional(),
       file: fileRef.optional(),
+      materials,
       featured,
       draft,
     }),
@@ -204,6 +218,7 @@ const game = z.strictObject({
   reviews: z.array(z.strictObject({ id, text: L, author: L, source: L, url })),
   updates: z.array(z.strictObject({ id, date, title: L, text: L })),
   cases: z.array(z.string()),
+  materials,
   featured,
   draft,
 });
@@ -230,15 +245,54 @@ const gameCase = z.strictObject({
   cover: fileRef,
   game: z.string(),
   blocks: z.array(caseBlock),
+  materials,
   featured,
   draft,
 });
+
+/** A section the owner created: cards on the home page and its own page. */
+const customSection = z.strictObject({
+  id,
+  slug: z.string().regex(/^[a-z0-9-]{0,64}$/, "a slug is latin lowercase letters, digits and '-' (or empty)"),
+  title: L,
+  nav: L,
+  intro: L,
+  link: L,
+  pageTitle: L,
+  hidden: z.boolean().optional(),
+  items: z.array(
+    z.strictObject({
+      id,
+      title: L,
+      subtitle: L,
+      date,
+      description: L,
+      tags: L,
+      cover: fileRef,
+      versions: versions(publicationVersion),
+      materials: z.array(attachment),
+      featured,
+      draft,
+    }),
+  ),
+});
+const customKeyRe = /^custom:[A-Za-z0-9_-]{1,64}$/;
+const order = <T extends readonly [string, ...string[]]>(ids: T) =>
+  z.array(
+    z.union([
+      z.enum(ids),
+      z.custom<`custom:${string}`>((v) => typeof v === "string" && customKeyRe.test(v), {
+        message: "a section id, or custom:{id of customSections}",
+      }),
+    ]),
+  );
 
 const GameSchema = z.strictObject({
   hidden: z.boolean().optional(),
   ...portfolioParts,
   sections: keyed(GAME_SECTION_IDS, sectionMeta.optional()),
-  sectionOrder: z.array(z.enum(GAME_SECTION_IDS)).optional(),
+  sectionOrder: order(GAME_SECTION_IDS).optional(),
+  customSections: z.array(customSection).optional(),
   about: z.strictObject({ bio: L, skills: L, tools: L }).optional(),
   games: z.array(game).optional(),
   gameCases: z.array(gameCase).optional(),
@@ -254,7 +308,8 @@ const ContentSchema = z.strictObject({
   studio: z.strictObject({ portrait: z.enum(["avatar", "photo"]).optional() }).optional(),
   ...portfolioParts,
   sections: keyed(SECTION_IDS, sectionMeta),
-  sectionOrder: z.array(z.enum(SECTION_IDS)).optional(),
+  sectionOrder: order(SECTION_IDS).optional(),
+  customSections: z.array(customSection).optional(),
   cases: z.array(caseStudy),
   achievements: z.array(record),
   recommendations: z.array(recommendation),
@@ -356,14 +411,25 @@ const BLANKS: Record<string, (c: Defaults) => Obj> = {
     cases: [],
   }),
   gameCases: () => ({ id: uid("gcase"), slug: "", title: {}, summary: {}, skills: {}, date: thisMonth(), cover: null, game: "", blocks: [] }),
+  customSections: () => ({ id: uid("sec"), slug: "", title: {}, nav: {}, intro: {}, link: {}, pageTitle: {}, items: [] }),
 };
+
+/** Lists with a blank whose path has ids or positions in it: a created section's cards, materials. */
+function deepBlank(segs: string[]): Obj | null {
+  const last = segs[segs.length - 1];
+  if (last === "items" && segs[segs.length - 3] === "customSections") {
+    return { id: uid("work"), title: {}, subtitle: {}, date: "", description: {}, tags: {}, cover: null, materials: [], featured: true };
+  }
+  if (last === "materials" || last === "files" || last === "pressKit") return { id: uid("file"), title: {}, file: null, url: "" };
+  return null;
+}
 
 /** The blank for a list at `segs` ("experience", "game.games"…), or nothing for lists without one. */
 function blankFor(root: Content, segs: string[]): Obj {
   const game = segs[0] === "game";
   const key = (game ? segs.slice(1) : segs).join(".");
   const blank = BLANKS[key];
-  if (!blank) return {};
+  if (!blank) return deepBlank(segs) ?? {};
   const defaults = game && root.game ? root.game : root;
   return blank(defaults);
 }
@@ -577,6 +643,35 @@ function validate(next: Obj, before: Content): string[] {
       seen.add(id);
     }
   }
+  // Created sections: unique ids and addresses, not those of built-in pages; `sectionOrder` names existing ones.
+  for (const [name, p] of [
+    ["", c],
+    ["game.", g],
+  ] as const) {
+    if (!p) continue;
+    const secs = p.customSections ?? [];
+    const ids = new Set<string>();
+    const slugs = new Set<string>();
+    for (const x of secs) {
+      if (ids.has(x.id)) problems.push(`${name}customSections: the id "${x.id}" is used twice`);
+      ids.add(x.id);
+      const slug = x.slug || x.id;
+      if (x.slug && RESERVED_SLUGS.has(x.slug)) problems.push(`${name}customSections.${x.id}.slug: "${x.slug}" is the address of a built-in page`);
+      if (slugs.has(slug)) problems.push(`${name}customSections.${x.id}.slug: "${slug}" is already the address of another section`);
+      slugs.add(slug);
+      const items = new Set<string>();
+      for (const it of x.items) {
+        if (items.has(it.id)) problems.push(`${name}customSections.${x.id}.items: the id "${it.id}" is used twice`);
+        items.add(it.id);
+      }
+    }
+    for (const key of p.sectionOrder ?? []) {
+      if (key.startsWith("custom:") && !ids.has(key.slice(7))) {
+        problems.push(`${name}sectionOrder: "${key}" names no section of ${name}customSections`);
+      }
+    }
+  }
+
   // Pages of games and cases: their addresses must differ.
   for (const [name, list] of [
     ["game.games", g?.games ?? []],

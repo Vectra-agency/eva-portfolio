@@ -2,16 +2,31 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
-import { GAME_SEGMENT, designOf, detailOf, getAt, isArchiveSection, isGameArchiveSection, setAt, sitePath, slugOf, stampUpdated } from "@/lib/content";
+import {
+  GAME_SEGMENT,
+  customIdOf,
+  designOf,
+  detailOf,
+  getAt,
+  isArchiveSection,
+  isGameArchiveSection,
+  sectionSlug,
+  setAt,
+  sitePath,
+  slugOf,
+  stampUpdated,
+} from "@/lib/content";
+import { t } from "@/lib/i18n";
 import { portfolioView } from "@/lib/portfolio";
 import { compressImage } from "@/lib/image";
 import { mergeContent } from "@/lib/merge";
 import { isPdf } from "@/lib/pdf";
 import { DESIGNS, type Content, type Design, type Locale, type Path, type Portfolio } from "@/lib/types";
 import { SiteProvider, type EditApi, type Page, type SettingsSpec, type UploadKind } from "@/components/site/SiteContext";
-import { ArchivePage, CertificatesPage, GameCasePage, GamePage, HomePage } from "@/components/site/Pages";
+import { ArchivePage, CertificatesPage, CustomArchivePage, GameCasePage, GamePage, HomePage } from "@/components/site/Pages";
 import { FolderIcon } from "@/components/site/Icons";
 import { SettingsDialog } from "./SettingsDialog";
+import { TextsDialog } from "./TextsDialog";
 
 type Mode = "github" | "local" | "unconfigured";
 interface Session {
@@ -56,7 +71,8 @@ const FOLDERS: Record<Portfolio, [Exclude<Page, "home">, string][]> = {
   ],
 };
 
-const PORTFOLIO_LABELS: Record<Portfolio, string> = { main: "Журналистика", game: "Геймдев" };
+/** The editor's names of the portfolios when the switch's tabs have none in Russian. */
+const PORTFOLIO_FALLBACK: Record<Portfolio, string> = { main: "Портфолио 1", game: "Портфолио 2" };
 const PORTFOLIO_KEY = "eva-admin-portfolio";
 
 /** A file larger than one request goes up in parts of this size. */
@@ -113,6 +129,8 @@ function parseSitePath(href: string, content: Content): { locale: Locale; portfo
   if (page === "certificates" || (portfolio === "game" ? isGameArchiveSection(page) : isArchiveSection(page))) {
     return { ...base, page: page as Page };
   }
+  const custom = parts.length === 1 && (view.customSections ?? []).find((x) => sectionSlug(x, view.customSections) === page);
+  if (custom) return { ...base, page: `custom:${custom.id}` };
   return null;
 }
 
@@ -264,6 +282,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
     }
   });
   const [preview, setPreview] = useState(false);
+  const [texts, setTexts] = useState(false);
   const [settings, setSettings] = useState<SettingsSpec | null>(null);
   const [publishing, setPublishing] = useState(false);
   const [uploads, setUploads] = useState(0);
@@ -527,7 +546,15 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
 
   const detail = detailOf(page);
   const view = portfolioView(content, portfolio);
-  const folders = FOLDERS[portfolio];
+  // The built-in sections' pages, then those of the sections she created.
+  const folders: [Exclude<Page, "home">, string][] = [
+    ...FOLDERS[portfolio],
+    ...(view.customSections ?? []).map((x): [Exclude<Page, "home">, string] => [
+      `custom:${x.id}`,
+      t(x.title, "ru") || t(x.title, locale) || "Новый раздел",
+    ]),
+  ];
+  const customPage = customIdOf(page);
 
   /* In the preview, links inside the site open its pages here, with the unpublished changes. */
   const followInPreview = (e: React.MouseEvent) => {
@@ -556,12 +583,16 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
           <GamePage id={detail.id} />
         ) : detail?.kind === "case" ? (
           <GameCasePage id={detail.id} />
+        ) : customPage ? (
+          <CustomArchivePage id={customPage} />
         ) : page === "home" ? (
           <HomePage />
         ) : page === "certificates" ? (
           <CertificatesPage />
         ) : (
-          <ArchivePage section={page as Exclude<Page, "home" | "certificates" | `game:${string}` | `case:${string}`>} />
+          <ArchivePage
+            section={page as Exclude<Page, "home" | "certificates" | `game:${string}` | `case:${string}` | `custom:${string}`>}
+          />
         )}
       </div>
 
@@ -594,9 +625,9 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
                 type="button"
                 className={portfolio === p ? "is-active" : ""}
                 onClick={() => edit.goto("home", undefined, p)}
-                title={p === "game" ? "Игровое портфолио: /gamedev" : "Журналистское портфолио"}
+                title={p === "game" ? "Второе портфолио: адреса /ru/gamedev…" : "Первое портфолио: адреса /ru…"}
               >
-                {PORTFOLIO_LABELS[p]}
+                {t(content.ui[p === "game" ? "portfolioGame" : "portfolioMain"], "ru") || PORTFOLIO_FALLBACK[p]}
               </button>
             ))}
           </div>
@@ -647,6 +678,15 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         <div className="admin-bar__group">
           <button
             type="button"
+            className="admin-btn"
+            onClick={() => setTexts(true)}
+            disabled={preview}
+            title="Все надписи этого портфолио на трёх языках: кнопки, подписи, заголовки, меню, подвал"
+          >
+            Аа Надписи
+          </button>
+          <button
+            type="button"
             className={`admin-btn${preview ? " admin-btn--on" : ""}`}
             onClick={() => setPreview((v) => !v)}
             aria-pressed={preview}
@@ -681,6 +721,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
       </div>
 
       {settings && !preview && <SettingsDialog spec={settings} onClose={() => setSettings(null)} />}
+      {texts && !preview && <TextsDialog onClose={() => setTexts(false)} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (

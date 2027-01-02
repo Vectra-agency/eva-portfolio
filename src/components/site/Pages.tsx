@@ -30,7 +30,8 @@ import {
 } from "./Sections";
 import { useSite } from "./SiteContext";
 import { numberedSections, visibleCertificates } from "./visibility";
-import { certificateFor, hasCertificateFile, isLive, uid } from "@/lib/content";
+import { certificateFor, customIdOf, hasCertificateFile, isLive, uid } from "@/lib/content";
+import { AddSectionButton, CustomSectionBlock } from "./CustomSections";
 import { Marquee, StudioHero } from "./Studio";
 
 type SectionComponent = (p: { number: string }) => React.ReactNode;
@@ -70,9 +71,11 @@ export function HomePage() {
         <Hero />
       )}
       {numbered.map(({ id, number }) => {
-        const C = game && id === "cases" ? GameCases : SECTION_COMPONENTS[id];
+        if (customIdOf(id)) return <CustomSectionBlock key={id} sectionKey={id} number={number} />;
+        const C = game && id === "cases" ? GameCases : SECTION_COMPONENTS[id as SectionId];
         return <C key={id} number={number} />;
       })}
+      <AddSectionButton />
     </PageShell>
   );
 }
@@ -124,7 +127,7 @@ export function CertificatesPage() {
             {indexed.some(hasFile) && (
               <button type="button" className="btn-outline" onClick={zip.run} disabled={zip.busy}>
                 <DownloadIcon />
-                {zip.busy ? t(content.ui.preparing, locale) : t(content.ui.downloadAll, locale)}
+                {zip.busy ? t(content.ui.preparing, locale) : edit ? <T path={["ui", "downloadAll"]} /> : t(content.ui.downloadAll, locale)}
               </button>
             )}
           </div>
@@ -258,4 +261,5 @@ export function ArchivePage({ section }: { section: ArchiveSection }) {
 }
 
 export { GamePage } from "./Games";
+export { CustomArchivePage } from "./CustomSections";
 export { GameCasePage } from "./GameCases";

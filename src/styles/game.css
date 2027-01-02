@@ -1702,3 +1702,95 @@ html[data-design="minimal"] .row:has(.row__links, .row__tags, .gallery, .row__fa
     display: none !important;
   }
 }
+
+/* ───────── Materials under cards: captioned files and links ───────── */
+
+.materials--chips {
+  margin-top: 10px;
+}
+
+.materials__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip--material {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  text-align: left;
+}
+
+.chip--material .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.material__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.material__go:empty {
+  display: none;
+}
+
+.row__materials {
+  margin-top: 8px;
+}
+
+/* The materials of a card in the editor are rows, whatever they look like on the site. */
+.materials--chips .attachments__list {
+  display: grid;
+  gap: 8px;
+}
+
+.lightbox__video {
+  width: min(92vw, calc(82vh * 16 / 9));
+}
+
+.lightbox__video.is-vertical {
+  width: min(92vw, calc(82vh * 9 / 16));
+}
+
+.lightbox__video .video {
+  width: 100%;
+}
+
+/* ───────── Created sections ───────── */
+
+.section__intro {
+  max-width: 640px;
+  margin: -4px 0 16px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+html[data-design="minimal"] .section__intro {
+  font-size: 14px;
+}
+
+html[data-design="studio"] .section__intro {
+  margin: calc(-1 * clamp(40px, 6vw, 88px)) auto clamp(40px, 6vw, 72px);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 300;
+  text-align: center;
+  color: rgba(215, 226, 234, 0.7);
+}
+
+.work-card .game-card__cover {
+  border-radius: 10px;
+}
+
+html[data-design="studio"] .work-card .game-card__cover {
+  border-radius: clamp(18px, 2.6vw, 36px);
+}
+
+.work-card .game-card__title {
+  margin-top: 4px;
+}

@@ -19,7 +19,7 @@ import {
   TextIcon,
   VideoIcon,
 } from "./Icons";
-import { AttachmentList, EditableVideo, Gallery, TagLine, hasVideo } from "./Media";
+import { AttachmentList, EditableVideo, Gallery, MaterialList, TagLine, hasVideo } from "./Media";
 import { Section } from "./Section";
 import { EmptyNote, FeaturedTools, MoreLink, OffHomeBadge, style, useFeatured } from "./Sections";
 import { useSite } from "./SiteContext";
@@ -105,7 +105,7 @@ function blockFilled(b: CaseBlock, has: (v: L | undefined) => boolean): boolean 
     case "links":
       return b.items.some((x) => x.url.trim());
     case "files":
-      return b.files.some((x) => x.file || x.url.trim());
+      return b.files.some((x) => x.file || x.url.trim() || Object.values(x.versions ?? {}).some((v) => v?.file || v?.url?.trim()));
     case "quotes":
       return b.items.some((x) => has(x.text));
   }
@@ -339,9 +339,19 @@ function GameCaseCard({ c, index, order, style: s }: { c: GameCase; index: numbe
         </h3>
         <T path={[...base, "summary"]} as="p" className="gcase__summary" multiline placeholder="Коротко: о чём кейс" />
         <TagLine path={[...base, "skills"]} className="case__skills" placeholder="Компетенции через « · »" />
-        <PageLink page={page} className="game-card__more">
-          {edit ? "Открыть страницу кейса" : t(content.ui.caseOpen, locale)} <ChevronIcon />
-        </PageLink>
+        <MaterialList path={[...base, "materials"]} addLabel="Материал" />
+        {edit ? (
+          <span className="game-card__more-edit">
+            <T path={["ui", "caseOpen"]} className="game-card__more-label" />
+            <PageLink page={page} className="game-card__more">
+              Открыть страницу кейса <ChevronIcon />
+            </PageLink>
+          </span>
+        ) : (
+          <PageLink page={page} className="game-card__more">
+            {t(content.ui.caseOpen, locale)} <ChevronIcon />
+          </PageLink>
+        )}
         {edit && (!onHome(c) || c.draft) && (
           <span className="pub__badges">
             <OffHomeBadge item={c} />

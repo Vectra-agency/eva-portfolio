@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "@/lib/i18n";
-import { getAt, splitTags, uid } from "@/lib/content";
-import type { Attachment, GalleryImage, L, Path, VideoSource } from "@/lib/types";
-import { AddButton, IMAGE_ACCEPT, Img, ItemTools, T } from "@/components/edit/Editable";
+import { getAt, hasMaterial, materialFor, materialKind, splitTags, uid, type MaterialKind } from "@/lib/content";
+import type { GalleryImage, L, Locale, Material, MaterialVersion, Path, UiKey, VideoSource } from "@/lib/types";
+import { AddButton, IMAGE_ACCEPT, Img, ItemTools, T, removeVersion } from "@/components/edit/Editable";
 import {
   ArrowUpRightIcon,
   ChevronIcon,
@@ -12,6 +12,7 @@ import {
   DownloadIcon,
   FileIcon,
   ImageIcon,
+  LinkIcon,
   PlayIcon,
   PrevIcon,
   VideoIcon,
@@ -160,20 +161,23 @@ export function VideoPlayer({
   video,
   ratio = "16 / 9",
   title,
+  autoPlay = false,
 }: {
   video: VideoSource;
   ratio?: string;
   title: string;
+  /** Only when the visitor opened the video themselves (a material's player over the page). */
+  autoPlay?: boolean;
 }) {
   const { asset, content, locale } = useSite();
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(autoPlay);
   const style = { "--ratio": ratio } as React.CSSProperties;
   const poster = video.poster ? asset(video.poster) : undefined;
 
   if (video.mp4 || video.webm) {
     return (
       <div className="video" style={style}>
-        <video controls playsInline preload={poster ? "none" : "metadata"} poster={poster} aria-label={title}>
+        <video controls playsInline autoPlay={autoPlay} preload={poster ? "none" : "metadata"} poster={poster} aria-label={title}>
           {video.webm && <source src={asset(video.webm)} type="video/webm" />}
           {video.mp4 && <source src={asset(video.mp4)} type="video/mp4" />}
         </video>
@@ -185,7 +189,7 @@ export function VideoPlayer({
   if (embed.kind === "file") {
     return (
       <div className="video" style={style}>
-        <video controls playsInline preload={poster ? "none" : "metadata"} poster={poster} src={embed.src} aria-label={title} />
+        <video controls playsInline autoPlay={autoPlay} preload={poster ? "none" : "metadata"} poster={poster} src={embed.src} aria-label={title} />
       </div>
     );
   }
@@ -477,99 +481,162 @@ export function Gallery({
   );
 }
 
-/* ───────────────────────── Files to download ───────────────────────── */
+/* ───────────────────────── Materials: captioned files and links ───────────────────────── */
 
 const extOf = (s: string) => (s.split("?")[0].split(".").pop() ?? "").toLowerCase();
 
-export const newAttachment = (file: string | null = null, url = ""): Attachment => ({ id: uid("file"), title: {}, file, url });
+export const newMaterial = (file: string | null = null, url = ""): Material => ({ id: uid("file"), title: {}, file, url });
+/** The same as newMaterial: an attachment is a material. */
+export const newAttachment = newMaterial;
+
+const KIND_LABEL: Record<MaterialKind, UiKey> = {
+  image: "materialImage",
+  video: "materialVideo",
+  pdf: "materialFile",
+  document: "materialFile",
+  link: "materialLink",
+};
+
+function KindIcon({ kind }: { kind: MaterialKind }) {
+  switch (kind) {
+    case "image":
+      return <ImageIcon />;
+    case "video":
+      return <VideoIcon />;
+    case "link":
+      return <LinkIcon />;
+    default:
+      return <FileIcon />;
+  }
+}
+
+/** A material's video as the player wants it: an uploaded file, or a link. */
+function videoOf(src: { file: string | null; url: string }): VideoSource {
+  const ext = src.file ? extOf(src.file) : "";
+  return { mp4: ext && ext !== "webm" ? src.file : null, webm: ext === "webm" ? src.file : null, poster: null, url: src.file ? "" : src.url };
+}
+
+/** A video opened from a material, over the page; it starts since the visitor asked for it. */
+function VideoLightbox({ video, vertical, caption, onClose }: { video: VideoSource; vertical: boolean; caption: string; onClose: () => void }) {
+  const { content, locale } = useSite();
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.body.classList.add("no-scroll");
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.classList.remove("no-scroll");
+      back?.focus?.();
+    };
+  }, [onClose]);
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={caption || undefined} onClick={onClose}>
+      <button ref={closeBtn} type="button" className="lightbox__close" onClick={onClose} aria-label={t(content.ui.close, locale)}>
+        <CloseIcon />
+      </button>
+      <figure
+        className={`lightbox__figure lightbox__video${vertical ? " is-vertical" : ""}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <VideoPlayer video={video} ratio={vertical ? "9 / 16" : "16 / 9"} title={caption} autoPlay />
+        {caption && (
+          <figcaption>
+            <strong>{caption}</strong>
+          </figcaption>
+        )}
+      </figure>
+    </div>
+  );
+}
+
+type Shown = { m: Material; index: number; src: { file: string | null; url: string; lang: Locale | null }; kind: MaterialKind };
 
 /**
- * Files and links under an item (supporting documents, a press kit): a row each with its format.
- * In the editor: a title per language, upload / replace, or a link instead of a file.
+ * Captioned files and links under a card (pictures, PDFs, documents, horizontal and vertical videos,
+ * external links): `chips` in a row, or `rows` one under another (a press kit, documents). A picture or
+ * a video opens over the page, a PDF or a link in a new tab, a document downloads. Each language may
+ * have its own file or link instead of the main one. In the editor: the caption in the language being
+ * edited, upload / replace / remove, a link instead of a file, "+ EN" for that language's own version,
+ * order by dragging.
  */
-export function AttachmentList({
+export function MaterialList({
   path,
+  variant = "chips",
   addLabel = "Файл",
   className = "",
-  what = "файл",
+  what = "материал",
   icon,
 }: {
   path: Path;
+  variant?: "chips" | "rows";
   addLabel?: string;
   className?: string;
   what?: string;
   icon?: ReactNode;
 }) {
   const { content, locale, edit, asset } = useSite();
-  const list = getAt<Attachment[] | undefined>(content, path) ?? [];
+  const list = getAt<Material[] | undefined>(content, path) ?? [];
   const picker = useFilePicker(ATTACHMENT_ACCEPT);
-  const shown = list.map((x, index) => ({ x, index })).filter(({ x }) => edit || x.file || x.url.trim());
+  const [open, setOpen] = useState<Shown | null>(null);
+  const shown: Shown[] = list
+    .map((m, index) => {
+      const src = materialFor(m, locale);
+      return { m, index, src, kind: materialKind(src) };
+    })
+    .filter(({ src }) => edit || hasMaterial(src));
   if (!edit && shown.length === 0) return null;
 
+  /** Pictures are made lighter like covers; videos go as media (in parts when large). */
+  const upload = (file: File, progress: (p: number) => void) =>
+    edit!.upload(file, file.type.startsWith("image/") && file.type !== "image/gif" ? "covers" : /^video\//.test(file.type) || /\.(mp4|webm|m4v)$/i.test(file.name) ? "media" : "files", progress);
+
+  const caption = (x: Shown) => {
+    const own = t(x.m.title, locale);
+    if (own) return own;
+    if (x.src.file) return x.src.file.split("/").pop()!.replace(/-[a-z0-9]{6}(\.[a-z0-9]+)$/i, "$1");
+    if (x.src.url) return x.src.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    return t(content.ui[KIND_LABEL[x.kind]], locale);
+  };
+
   return (
-    <div className={`attachments ${className}`}>
-      <ul className="attachments__list">
-        {shown.map(({ x, index }) => {
-          const link = x.file ? asset(x.file) : x.url.trim();
-          const ext = x.file ? extOf(x.file).toUpperCase() : "";
-          const title = t(x.title, locale) || (x.file ? x.file.split("/").pop() : "") || x.url;
+    <div className={`materials materials--${variant} ${variant === "rows" ? "attachments" : ""} ${className}`}>
+      <ul className={variant === "rows" ? "attachments__list" : "materials__list"}>
+        {shown.map((x) => {
+          const { m, index, src, kind } = x;
+          const label = caption(x);
+          const ext = src.file ? extOf(src.file).toUpperCase() : "";
+          const tag = kind === "video" && m.vertical ? "9:16" : kind === "image" ? "" : ext;
+          if (edit) return <MaterialEditor key={m.id} m={m} index={index} path={path} list={list} what={what} upload={upload} picker={picker} kind={kind} />;
           const inner = (
             <>
-              <span className="attachment__icon">{icon ?? (x.file ? <FileIcon /> : <ArrowUpRightIcon />)}</span>
-              {edit ? (
-                <T path={[...path, index, "title"]} className="attachment__title" placeholder="Название файла" />
-              ) : (
-                <span className="attachment__title">{title}</span>
-              )}
-              {ext && <span className="attachment__ext">{ext}</span>}
-              {!edit && <span className="attachment__go">{x.file ? <DownloadIcon /> : <ArrowUpRightIcon />}</span>}
+              <span className={variant === "rows" ? "attachment__icon" : "material__icon"}>{icon ?? <KindIcon kind={kind} />}</span>
+              <span className={variant === "rows" ? "attachment__title" : "material__title"}>{label}</span>
+              {tag && <span className={variant === "rows" ? "attachment__ext" : "chip__ext"}>{tag}</span>}
+              <span className={variant === "rows" ? "attachment__go" : "material__go"}>
+                {kind === "document" ? <DownloadIcon /> : kind === "video" ? <PlayIcon /> : kind === "image" ? null : <ArrowUpRightIcon />}
+              </span>
             </>
           );
+          const cls = variant === "rows" ? "attachment" : "chip chip--material";
+          const lang = src.lang && src.lang !== locale ? src.lang : undefined;
           return (
-            <li key={x.id} className={edit ? "ed-item" : ""}>
-              {edit ? (
-                <div className="attachment">
+            <li key={m.id}>
+              {kind === "image" || kind === "video" ? (
+                <button type="button" className={cls} onClick={() => setOpen(x)} lang={lang}>
                   {inner}
-                  <span className="attachment__edit">
-                    {x.file ? (
-                      <span className="field__file">{x.file.split("/").pop()}</span>
-                    ) : (
-                      <input
-                        type="url"
-                        value={x.url}
-                        placeholder="https://… или загрузите файл"
-                        onChange={(e) => edit.update([...path, index, "url"], e.target.value)}
-                      />
-                    )}
-                    <button
-                      type="button"
-                      className="ed-btn"
-                      disabled={picker.busy}
-                      onClick={() =>
-                        picker.open(async (file, progress) =>
-                          edit.update([...path, index], { ...x, file: await edit.upload(file, "files", progress), url: "" }),
-                        )
-                      }
-                    >
-                      {picker.busy ? busyLabel(picker.progress) : x.file ? "Заменить" : "Загрузить"}
-                    </button>
-                    {x.file && (
-                      <button type="button" className="ed-btn" onClick={() => edit.update([...path, index, "file"], null)}>
-                        Убрать файл
-                      </button>
-                    )}
-                  </span>
-                </div>
-              ) : x.file ? (
-                <a className="attachment" href={link} download={`${title}.${extOf(x.file)}`}>
+                </button>
+              ) : kind === "document" ? (
+                <a className={cls} href={asset(src.file)} download={`${label.replace(/\.[a-z0-9]+$/i, "")}.${extOf(src.file!)}`} lang={lang}>
                   {inner}
                 </a>
               ) : (
-                <a className="attachment" href={link} target="_blank" rel="noopener noreferrer">
+                <a className={cls} href={src.file ? asset(src.file) : src.url} target="_blank" rel="noopener noreferrer" lang={lang}>
                   {inner}
                 </a>
               )}
-              <ItemTools listPath={path} index={index} length={list.length} what={what} />
             </li>
           );
         })}
@@ -578,17 +645,134 @@ export function AttachmentList({
         <div className="attachments__add">
           <AddButton
             label={picker.busy ? busyLabel(picker.progress) : addLabel}
-            onClick={() =>
-              !picker.busy &&
-              picker.open(async (file, progress) => edit.listAdd(path, newAttachment(await edit.upload(file, "files", progress))))
-            }
+            onClick={() => !picker.busy && picker.open(async (file, progress) => edit.listAdd(path, newMaterial(await upload(file, progress))))}
           />
-          <AddButton label="Ссылка" onClick={() => edit.listAdd(path, newAttachment(null, ""))} />
+          <AddButton label="Ссылка" onClick={() => edit.listAdd(path, newMaterial(null, ""))} />
         </div>
       )}
       {picker.element}
+      {open?.kind === "image" && (
+        <ImageLightbox images={[{ src: open.src.file ?? open.src.url, caption: caption(open) }]} index={0} onIndex={() => {}} onClose={() => setOpen(null)} />
+      )}
+      {open?.kind === "video" && (
+        <VideoLightbox video={videoOf(open.src)} vertical={!!open.m.vertical} caption={t(open.m.title, locale)} onClose={() => setOpen(null)} />
+      )}
     </div>
   );
+}
+
+/**
+ * One material in the editor. What it changes is the version of the language being edited when that
+ * language has one of its own, else the main one (seen in every language without its own).
+ */
+function MaterialEditor({
+  m,
+  index,
+  path,
+  list,
+  what,
+  upload,
+  picker,
+  kind,
+}: {
+  m: Material;
+  index: number;
+  path: Path;
+  list: Material[];
+  what: string;
+  upload: (file: File, progress: (p: number) => void) => Promise<string>;
+  picker: ReturnType<typeof useFilePicker>;
+  kind: MaterialKind;
+}) {
+  const { locale, edit } = useSite();
+  if (!edit) return null;
+  const tag = locale.toUpperCase();
+  const own = m.versions?.[locale];
+  const itemPath = [...path, index];
+  const target: MaterialVersion = own ?? { file: m.file, url: m.url ?? "" };
+  const setTarget = (v: MaterialVersion) =>
+    own ? edit.update([...itemPath, "versions", locale], v) : edit.update(itemPath, { ...m, ...v });
+  const others = Object.entries(m.versions ?? {})
+    .filter(([l, v]) => l !== locale && hasMaterial(v))
+    .map(([l]) => l.toUpperCase());
+  const targetKind = materialKind(target);
+
+  return (
+    <li className="ed-item material-edit">
+      <div className="attachment">
+        <span className="attachment__icon">
+          <KindIcon kind={hasMaterial(target) ? targetKind : kind} />
+        </span>
+        <T path={[...itemPath, "title"]} className="attachment__title" placeholder="Подпись (на этом языке)" />
+        <span className={`material-edit__which${own ? " is-own" : ""}`} title={own ? `Своя версия для языка ${tag}` : "Основной — видят все языки без своей версии"}>
+          {own ? tag : "общий"}
+        </span>
+        <span className="attachment__edit">
+          {target.file ? (
+            <span className="field__file">{target.file.split("/").pop()}</span>
+          ) : (
+            <input
+              type="url"
+              value={target.url}
+              placeholder="https://… или загрузите файл"
+              onChange={(e) => setTarget({ file: null, url: e.target.value })}
+            />
+          )}
+          <button
+            type="button"
+            className="ed-btn"
+            disabled={picker.busy}
+            onClick={() => picker.open(async (file, progress) => setTarget({ file: await upload(file, progress), url: "" }))}
+          >
+            {picker.busy ? busyLabel(picker.progress) : target.file ? "Заменить" : "Загрузить"}
+          </button>
+          {target.file && (
+            <button type="button" className="ed-btn" onClick={() => setTarget({ file: null, url: "" })}>
+              Убрать файл
+            </button>
+          )}
+          {own ? (
+            <button
+              type="button"
+              className="ed-btn"
+              onClick={() => removeVersion(edit, [...itemPath, "versions"], m.versions, locale)}
+              title="Посетители на этом языке снова увидят основной"
+            >
+              Убрать {tag}
+            </button>
+          ) : (
+            hasMaterial(m) && (
+              <button
+                type="button"
+                className="ed-btn"
+                onClick={() => edit.update([...itemPath, "versions", locale], { file: null, url: "" })}
+                title={`Свой файл или ссылка для языка ${tag}: посетители на нём увидят его вместо основного`}
+              >
+                + {tag}
+              </button>
+            )
+          )}
+          {(kind === "video" || targetKind === "video") && (
+            <label className="material-edit__check">
+              <input
+                type="checkbox"
+                checked={!!m.vertical}
+                onChange={(e) => edit.update([...itemPath, "vertical"], e.target.checked ? true : undefined)}
+              />
+              вертикальное 9:16
+            </label>
+          )}
+          {others.length > 0 && <span className="ed-badge">свои версии: {others.join(" · ")}</span>}
+        </span>
+      </div>
+      <ItemTools listPath={path} index={index} length={list.length} what={what} />
+    </li>
+  );
+}
+
+/** Files and links one under another (a press kit, documents): a material list of rows. */
+export function AttachmentList(props: { path: Path; addLabel?: string; className?: string; what?: string; icon?: ReactNode }) {
+  return <MaterialList variant="rows" {...props} />;
 }
 
 /** One uploaded file on an item (a diploma, a certificate of completion): a chip to open it. */
