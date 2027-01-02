@@ -5501,6 +5501,221 @@
                 "cover": "/uploads/covers/28-duomika-morning-woofs-ko-i81fm3.webp"
               }
             }
+          },
+          {
+            "id": "work-0wed8hf",
+            "title": {
+              "ru": "Новое увлечение, которое я открыла прямо перед Новым годом",
+              "en": "A new hobby I found just before the New Year 🦌",
+              "ko": "새해를 바로 앞두고 발견한 새로운 취미"
+            },
+            "subtitle": {
+              "ru": "Duomika · 30.12.2026",
+              "en": "Duomika · 12/30/2026",
+              "ko": "Duomika · 2026. 12. 30."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "Личное открытие разработки игр, первые попытки найти аудиторию и интерес к отзывам.",
+              "en": "Discovering game-making as a hobby, sharing a first game, finding players and hearing feedback.",
+              "ko": "게임 제작이라는 취미를 발견하고 첫 게임을 알리며 이용자와 피드백을 찾은 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/07-duomika-new-hobby-en-h667tw.webp",
+            "materials": [
+              {
+                "id": "file-jv76rld",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://duomika.com/community/p-1798626996645-fpeb"
+              }
+            ],
+            "featured": false,
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/07-duomika-new-hobby-ru-qxv329.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/07-duomika-new-hobby-ko-4eahly.webp"
+              }
+            }
+          },
+          {
+            "id": "work-j3k23nj",
+            "title": {
+              "ru": "С каждым шагом немного лучше",
+              "en": "A little better with each step 🦌",
+              "ko": "한 걸음씩 조금 더 나아지기"
+            },
+            "subtitle": {
+              "ru": "Duomika · 01.01.2027",
+              "en": "Duomika · 1/1/2027",
+              "ko": "Duomika · 2027. 1. 1."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Первое обновление: скольжение по льду, понятнее подарок, снег и визуальные детали по отзывам игроков.",
+              "en": "The first update: ice sliding, clearer gift status, snow and visual polish based on feedback.",
+              "ko": "첫 업데이트에서 이용자 의견을 반영해 얼음 미끄러짐, 선물 상태, 눈과 시각적 요소를 개선했다."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/08-duomika-each-step-en-a5ad4d.webp",
+            "materials": [
+              {
+                "id": "file-r5aa7q7",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://duomika.com/community/p-1798821114518-pw5g"
+              }
+            ],
+            "featured": false,
+            "category": "cat-midnight-meadow",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/08-duomika-each-step-ru-ritnvr.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/08-duomika-each-step-ko-xzzpg1.webp"
+              }
+            }
+          },
+          {
+            "id": "work-hhuhrff",
+            "title": {
+              "ru": "Что, если у уютной головоломки есть естественная точка остановки?",
+              "en": "What if a cozy puzzle had a natural stopping point?",
+              "ko": "편안한 퍼즐에 자연스러운 마무리가 있다면?"
+            },
+            "subtitle": {
+              "ru": "Duomika · 02.01.2027",
+              "en": "Duomika · 1/2/2027",
+              "ko": "Duomika · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Почему одна головоломка в день помогает сделать игру спокойным ритуалом, а записки куратора оживляют магазин.",
+              "en": "Why one puzzle a day creates a calm ritual, with curator notes that make the shop feel alive.",
+              "ko": "하루 한 퍼즐이라는 제한과 큐레이터의 메모로 여유로운 일상과 살아 있는 상점을 만들고자 한 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/09-duomika-natural-stop-en-i4co49.webp",
+            "materials": [
+              {
+                "id": "file-hhyr0wx",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://duomika.com/community/p-1798858275305-h0cc"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/09-duomika-natural-stop-ru-8fc1ve.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/09-duomika-natural-stop-ko-u7wyt7.webp"
+              }
+            }
+          },
+          {
+            "id": "work-26dvpd8",
+            "title": {
+              "ru": "Бумажный кораблик в конце года",
+              "en": "A paper boat at the end of the year",
+              "ko": "한 해의 끝에서 만난 종이배"
+            },
+            "subtitle": {
+              "ru": "Netcade · 30.12.2026",
+              "en": "Netcade · 12/30/2026",
+              "ko": "Netcade · 2026. 12. 30."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "О тихом путешествии кораблика, ритме воды, десяти связанных уровнях и теме One More Try.",
+              "en": "The quiet boat journey, the rhythm of water, ten connected levels and the One More Try theme.",
+              "ko": "종이배의 조용한 여정, 물의 리듬, 연결된 열 개의 레벨과 One More Try 주제에 관한 개발 일지."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/10-netcade-paper-boat-en-p9rgn8.webp",
+            "materials": [
+              {
+                "id": "file-9d38z61",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://netcade.com/game/float-to-dawn-the-lake/devlogs/dlg_01MB3KCRZ5FQHYRK0GF9253C0D"
+              }
+            ],
+            "featured": false,
+            "category": "cat-float-to-dawn",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/10-netcade-paper-boat-ru-t6j4yx.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/10-netcade-paper-boat-ko-s48ij3.webp"
+              }
+            }
+          },
+          {
+            "id": "work-ya3g0jm",
+            "title": {
+              "ru": "Новый год, тот же маленький кораблик",
+              "en": "New year, same little boat ⛵",
+              "ko": "새해에도 그대로인 작은 종이배"
+            },
+            "subtitle": {
+              "ru": "Netcade · 01.01.2027",
+              "en": "Netcade · 1/1/2027",
+              "ko": "Netcade · 2027. 1. 1."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Обновление 1.0.1: улучшенное управление, производительность и визуальные детали по отзывам.",
+              "en": "Version 1.0.1: improved controls, performance and visual details following feedback.",
+              "ko": "1.0.1 업데이트: 이용자 피드백에 따라 조작, 성능, 시각적 요소를 개선한 기록."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/11-netcade-new-year-en-hd5wx1.webp",
+            "materials": [
+              {
+                "id": "file-zp1avps",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://netcade.com/game/float-to-dawn-the-lake/devlogs/dlg_01MB91A0PF8KMZV2DPZY35K7DQ"
+              }
+            ],
+            "featured": false,
+            "category": "cat-float-to-dawn",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/11-netcade-new-year-ru-2nq13g.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/11-netcade-new-year-ko-da4gj3.webp"
+              }
+            }
           }
         ],
         "categories": [
