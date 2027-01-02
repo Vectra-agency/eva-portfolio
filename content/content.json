@@ -3997,14 +3997,26 @@
           "en": "Become a puppy photographer for the local newspaper: 52 weekly assignments, three moments per event, and a photo-framing challenge. Earn up to 10 biscuits per assignment, decorate your photo album, explore the newspaper archive and download favorite shots as wallpapers. Available in English and Russian.",
           "ko": "지역 신문사의 강아지 사진기자가 되어 52주 동안 취재에 나섭니다. 행사마다 세 가지 순간을 포착하고 구도를 잡아 사진을 찍습니다. 취재마다 최대 10개의 비스킷을 얻어 사진 앨범을 꾸미고, 신문 아카이브를 읽거나 마음에 드는 사진을 배경화면으로 저장할 수 있습니다. 영어와 러시아어를 지원합니다."
         },
-        "description": {},
-        "role": {},
+        "description": {
+          "ru": "Каждую неделю новая редакционная задача: выберите один из трёх моментов события, подберите кадр и получите от 0 до 10 печений. Репортаж публикуется в игровом газетном архиве. Снимки можно хранить в альбоме, украшать рамками и скачивать как обои для компьютера и телефона.",
+          "en": "Each week brings a new newspaper assignment. Choose one of three moments, frame your photograph, and receive a score of 0–10 biscuits. Stories enter the newspaper archive. Keep photos in your album, buy decorative frames, and download wallpapers for desktop or mobile.",
+          "ko": "매주 새로운 신문 취재 과제가 주어집니다. 세 가지 순간 중 하나를 선택하고 사진의 구도를 잡으면 0~10개의 비스킷을 받습니다. 기사는 신문 아카이브에 기록되며, 사진은 앨범에 보관하거나 액자로 꾸미고 PC 및 모바일 배경화면으로 저장할 수 있습니다."
+        },
+        "role": {
+          "ru": "Концепция, геймдизайн, арт-дирекшн, тексты и тестирование; разработка с помощью ChatGPT",
+          "ko": "콘셉트, 게임 디자인, 아트 디렉션, 글 작성 및 테스트; ChatGPT를 활용한 개발",
+          "en": "Concept, game design, art direction, writing and testing; AI-assisted development with ChatGPT"
+        },
         "genre": {
           "ru": "Фотографическая головоломка · Симулятор",
           "en": "Photography Puzzle · Simulation",
           "ko": "사진 퍼즐 · 시뮬레이션"
         },
-        "mechanics": {},
+        "mechanics": {
+          "ru": "Кадрирование · Оценка снимка · Фотоальбом · Газетный архив",
+          "ko": "사진 구도 · 사진 평가 · 사진 앨범 · 신문 아카이브",
+          "en": "Photo framing · Photo scoring · Album · Newspaper archive"
+        },
         "platforms": {
           "ru": "Браузер · ПК · Мобильные устройства",
           "en": "Browser · PC · Mobile",
@@ -4015,25 +4027,57 @@
         "cover": "/uploads/covers/the-morning-woofs-official-cover-1paq60.webp",
         "poster": null,
         "trailer": {
-          "mp4": null,
+          "mp4": "/uploads/media/the-morning-woofs-trailer-h-18w04k.mp4",
           "webm": null,
           "poster": null,
           "url": ""
         },
         "trailerVertical": {
-          "mp4": null,
+          "mp4": "/uploads/media/the-morning-woofs-trailer-v-vajb43.mp4",
           "webm": null,
           "poster": null,
           "url": ""
         },
         "gameplay": {
-          "mp4": null,
+          "mp4": "/uploads/media/the-morning-woofs-gameplay-h-ep1c2r.mp4",
           "webm": null,
           "poster": null,
           "url": ""
         },
-        "gallery": [],
-        "links": [],
+        "gallery": [
+          {
+            "id": "img-wpfmzl6",
+            "image": "/uploads/covers/the-morning-woofs-summer-5qgwut.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-xkelwl6",
+            "image": "/uploads/covers/the-morning-woofs-halloween-u15cjk.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-ipk3w1f",
+            "image": "/uploads/covers/the-morning-woofs-winter-hsokim.webp",
+            "caption": {}
+          },
+          {
+            "id": "img-sxze877",
+            "image": "/uploads/covers/the-morning-woofs-spring-f2wz8w.webp",
+            "caption": {}
+          }
+        ],
+        "links": [
+          {
+            "id": "link-oxi4ckz",
+            "type": "web",
+            "label": {
+              "ru": "Duomika",
+              "en": "Duomika",
+              "ko": "Duomika"
+            },
+            "url": "https://duomika.com/play/the-morning-woofs-kmc6"
+          }
+        ],
         "pressKit": [],
         "awards": [],
         "reviews": [],
