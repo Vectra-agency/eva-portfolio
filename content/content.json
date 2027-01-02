@@ -5329,6 +5329,178 @@
                 "cover": "/uploads/covers/09-dev-daily-puzzle-ko-z9dnvl.webp"
               }
             }
+          },
+          {
+            "id": "work-erkhbag",
+            "title": {
+              "ru": "Как сделать десять уровней одной дождливой улицей",
+              "en": "Making ten levels feel like one rainy street",
+              "ko": "열 개의 레벨을 하나의 비 내리는 거리처럼 느끼게 만들기"
+            },
+            "subtitle": {
+              "ru": "DEV · 30.12.2026",
+              "en": "DEV · 12/30/2026",
+              "ko": "DEV · 2026. 12. 30."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "Дизайн непрерывного маршрута, смены света и читаемых препятствий при простом управлении.",
+              "en": "Designing one continuous route, changing light and readable obstacles with simple controls.",
+              "ko": "이어지는 하나의 길, 시간에 따른 조명 변화와 이해하기 쉬운 장애물을 단순한 조작으로 표현한 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/02-dev-rainy-street-en-ipf509.webp",
+            "materials": [
+              {
+                "id": "file-q6p2a7e",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/making-ten-levels-feel-like-one-rainy-street-4h0f"
+              }
+            ],
+            "featured": false,
+            "category": "cat-float-to-dawn",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/02-dev-rainy-street-ru-7ujhpn.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/02-dev-rainy-street-ko-ubjy2s.webp"
+              }
+            }
+          },
+          {
+            "id": "work-udq52n4",
+            "title": {
+              "ru": "Создание ежедневной головоломки из удовольствия наводить порядок",
+              "en": "Designing a daily puzzle from the pleasure of putting things in order",
+              "ko": "물건을 정리하는 즐거움에서 시작한 데일리 퍼즐 디자인"
+            },
+            "subtitle": {
+              "ru": "DEV · 02.01.2027",
+              "en": "DEV · 1/2/2027",
+              "ko": "DEV · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О механике семи предметов и продуманных подсказках, единственном решении и ежедневном формате.",
+              "en": "The seven-object mechanic, meaningful clues, a single solution and the daily puzzle format.",
+              "ko": "일곱 가지 물건, 의미 있는 단서, 하나의 정답과 하루 한 번의 퍼즐을 설계한 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/03-dev-shop-design-en-clyuvc.webp",
+            "materials": [
+              {
+                "id": "file-zioqy8l",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/designing-a-daily-puzzle-from-the-pleasure-of-putting-things-in-order-4ci1"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/03-dev-shop-design-ru-br9xa0.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/03-dev-shop-design-ko-gm3aky.webp"
+              }
+            }
+          },
+          {
+            "id": "work-9v7ypo2",
+            "title": {
+              "ru": "Midnight Meadow: от курсов игрового сторителлинга к маленькому новогоднему приключению",
+              "en": "Midnight Meadow: from game storytelling courses to a little New Year’s adventure 🦌",
+              "ko": "Midnight Meadow: 게임 스토리텔링 수업에서 작은 새해 모험으로"
+            },
+            "subtitle": {
+              "ru": "Duomika · 29.12.2026",
+              "en": "Duomika · 12/29/2026",
+              "ko": "Duomika · 2026. 12. 29."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "История создания Спарка, пятидесяти головоломок, писем лесных семей и выбора редакции.",
+              "en": "How Spark, fifty puzzles, woodland family letters and the Editor’s Pick came together.",
+              "ko": "스파크와 50개의 퍼즐, 숲속 가족들의 편지, 에디터 선정에 이르기까지의 제작 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/06-duomika-new-years-adventure-en-9xdzms.webp",
+            "materials": [
+              {
+                "id": "file-z00cdoj",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://duomika.com/community/p-1798541497701-v3qo"
+              }
+            ],
+            "featured": false,
+            "category": "cat-midnight-meadow",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/06-duomika-new-years-adventure-ru-lez0hv.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/06-duomika-new-years-adventure-ko-ax0zgq.webp"
+              }
+            }
+          },
+          {
+            "id": "work-rqr44fd",
+            "title": {
+              "ru": "Моя маленькая газета и новое приключение 🐾",
+              "en": "My little newspaper and a new adventure 🐾",
+              "ko": "나의 작은 신문과 새로운 모험 🐾"
+            },
+            "subtitle": {
+              "ru": "Duomika · 02.01.2027",
+              "en": "Duomika · 1/2/2027",
+              "ko": "Duomika · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "После Midnight Meadow — новый жанр: щенок-фотокорреспондент, 52 события года, небольшие газетные истории и фотографии для заставок компьютера и телефона.",
+              "en": "A new genre after Midnight Meadow: a puppy photojournalist, 52 events through the year, little newspaper stories and downloadable photos for desktop and phone wallpapers.",
+              "ko": "Midnight Meadow에 이어 선보이는 새로운 장르: 강아지 사진기자, 일 년의 52가지 행사, 작은 신문 이야기와 컴퓨터·휴대전화 배경화면으로 저장할 수 있는 사진."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/28-duomika-morning-woofs-en-zx6lpb.webp",
+            "materials": [
+              {
+                "id": "file-ggn6b1z",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://duomika.com/community/p-1798921739361-670k"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/28-duomika-morning-woofs-ru-6svfu9.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/28-duomika-morning-woofs-ko-i81fm3.webp"
+              }
+            }
           }
         ],
         "categories": [
