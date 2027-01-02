@@ -5243,6 +5243,92 @@
                 "cover": "/uploads/covers/01-dev-new-world-ko-h9uscc.webp"
               }
             }
+          },
+          {
+            "id": "work-8ov3ssb",
+            "title": {
+              "ru": "Первые обновления игр научили меня отпускать мелочи",
+              "en": "My first game updates taught me to let go of little things",
+              "ko": "첫 게임 업데이트를 통해 작은 것에 연연하지 않게 되었다"
+            },
+            "subtitle": {
+              "ru": "DEV · 01.01.2027",
+              "en": "DEV · 1/1/2027",
+              "ko": "DEV · 2027. 1. 1."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Первые обновления двух игр: понятность подарка и льда, сенсорное управление, производительность и сохранение визуала.",
+              "en": "First updates to both games: clearer gift and ice mechanics, touch steering, performance and visual quality.",
+              "ko": "두 게임의 첫 업데이트: 선물과 얼음 규칙, 터치 조작, 성능과 시각적 품질을 개선한 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/10-dev-updates-en-cqj1qu.webp",
+            "materials": [
+              {
+                "id": "file-1fp431j",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/my-first-game-updates-taught-me-to-let-go-of-little-things-2mlf"
+              }
+            ],
+            "featured": true,
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/10-dev-updates-ru-x2tksi.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/10-dev-updates-ko-k3j97n.webp"
+              }
+            }
+          },
+          {
+            "id": "work-fzubljn",
+            "title": {
+              "ru": "Кто ещё создаёт ежедневную головоломку для Fresh Batch?",
+              "en": "Anyone else making a daily puzzle for the Fresh Batch jam?",
+              "ko": "Fresh Batch 게임 잼에서 일일 퍼즐을 만드는 분 있나요?"
+            },
+            "subtitle": {
+              "ru": "DEV · 02.01.2027",
+              "en": "DEV · 1/2/2027",
+              "ko": "DEV · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Приглашение другим разработчикам поучаствовать в ежедневном Puzzle Jam и обменяться идеями.",
+              "en": "An invitation for other developers to join the daily Puzzle Jam and exchange ideas.",
+              "ko": "다른 개발자에게 데일리 Puzzle Jam에 참여하고 아이디어를 나누자고 제안한 글."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/09-dev-daily-puzzle-en-1o432q.webp",
+            "materials": [
+              {
+                "id": "file-gbutd5u",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/anyone-else-making-a-daily-puzzle-for-the-fresh-batch-jam-4b5d"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/09-dev-daily-puzzle-ru-2hu7ix.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/09-dev-daily-puzzle-ko-z9dnvl.webp"
+              }
+            }
           }
         ],
         "categories": [
