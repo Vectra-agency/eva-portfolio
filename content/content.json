@@ -4646,7 +4646,7 @@
           "links": {
             "en": "https://thirdplat.com/artwork/vasilisa-and-the-machine/"
           },
-          "featured": true,
+          "featured": false,
           "author": {
             "ru": "Ева Ровенская",
             "en": "Eva Rovenskaia",
@@ -4720,6 +4720,37 @@
           "language": "EN"
         },
         {
+          "id": "pub-i9ouavc",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "10 впечатляющих браузерных игр независимых авторов: выбор редакции среди 220+ работ",
+            "en": "10 Jaw-Dropping Browser Games Built by Indie Makers in Our 220-Entry AI Game Jam (Why Each Earned Editor's Pick)",
+            "ko": "220여 개 AI 게임 잼 출품작 중 편집진이 선정한 인디 브라우저 게임 10선"
+          },
+          "outlet": {
+            "ru": "Duomika",
+            "en": "Duomika",
+            "ko": "Duomika"
+          },
+          "date": "2027-01",
+          "description": {
+            "ru": "Редакционная подборка описывает Midnight Meadow как 50-уровневую трёхмерную сюжетную головоломку и объясняет, почему игра получила Editor’s Pick.",
+            "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
+            "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
+          },
+          "cover": "/uploads/covers/duomika-editorial-jmefyn.webp",
+          "links": {
+            "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
+          },
+          "featured": true,
+          "author": {
+            "ru": "Duomika",
+            "en": "Duomika",
+            "ko": "Duomika"
+          },
+          "language": "EN"
+        },
+        {
           "id": "pub-lx4d1me",
           "category": "cat-reviews",
           "title": {
@@ -4773,44 +4804,13 @@
           "links": {
             "ko": "https://gigle.kr/news/midnight-meadow-intro"
           },
-          "featured": true,
+          "featured": false,
           "author": {
             "ru": "Gigle",
             "en": "Gigle",
             "ko": "Gigle"
           },
           "language": "KO"
-        },
-        {
-          "id": "pub-i9ouavc",
-          "category": "cat-reviews",
-          "title": {
-            "ru": "10 впечатляющих браузерных игр независимых авторов: выбор редакции среди 220+ работ",
-            "en": "10 Jaw-Dropping Browser Games Built by Indie Makers in Our 220-Entry AI Game Jam (Why Each Earned Editor's Pick)",
-            "ko": "220여 개 AI 게임 잼 출품작 중 편집진이 선정한 인디 브라우저 게임 10선"
-          },
-          "outlet": {
-            "ru": "Duomika",
-            "en": "Duomika",
-            "ko": "Duomika"
-          },
-          "date": "2027-01",
-          "description": {
-            "ru": "Редакционная подборка описывает Midnight Meadow как 50-уровневую трёхмерную сюжетную головоломку и объясняет, почему игра получила Editor’s Pick.",
-            "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
-            "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
-          },
-          "cover": "/uploads/covers/duomika-editorial-jmefyn.webp",
-          "links": {
-            "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
-          },
-          "featured": true,
-          "author": {
-            "ru": "Duomika",
-            "en": "Duomika",
-            "ko": "Duomika"
-          },
-          "language": "EN"
         }
       ]
     },
