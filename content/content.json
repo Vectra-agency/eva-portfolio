@@ -223,9 +223,9 @@
         "en": "Freelance"
       },
       "role": {
-        "ko": "카피라이터, 웹 디자이너 및 콘텐츠 매니저",
-        "ru": "Копирайтер, веб-дизайнер и контент-менеджер",
-        "en": "Copywriter, Web Designer & Content Manager"
+        "ko": "카피라이터 및 콘텐츠 매니저",
+        "ru": "Копирайтер и контент-менеджер",
+        "en": "Copywriter & Content Manager"
       },
       "period": {
         "ko": "2021-2026",
@@ -233,9 +233,9 @@
         "en": "2021-2026"
       },
       "description": {
-        "ru": "Создание коммерческих и информационных текстов, разработка дизайна сайтов, размещение и актуализация контента.",
-        "en": "Commercial and informational copywriting, website design, content publishing and maintenance.",
-        "ko": "상업용 및 정보성 콘텐츠 작성, 웹사이트 디자인, 콘텐츠 게시 및 업데이트."
+        "ru": "Создание коммерческих и информационных текстов, размещение и актуализация контента.",
+        "en": "Commercial and informational copywriting, content publishing and maintenance.",
+        "ko": "상업용 및 정보성 콘텐츠 작성, 콘텐츠 게시 및 업데이트."
       }
     }
   ],
