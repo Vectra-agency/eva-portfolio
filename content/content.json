@@ -3738,7 +3738,7 @@
         },
         "released": "2026-12",
         "status": "released",
-        "cover": "/uploads/covers/midnight-meadow-promo-16x9-5axab5.webp",
+        "cover": "/uploads/covers/midnight-meadow-poster-z0cwbg.webp",
         "poster": "/uploads/covers/midnight-meadow-promo-9x16-wb1nn5.webp",
         "trailer": {
           "mp4": "/uploads/media/midnight-meadow-trailer-16x9-final-3f5fxj.mp4",
@@ -5018,14 +5018,13 @@
     },
     "sectionOrder": [
       "about",
-      "games",
-      "custom:digital",
       "experience",
-      "publications",
+      "games",
+      "awards",
       "cases",
       "education",
       "certificates",
-      "awards",
+      "publications",
       "contacts",
       "downloads"
     ],
