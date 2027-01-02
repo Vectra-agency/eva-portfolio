@@ -6576,6 +6576,135 @@
                 "cover": "/uploads/covers/32-playtested-photo-feedback-ko-d2rmi4.webp"
               }
             }
+          },
+          {
+            "id": "work-pnok9t8",
+            "title": {
+              "ru": "52 недели щенка-репортёра: история одного снимка",
+              "en": "A puppy reporter’s 52 weeks: the story of one photograph",
+              "ko": "강아지 기자의 52주, 사진 한 장의 이야기"
+            },
+            "subtitle": {
+              "ru": "Zampety · 02.01.2027",
+              "en": "Zampety · 1/2/2027",
+              "ko": "Zampety · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "52 сцены, три шанса на кадр и оценка композиции, собственные фото и обои, газетные истории четырёх сезонов.",
+              "en": "A puppy reporter’s 52 weeks in a small newspaper, with three shots per scene, composition scoring, collectible photos and wallpaper.",
+              "ko": "강아지 기자의 52주, 사진 구도 평가와 처음부터 간직할 수 있는 사진, 사계절의 신문 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/33-zampety-puppy-52-weeks-en-z2nw1h.webp",
+            "materials": [
+              {
+                "id": "file-mcowghh",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://zampety.com/?tab=devlog&devlog=04b48625-1e2f-4e81-8e2a-b14bd7af15c6"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/33-zampety-puppy-52-weeks-ru-q387qb.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/33-zampety-puppy-52-weeks-ko-h0jwjh.webp"
+              }
+            }
+          },
+          {
+            "id": "work-w0ly1eg",
+            "title": {
+              "ru": "Создавая игру, которая честно оценивает фотографию",
+              "en": "Making a game that evaluates photographs fairly",
+              "ko": "사진 한 장을 공정하게 평가하는 게임을 만들며"
+            },
+            "subtitle": {
+              "ru": "VibeGame · 02.01.2027",
+              "en": "VibeGame · 1/2/2027",
+              "ko": "VibeGame · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Как совместить честную оценку композиции с возможностью сохранить фотографию, которая нравится самому игроку.",
+              "en": "Designing a fair photo composition system while preserving the player’s own favorite shots.",
+              "ko": "사진의 구도를 공정하게 평가하면서도 플레이어가 마음에 드는 사진을 간직할 수 있도록 고민한 개발일지."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/34-vibegame-fair-photo-en-19izw3.webp",
+            "materials": [
+              {
+                "id": "file-0qk5ehs",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://vibegame.kr/community/ed444755-38a9-4467-a569-eb27e596c7a2"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/34-vibegame-fair-photo-ru-yrcc08.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/34-vibegame-fair-photo-ko-d7rrk6.webp"
+              }
+            }
+          },
+          {
+            "id": "work-w9heg0s",
+            "title": {
+              "ru": "Маленькая газета на 52 недели: как рассказать историю одной фотографией",
+              "en": "Making a little newspaper for 52 weeks: telling a story through one photo",
+              "ko": "52주의 작은 신문을 만들며, 한 장의 사진에 이야기를 담는 법"
+            },
+            "subtitle": {
+              "ru": "SomuSoft · 02.01.2027",
+              "en": "SomuSoft · 1/2/2027",
+              "ko": "SomuSoft · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Связь фотографии с газетной историей, меняющаяся атмосфера городка и возможность сохранить снимок как обои.",
+              "en": "How photos, weekly events and a small newspaper tell a changing village’s story over 52 weeks.",
+              "ko": "사진과 매주 달라지는 사건, 작은 신문의 이야기를 연결해 한 마을의 52주를 만드는 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/35-somusoft-52-weeks-newspaper-en-bitufi.webp",
+            "materials": [
+              {
+                "id": "file-eeddzul",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://somusoft.com/posts/119466"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/35-somusoft-52-weeks-newspaper-ru-s93tci.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/35-somusoft-52-weeks-newspaper-ko-c91hpv.webp"
+              }
+            }
           }
         ],
         "categories": [
