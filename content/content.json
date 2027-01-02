@@ -3460,14 +3460,14 @@
   "game": {
     "meta": {
       "title": {
-        "ru": "Ева Ровенская — игровое портфолио",
-        "en": "Eva Rovenskaia — Game Portfolio",
-        "ko": "Eva Rovenskaia — 게임 포트폴리오"
+        "ru": "Ева Ровенская — Дизайн и технологии",
+        "en": "Eva Rovenskaia — Design & Technology",
+        "ko": "에바 로벤스카야 — 디자인과 기술"
       },
       "description": {
-        "ru": "Игровое портфолио Евы Ровенской: игровые проекты, кейсы, опыт и контакты.",
-        "en": "Game portfolio of Eva Rovenskaia: game projects, case studies, experience and contacts.",
-        "ko": "Eva Rovenskaia 게임 포트폴리오: 게임 프로젝트, 사례, 경력, 연락처."
+        "ru": "Дизайн и технологии — портфолио Евы Ровенской: игровые проекты, кейсы, опыт и контакты.",
+        "en": "Eva Rovenskaia’s Design & Technology portfolio: game projects, case studies, experience and contacts.",
+        "ko": "Eva Rovenskaia 디자인과 기술 포트폴리오: 게임 프로젝트, 사례, 경력, 연락처."
       }
     },
     "updated": "2027-01",
@@ -4925,9 +4925,9 @@
       {
         "id": "dl-game-portfolio",
         "title": {
-          "ru": "Игровое портфолио",
-          "en": "Game Portfolio",
-          "ko": "게임 포트폴리오"
+          "ru": "Дизайн и технологии",
+          "en": "Design & Technology",
+          "ko": "디자인과 기술"
         },
         "format": "PDF",
         "kind": "file",
@@ -4989,9 +4989,9 @@
     ],
     "footer": {
       "text": {
-        "ru": "Eva Rovenskaia · Игровое портфолио",
-        "en": "Eva Rovenskaia · Game Portfolio",
-        "ko": "Eva Rovenskaia · 게임 포트폴리오"
+        "ru": "Eva Rovenskaia · Дизайн и технологии",
+        "en": "Eva Rovenskaia · Design & Technology",
+        "ko": "Eva Rovenskaia · 디자인과 기술"
       }
     },
     "ui": {
