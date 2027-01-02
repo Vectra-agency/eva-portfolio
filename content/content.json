@@ -4583,8 +4583,18 @@
         },
         "format": "PDF",
         "kind": "file",
-        "file": null,
-        "url": ""
+        "file": "/uploads/files/eva-rovenskaia-game-portfolio-en-xvfdus.pdf",
+        "url": "",
+        "versions": {
+          "ru": {
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ru-9j9446.pdf",
+            "url": ""
+          },
+          "ko": {
+            "file": "/uploads/files/eva-rovenskaia-game-portfolio-ko-m725fy.pdf",
+            "url": ""
+          }
+        }
       }
     ],
     "contacts": [
