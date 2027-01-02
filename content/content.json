@@ -3673,7 +3673,64 @@
         "hidden": false
       }
     },
-    "experience": [],
+    "experience": [
+      {
+        "id": "exp-pecob9a",
+        "org": {
+          "ru": "Независимые игровые проекты",
+          "en": "Independent game projects",
+          "ko": "독립 인디 게임 프로젝트"
+        },
+        "role": {
+          "ru": "Автор, геймдизайнер и арт-директор",
+          "en": "Creator, game designer and art director",
+          "ko": "게임 창작자, 게임 디자이너 및 아트 디렉터"
+        },
+        "period": {
+          "ru": "Декабрь 2026 – настоящее время",
+          "en": "December 2026 – present",
+          "ko": "2026년 12월 – 현재"
+        },
+        "description": {
+          "ru": "Разработка концепций, правил, игровых текстов и визуального направления браузерных игр. Создание с помощью ИИ под собственным творческим руководством, тестирование, локализация и доработка по отзывам игроков.",
+          "en": "Developing concepts, rules, game writing and visual direction for browser games. AI-assisted implementation under my creative direction, playtesting, localization and iteration based on player feedback.",
+          "ko": "브라우저 게임의 콘셉트, 규칙, 게임 텍스트 및 시각적 방향을 설계합니다. 창작 방향을 직접 이끌며 AI를 활용해 구현하고, 플레이 테스트·현지화·사용자 피드백을 반영한 개선을 진행합니다."
+        },
+        "results": {
+          "ru": "Три выпущенные игры: Midnight Meadow, Float to Dawn: The Lake, The Curiosity Shop. Midnight Meadow отмечена редакцией Duomika.",
+          "en": "Three released games: Midnight Meadow, Float to Dawn: The Lake and The Curiosity Shop. Midnight Meadow earned a Duomika Editor’s Pick.",
+          "ko": "Midnight Meadow, Float to Dawn: The Lake, The Curiosity Shop 등 3개 게임을 출시했습니다. Midnight Meadow는 Duomika Editor’s Pick에 선정되었습니다."
+        }
+      },
+      {
+        "id": "exp-umooxk7",
+        "org": {
+          "ru": "DevRel Hack 2.0",
+          "en": "DevRel Hack 2.0",
+          "ko": "DevRel Hack 2.0"
+        },
+        "role": {
+          "ru": "Дизайнер и аналитик проекта",
+          "en": "Project designer and analyst",
+          "ko": "프로젝트 디자이너 및 분석가"
+        },
+        "period": {
+          "ru": "2023",
+          "en": "2023",
+          "ko": "2023"
+        },
+        "description": {
+          "ru": "Разработка CRM-системы для работы с участниками IT-сообщества компании.",
+          "en": "Development of a CRM system for managing a company’s IT community.",
+          "ko": "기업의 IT 커뮤니티 구성원 관리를 위한 CRM 시스템 개발 프로젝트."
+        },
+        "results": {
+          "ru": "3-е место в хакатоне.",
+          "en": "Third place in the hackathon.",
+          "ko": "해커톤 3위."
+        }
+      }
+    ],
     "games": [
       {
         "id": "game-eag1roa",
@@ -4545,11 +4602,21 @@
         "id": "contact-journalism",
         "type": "portfolio",
         "label": {
-          "ru": "Журналистское портфолио",
-          "en": "Journalism Portfolio",
-          "ko": "저널리즘 포트폴리오"
+          "ru": "Профессиональное портфолио",
+          "en": "Professional portfolio",
+          "ko": "전문 활동 포트폴리오"
         },
         "value": "rovenskaia.online"
+      },
+      {
+        "id": "contact-a9e0lqz",
+        "type": "github",
+        "label": {
+          "ru": "Профиль автора Duomika",
+          "en": "Duomika creator profile",
+          "ko": "Duomika 창작자 프로필"
+        },
+        "value": "https://duomika.com/creator/evarovenskaia"
       }
     ],
     "footer": {
