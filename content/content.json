@@ -3983,6 +3983,85 @@
         "updates": [],
         "cases": [],
         "featured": true
+      },
+      {
+        "id": "game-ryfrlyt",
+        "slug": "the-morning-woofs",
+        "title": {
+          "ru": "The Morning Woofs",
+          "en": "The Morning Woofs",
+          "ko": "The Morning Woofs"
+        },
+        "summary": {
+          "ru": "Станьте щенком-фотографом местной газеты: 52 еженедельных репортажа, по три момента каждого события, кадрирование и оценка снимков. Зарабатывайте до 10 печений, оформляйте фотоальбом, читайте газетный архив и скачивайте любимые кадры как обои. Русский и английский языки.",
+          "en": "Become a puppy photographer for the local newspaper: 52 weekly assignments, three moments per event, and a photo-framing challenge. Earn up to 10 biscuits per assignment, decorate your photo album, explore the newspaper archive and download favorite shots as wallpapers. Available in English and Russian.",
+          "ko": "지역 신문사의 강아지 사진기자가 되어 52주 동안 취재에 나섭니다. 행사마다 세 가지 순간을 포착하고 구도를 잡아 사진을 찍습니다. 취재마다 최대 10개의 비스킷을 얻어 사진 앨범을 꾸미고, 신문 아카이브를 읽거나 마음에 드는 사진을 배경화면으로 저장할 수 있습니다. 영어와 러시아어를 지원합니다."
+        },
+        "description": {},
+        "role": {},
+        "genre": {
+          "ru": "Фотографическая головоломка · Симулятор",
+          "en": "Photography Puzzle · Simulation",
+          "ko": "사진 퍼즐 · 시뮬레이션"
+        },
+        "mechanics": {},
+        "platforms": {
+          "ru": "Браузер · ПК · Мобильные устройства",
+          "en": "Browser · PC · Mobile",
+          "ko": "브라우저 · PC · 모바일"
+        },
+        "released": "2027-01",
+        "status": "released",
+        "cover": "/uploads/covers/the-morning-woofs-official-cover-1paq60.webp",
+        "poster": null,
+        "trailer": {
+          "mp4": null,
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "trailerVertical": {
+          "mp4": null,
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gameplay": {
+          "mp4": null,
+          "webm": null,
+          "poster": null,
+          "url": ""
+        },
+        "gallery": [],
+        "links": [],
+        "pressKit": [],
+        "awards": [],
+        "reviews": [],
+        "updates": [],
+        "cases": [],
+        "featured": true,
+        "materials": [
+          {
+            "id": "file-8splyv2",
+            "title": {
+              "ko": "Duomika에서 플레이",
+              "en": "Play on Duomika",
+              "ru": "Играть на Duomika"
+            },
+            "file": null,
+            "url": "https://duomika.com/play/the-morning-woofs-kmc6"
+          },
+          {
+            "id": "file-3r4m96k",
+            "title": {
+              "ko": "홍보 자료",
+              "en": "Creator Promotion Kit",
+              "ru": "Промоматериалы"
+            },
+            "file": null,
+            "url": "https://duomika.com/promo/the-morning-woofs-kmc6"
+          }
+        ]
       }
     ],
     "gameCases": [
