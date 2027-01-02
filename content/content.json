@@ -5716,6 +5716,264 @@
                 "cover": "/uploads/covers/11-netcade-new-year-ko-da4gj3.webp"
               }
             }
+          },
+          {
+            "id": "work-5477yad",
+            "title": {
+              "ru": "Маленький свет перед полуночью",
+              "en": "A little light before midnight 🦌",
+              "ko": "자정 전의 작은 불빛"
+            },
+            "subtitle": {
+              "ru": "GameHavn · 30.12.2026",
+              "en": "GameHavn · 12/30/2026",
+              "ko": "GameHavn · 2026. 12. 30."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "О зимней сказке, маршрутах к фонарям, историях пятидесяти лесных домов и коллекции украшений.",
+              "en": "A winter storybook, lantern routes, fifty woodland homes and collectible tree ornaments.",
+              "ko": "겨울 동화 같은 숲, 등불을 잇는 길, 50개 집의 이야기와 트리 장식에 관한 업데이트."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/12-gamehavn-little-light-en-fsew9t.webp",
+            "materials": [
+              {
+                "id": "file-yu5wblo",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://gamehavn.com/games/midnight-meadow#update-79f1a4f0-f960-4fd0-b38e-e851d39e2d4a"
+              }
+            ],
+            "featured": false,
+            "category": "cat-midnight-meadow",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/12-gamehavn-little-light-ru-s7s7ol.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/12-gamehavn-little-light-ko-wru614.webp"
+              }
+            }
+          },
+          {
+            "id": "work-qv6oh72",
+            "title": {
+              "ru": "Бумажный кораблик и радость ещё одной попытки",
+              "en": "A paper boat and the joy of one more try ⛵",
+              "ko": "종이배와 한 번 더 도전하는 즐거움"
+            },
+            "subtitle": {
+              "ru": "GameHavn · 30.12.2026",
+              "en": "GameHavn · 12/30/2026",
+              "ko": "GameHavn · 2026. 12. 30."
+            },
+            "date": "2026-12",
+            "description": {
+              "ru": "Ностальгия по бумажным корабликам и идея неспешного освоения управления в непрерывном путешествии.",
+              "en": "Childhood paper-boat nostalgia and the idea of learning steering gradually across one connected journey.",
+              "ko": "종이배에 대한 추억과 연결된 여정에서 조작을 조금씩 익히는 즐거움에 관한 글."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/13-gamehavn-one-more-try-en-k2q0ba.webp",
+            "materials": [
+              {
+                "id": "file-055h7md",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://gamehavn.com/games/float-to-dawn-the-lake#update-2fa55cb2-4c73-48ea-974f-edf152a47d11"
+              }
+            ],
+            "featured": false,
+            "category": "cat-float-to-dawn",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/13-gamehavn-one-more-try-ru-n3bq64.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/13-gamehavn-one-more-try-ko-hzeifj.webp"
+              }
+            }
+          },
+          {
+            "id": "work-sjn704z",
+            "title": {
+              "ru": "Маленький магазинчик, который завтра откроется снова",
+              "en": "A little shop that opens again tomorrow",
+              "ko": "내일 다시 문을 여는 작은 가게"
+            },
+            "subtitle": {
+              "ru": "GameHavn · 02.01.2027",
+              "en": "GameHavn · 1/2/2027",
+              "ko": "GameHavn · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О семи редких предметах, ежедневной головоломке и письмах, создающих ощущение живого магазина.",
+              "en": "Seven unusual objects, a daily puzzle and notes that make the shop feel like a living place.",
+              "ko": "일곱 가지 희귀한 물건, 하루 한 번의 퍼즐과 방문객의 이야기를 담은 작은 메모가 있는 가게."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/14-gamehavn-little-shop-en-1q8pxz.webp",
+            "materials": [
+              {
+                "id": "file-chwwsry",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://gamehavn.com/games/the-curiosity-shop#update-9e894a60-d2e7-42a0-a499-f4931c515018"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/14-gamehavn-little-shop-ru-pvsj5u.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/14-gamehavn-little-shop-ko-jvm0cq.webp"
+              }
+            }
+          },
+          {
+            "id": "work-tjk46ca",
+            "title": {
+              "ru": "Что меняется, когда в твою игру играет другой человек?",
+              "en": "What changes when someone else plays your game?",
+              "ko": "다른 사람이 내 게임을 플레이하면 무엇이 달라질까?"
+            },
+            "subtitle": {
+              "ru": "TellOver · 02.01.2027",
+              "en": "TellOver · 1/2/2027",
+              "ko": "TellOver · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Что изменилось в обеих первых играх благодаря отзывам игроков и друзей.",
+              "en": "How player and friend feedback changed the first two games.",
+              "ko": "플레이어와 친구들의 의견으로 첫 두 게임에 생긴 변화."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/15-tellover-player-feedback-en-2b74yz.webp",
+            "materials": [
+              {
+                "id": "file-u519zoe",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://tellover.me/post/674/eva7180"
+              }
+            ],
+            "featured": false,
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/15-tellover-player-feedback-ru-ubdtn3.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/15-tellover-player-feedback-ko-4mhgau.webp"
+              }
+            }
+          },
+          {
+            "id": "work-yivrjlo",
+            "title": {
+              "ru": "Хотелось создать игру, в которую захочется вернуться завтра",
+              "en": "I wanted to make a game you would want to come back to tomorrow",
+              "ko": "내일 다시 돌아오고 싶어지는 게임을 만들고 싶었다"
+            },
+            "subtitle": {
+              "ru": "TellOver · 02.01.2027",
+              "en": "TellOver · 1/2/2027",
+              "ko": "TellOver · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О любви к порядку, утреннем свете магазина, письмах куратора и одной задаче в день.",
+              "en": "The pleasure of putting things in order, morning light, curator notes and one puzzle a day.",
+              "ko": "정리하는 즐거움, 아침 햇살, 큐레이터의 메모와 하루 한 퍼즐."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/16-tellover-come-tomorrow-en-x4g5fh.webp",
+            "materials": [
+              {
+                "id": "file-3plbjdw",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://tellover.me/post/676/eva7180"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/16-tellover-come-tomorrow-ru-r3sc2i.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/16-tellover-come-tomorrow-ko-jsbtsd.webp"
+              }
+            }
+          },
+          {
+            "id": "work-acsdaq2",
+            "title": {
+              "ru": "Что делает ежедневную головоломку честной?",
+              "en": "What makes a daily puzzle feel fair?",
+              "ko": "하루 한 퍼즐이 공정하다고 느껴지는 이유는?"
+            },
+            "subtitle": {
+              "ru": "Playtested · 02.01.2027",
+              "en": "Playtested · 1/2/2027",
+              "ko": "Playtested · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Вопрос о справедливой сложности подсказок, понятности правил и первых впечатлениях игроков.",
+              "en": "A discussion of fair clues, clear rules and genuine first impressions.",
+              "ko": "공정한 단서, 명확한 규칙과 이용자의 첫인상에 대한 토론."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/17-playtested-fair-puzzle-en-msxdxq.webp",
+            "materials": [
+              {
+                "id": "file-tu7asol",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://playtested.co.uk/community/37"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/17-playtested-fair-puzzle-ru-3gvuqt.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/17-playtested-fair-puzzle-ko-2lj4ze.webp"
+              }
+            }
           }
         ],
         "categories": [
