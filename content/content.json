@@ -4081,26 +4081,101 @@
       {
         "id": "edu-51h85g0",
         "title": {
-          "ru": "Игровой нарратив и искусственный интеллект",
-          "en": "Game Narrative and Artificial Intelligence",
-          "ko": "게임 내러티브와 인공지능"
+          "ru": "Игровой дизайн и сторителлинг",
+          "en": "Game Design & Storytelling",
+          "ko": "게임 디자인 및 스토리텔링"
         },
         "place": {
-          "ru": "K-MOOC",
-          "en": "K-MOOC",
-          "ko": "K-MOOC"
+          "ru": "Университет Кемён · Сеульский национальный университет",
+          "en": "Keimyung University · Seoul National University",
+          "ko": "계명대학교 · 서울대학교"
         },
         "period": "2026",
         "featured": true,
         "program": {
-          "ru": "Курсы по концептуальному дизайну игр, игровым историям с помощью ИИ и цифровому сторителлингу",
-          "en": "Courses in game concept design, AI-assisted game storytelling and digital storytelling",
-          "ko": "게임 콘셉트 디자인, AI 활용 게임 스토리텔링 및 디지털 스토리텔링 과정"
+          "ru": "Сертификатные курсы K-MOOC",
+          "en": "K-MOOC certificate courses",
+          "ko": "K-MOOC 수료 과정"
         },
         "skills": {
           "ru": "Геймдизайн · Нарратив · Генеративный ИИ",
           "en": "Game design · Narrative · Generative AI",
-          "ko": "게임 디자인 · 내러티브 · 생성형 인공지능"
+          "ko": "게임 디자인 · 내러티브 · 생성형 AI"
+        }
+      },
+      {
+        "id": "edu-kycm0qx",
+        "title": {
+          "ru": "Цифровой дизайн и генеративный ИИ",
+          "en": "Digital Design & Generative AI",
+          "ko": "디지털 디자인 및 생성형 AI"
+        },
+        "place": {
+          "ru": "Пусанский цифровой университет",
+          "en": "Busan Digital University",
+          "ko": "부산디지털대학교"
+        },
+        "period": "2026",
+        "featured": true,
+        "program": {
+          "ru": "Сертификатные курсы K-MOOC",
+          "en": "K-MOOC certificate courses",
+          "ko": "K-MOOC 수료 과정"
+        },
+        "skills": {
+          "ru": "Цифровой дизайн · Генеративный ИИ",
+          "en": "Digital design · Generative AI",
+          "ko": "디지털 디자인 · 생성형 AI"
+        }
+      },
+      {
+        "id": "edu-m6jazc9",
+        "title": {
+          "ru": "Цифровой сторителлинг",
+          "en": "Digital Storytelling",
+          "ko": "디지털 스토리텔링"
+        },
+        "place": {
+          "ru": "Университет Конкук · COSS Immersive Media",
+          "en": "Konkuk University · COSS Immersive Media",
+          "ko": "건국대학교 · COSS Immersive Media"
+        },
+        "period": "2026",
+        "featured": true,
+        "program": {
+          "ru": "Сертификатный курс K-MOOC",
+          "en": "K-MOOC certificate course",
+          "ko": "K-MOOC 수료 과정"
+        },
+        "skills": {
+          "ru": "Цифровой сторителлинг",
+          "en": "Digital storytelling",
+          "ko": "디지털 스토리텔링"
+        }
+      },
+      {
+        "id": "edu-68zx7xc",
+        "title": {
+          "ru": "Предпринимательство и маркетинг",
+          "en": "Entrepreneurship & Marketing",
+          "ko": "기업가정신 및 마케팅"
+        },
+        "place": {
+          "ru": "Arizona State University / Thunderbird School of Global Management · Сеульский национальный университет",
+          "en": "Arizona State University / Thunderbird School of Global Management · Seoul National University",
+          "ko": "Arizona State University / Thunderbird School of Global Management · 서울대학교"
+        },
+        "period": "2026",
+        "featured": true,
+        "program": {
+          "ru": "Дополнительное образование, сертификатные курсы",
+          "en": "Continuing education, certificate courses",
+          "ko": "평생교육 수료 과정"
+        },
+        "skills": {
+          "ru": "Предпринимательство · Маркетинг",
+          "en": "Entrepreneurship · Marketing",
+          "ko": "기업가정신 · 마케팅"
         }
       }
     ],
