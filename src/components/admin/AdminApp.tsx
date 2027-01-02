@@ -80,6 +80,17 @@ const PART = 3 * 1024 * 1024;
 const MAX_FILE = 50 * 1024 * 1024;
 const IMAGE_KINDS = new Set<UploadKind>(["photo", "covers", "certificates"]);
 
+/** The sha git gives these bytes: equal shas, equal files (compared with the site's uploads). */
+async function gitSha(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  const head = new TextEncoder().encode(`blob ${bytes.length}\0`);
+  const all = new Uint8Array(head.length + bytes.length);
+  all.set(head);
+  all.set(bytes, head.length);
+  const digest = await crypto.subtle.digest("SHA-1", all);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 /** One part of a large file; a dropped connection is tried again twice before giving up. */
 async function sendPart(part: Blob): Promise<string> {
   for (let attempt = 0; ; attempt++) {
@@ -289,11 +300,25 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
   const [loadError, setLoadError] = useState("");
   const [toasts, setToasts] = useState<Toast[]>([]);
   const blobUrls = useRef(new Map<string, string>());
+  /** The site's files by the sha of their bytes, and those uploaded since (see upload). */
+  const knownFiles = useRef(new Map<string, string>());
 
   const notify = useCallback((text: string, kind: Toast["kind"] = "info") => {
     const id = Date.now() + Math.random();
     setToasts((t) => [...t, { id, text, kind }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === "error" ? 7000 : 4500);
+  }, []);
+
+  /* The site's files by their bytes: a file picked again is recognised instead of stored twice. */
+  useEffect(() => {
+    fetch("/api/admin/uploads", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { files?: Record<string, string> } | null) => {
+        for (const [path, sha] of Object.entries(data?.files ?? {})) {
+          if (!knownFiles.current.has(sha)) knownFiles.current.set(sha, path);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   /* Load published content, then restore an unpublished draft if there is one. */
@@ -377,6 +402,22 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
       if (blob.size > MAX_FILE) {
         throw new Error("Файл больше 50 МБ. Сожмите его или выложите на YouTube / VK Видео / в облако и вставьте ссылку.");
       }
+      // The very same bytes are already on the site: most likely an old copy of the file was picked
+      // (the new version has the same name but didn't reach this folder). Say so, and reuse the file.
+      let sha = "";
+      try {
+        sha = await gitSha(blob);
+      } catch {}
+      const same = sha ? knownFiles.current.get(sha) : undefined;
+      if (same) {
+        notify(
+          `«${file.name}» побайтно совпадает с файлом, который уже загружен на сайт (${same.split("/").pop()}), — поставлен он. ` +
+            "Если вы выбирали новую версию, проверьте файл на компьютере: в этой папке лежит старая копия с тем же названием.",
+          "error",
+        );
+        onProgress?.(1);
+        return same;
+      }
       setUploads((n) => n + 1);
       try {
         let res: Response;
@@ -400,6 +441,7 @@ function Editor({ mode, onLogout }: { mode: Mode; onLogout: () => void }) {
         }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error ?? "Ошибка загрузки");
+        if (sha) knownFiles.current.set(sha, data.path);
         onProgress?.(1);
         blobUrls.current.set(data.path, URL.createObjectURL(blob));
         if (data.sha) {

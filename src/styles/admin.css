@@ -1434,3 +1434,54 @@ html[data-design="studio"] .archive-list--downloads {
 .texts__entry {
   margin-bottom: 10px;
 }
+
+/* A created section's category tab in the editor: move it left / right, remove it. */
+.ed-cat-tools {
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.filter-wrap:hover .ed-cat-tools,
+.filter-wrap:focus-within .ed-cat-tools {
+  opacity: 1;
+}
+
+.ed-cat-tools button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ed-cat-tools button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ed-cat-tools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: none) {
+  .ed-cat-tools {
+    opacity: 1;
+  }
+}
+
+.ed-card-cat {
+  margin-top: 6px;
+  max-width: 100%;
+}

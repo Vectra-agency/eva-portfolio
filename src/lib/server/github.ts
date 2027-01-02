@@ -75,6 +75,17 @@ export async function createBlob(bytes: Buffer): Promise<string> {
   return out.sha;
 }
 
+/** Every file under `prefix` at the tip of the branch, with the blob sha git gives its bytes. */
+export async function listFiles(prefix: string): Promise<Record<string, string>> {
+  const { branch } = githubConfig();
+  const ref = await ghJson<{ object: { sha: string } }>(`/git/ref/heads/${encodeURIComponent(branch)}`);
+  const commit = await ghJson<{ tree: { sha: string } }>(`/git/commits/${ref.object.sha}`);
+  const tree = await ghJson<{ tree: { path: string; type: string; sha: string }[] }>(
+    `/git/trees/${commit.tree.sha}?recursive=1`,
+  );
+  return Object.fromEntries(tree.tree.filter((e) => e.type === "blob" && e.path.startsWith(prefix)).map((e) => [e.path, e.sha]));
+}
+
 export type TreeChange =
   | { path: string; content: string }
   | { path: string; sha: string }

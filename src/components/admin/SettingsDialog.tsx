@@ -96,7 +96,11 @@ function Field({ field, spec, value }: { field: FieldSpec; spec: SettingsSpec; v
       return (
         <label className="field">
           <span className="field__label">{field.label}</span>
-          <select className="field__input" value={(value as string) ?? ""} onChange={(e) => set(e.target.value)}>
+          <select
+            className="field__input"
+            value={(value as string) ?? ""}
+            onChange={(e) => set(field.key === "category" && !e.target.value ? undefined : e.target.value)}
+          >
             {field.options.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}

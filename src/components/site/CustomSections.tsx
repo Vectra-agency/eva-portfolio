@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { formatMonth, t } from "@/lib/i18n";
 import { coverFor, customKey, hasCover, onHome, sectionOrder, sectionSlug, uid } from "@/lib/content";
 import { LOCALES, type CustomItem, type CustomSection, type Path } from "@/lib/types";
 import { AddButton, DraftBadge, ItemTools, LocalizedImage, T } from "@/components/edit/Editable";
 import { BackLink, PageShell } from "./Chrome";
-import { ChevronIcon, FolderIcon, ImageIcon } from "./Icons";
+import { CategoryIcon, ChevronIcon, FolderIcon, ImageIcon } from "./Icons";
 import { MaterialList, TagLine } from "./Media";
 import { Section } from "./Section";
 import { EmptyNote, OffHomeBadge, style, useFeatured } from "./Sections";
@@ -43,6 +44,7 @@ function CustomCard({
   const listPath: Path = ["customSections", si, "items"];
   const base: Path = [...listPath, index];
   const cover = coverFor(item, locale);
+  const category = (section.categories ?? []).find((c) => c.id === item.category);
   const ownCovers = edit ? LOCALES.filter((l) => hasCover(item.versions?.[l])) : [];
   return (
     <article className={`game-card work-card${edit ? " ed-item" : ""}`} data-reveal style={s}>
@@ -63,9 +65,26 @@ function CustomCard({
       )}
       <div className="game-card__body">
         <p className="game-card__meta">
+          {!edit && category && <span>{t(category.label, locale)}</span>}
           <T path={[...base, "subtitle"]} placeholder="Тип работы, заказчик или платформа" />
           {item.date && <span>{formatMonth(item.date, locale)}</span>}
         </p>
+        {edit && (section.categories ?? []).length > 0 && (
+          <select
+            className="ed-inline-input ed-card-cat"
+            value={category ? item.category : ""}
+            onChange={(e) => edit.update([...base, "category"], e.target.value || undefined)}
+            aria-label="Рубрика"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <option value="">Рубрика: нет (только во «Все»)</option>
+            {(section.categories ?? []).map((c) => (
+              <option key={c.id} value={c.id}>
+                Рубрика: {t(c.label, "ru") || t(c.label, locale) || "без названия"}
+              </option>
+            ))}
+          </select>
+        )}
         <T path={[...base, "title"]} as="h3" className="game-card__title" placeholder="Название работы" />
         <T path={[...base, "description"]} as="p" className="game-card__summary" multiline placeholder="Описание (необязательно)" />
         <TagLine path={[...base, "tags"]} className="game-card__tags" placeholder="Теги через « · »" hint="Теги: разделяйте точкой «·»" />
@@ -115,18 +134,127 @@ function CustomMoreLink({ section, si, more }: { section: CustomSection; si: num
   );
 }
 
+/**
+ * The category tabs over the cards, as over the publications: "All" and a tab per category with the
+ * number of its cards (those this page shows), the active one filtering them. In the editor the
+ * categories are added, renamed in place, moved and removed here.
+ */
+function CategoryTabs({
+  section,
+  si,
+  active,
+  setActive,
+  count,
+  total,
+}: {
+  section: CustomSection;
+  si: number;
+  active: string;
+  setActive: (id: string) => void;
+  count: (id: string) => number;
+  total: number;
+}) {
+  const { edit } = useSite();
+  const cats = section.categories ?? [];
+  const path: Path = ["customSections", si, "categories"];
+  if (!edit && cats.length === 0) return null;
+
+  const remove = (i: number) => {
+    if (!edit) return;
+    const cat = cats[i];
+    const used = section.items.some((x) => x.category === cat.id);
+    const name = t(cat.label, "ru") || t(cat.label, "en") || "без названия";
+    if (!confirm(`Удалить рубрику «${name}»?${used ? " Её карточки останутся в разделе, во вкладке «Все»." : ""}`)) return;
+    if (used) {
+      edit.update(
+        ["customSections", si, "items"],
+        section.items.map((x) => (x.category === cat.id ? { ...x, category: undefined } : x)),
+      );
+    }
+    edit.listRemove(path, i);
+    if (active === cat.id) setActive("all");
+  };
+
+  return (
+    <div className="filters" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={active === "all"}
+        className={`filter${active === "all" ? " is-active" : ""}`}
+        onClick={() => setActive("all")}
+      >
+        <T path={["ui", "all"]} className="filter__label" />
+        <span className="filter__count">{total}</span>
+      </button>
+      {cats.map((c, i) => {
+        const n = count(c.id);
+        if (!edit && n === 0) return null;
+        return (
+          <div key={c.id} className={`filter-wrap${edit ? " ed-item" : ""}`}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={active === c.id}
+              className={`filter${active === c.id ? " is-active" : ""}`}
+              onClick={() => setActive(c.id)}
+            >
+              <CategoryIcon index={i} />
+              <T path={[...path, i, "label"]} className="filter__label" placeholder="Рубрика" />
+              <span className="filter__count">{n}</span>
+            </button>
+            {edit && (
+              <span className="ed-cat-tools">
+                <button type="button" title="Левее" disabled={i === 0} onClick={() => edit.listMove(path, i, i - 1)}>
+                  ‹
+                </button>
+                <button type="button" title="Правее" disabled={i === cats.length - 1} onClick={() => edit.listMove(path, i, i + 1)}>
+                  ›
+                </button>
+                <button type="button" title="Удалить рубрику" onClick={() => remove(i)}>
+                  ✕
+                </button>
+              </span>
+            )}
+          </div>
+        );
+      })}
+      <AddButton label="Рубрика" onClick={() => edit?.listAdd(path, { id: uid("cat"), label: {} })} />
+    </div>
+  );
+}
+
 export function CustomList({ section, si, all = false }: { section: CustomSection; si: number; all?: boolean }) {
-  const { locale, edit } = useSite();
-  const { items, order, more } = useFeatured(section.items, all, (x) => !!t(x.title, locale));
+  const { content, locale, edit } = useSite();
+  const [active, setActive] = useState("all");
+  const { items: indexed, more } = useFeatured(section.items, all, (x) => !!t(x.title, locale));
+  const cats = section.categories ?? [];
+  // A removed category: back to "All".
+  const current = active === "all" || cats.some((c) => c.id === active) ? active : "all";
+  const shown = current === "all" ? indexed : indexed.filter(({ x }) => x.category === current);
+  const order = shown.map(({ index }) => index);
+  const count = (id: string) => indexed.filter(({ x }) => x.category === id).length;
   return (
     <>
-      <div className="games works">
-        {items.map(({ x, index }, i) => (
+      <CategoryTabs section={section} si={si} active={current} setActive={setActive} count={count} total={indexed.length} />
+      <div className="games works" key={current}>
+        {shown.map(({ x, index }, i) => (
           <CustomCard key={x.id} section={section} si={si} item={x} index={index} order={order} style={style(i % 3)} />
         ))}
       </div>
-      <EmptyNote show={all && items.length === 0} />
-      <AddButton label="Карточка" onClick={() => edit?.listAdd(["customSections", si, "items"], newCustomItem(!all))} />
+      {cats.length > 0 && indexed.length > 0 && shown.length === 0 && (
+        <p className="muted pubs__empty">{t(content.ui.empty, locale)}</p>
+      )}
+      <EmptyNote show={all && indexed.length === 0} />
+      <AddButton
+        label="Карточка"
+        onClick={() =>
+          edit?.listAdd(["customSections", si, "items"], {
+            ...newCustomItem(!all),
+            ...(current !== "all" && { category: current }),
+          })
+        }
+      />
       {!all && <CustomMoreLink section={section} si={si} more={more} />}
     </>
   );

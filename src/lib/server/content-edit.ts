@@ -260,9 +260,11 @@ const customSection = z.strictObject({
   link: L,
   pageTitle: L,
   hidden: z.boolean().optional(),
+  categories: z.array(category).optional(),
   items: z.array(
     z.strictObject({
       id,
+      category: z.string().optional(),
       title: L,
       subtitle: L,
       date,
@@ -660,9 +662,14 @@ function validate(next: Obj, before: Content): string[] {
       if (slugs.has(slug)) problems.push(`${name}customSections.${x.id}.slug: "${slug}" is already the address of another section`);
       slugs.add(slug);
       const items = new Set<string>();
+      const cats = new Set((x.categories ?? []).map((k) => k.id));
+      if (cats.size !== (x.categories ?? []).length) problems.push(`${name}customSections.${x.id}.categories: an id is used twice`);
       for (const it of x.items) {
         if (items.has(it.id)) problems.push(`${name}customSections.${x.id}.items: the id "${it.id}" is used twice`);
         items.add(it.id);
+        if (it.category && !cats.has(it.category)) {
+          problems.push(`${name}customSections.${x.id}.items.${it.id}.category: "${it.category}" is not one of its categories (${[...cats].join(", ") || "none yet"})`);
+        }
       }
     }
     for (const key of p.sectionOrder ?? []) {

@@ -5169,6 +5169,40 @@
             "featured": true,
             "draft": true
           }
+        ],
+        "categories": [
+          {
+            "id": "cat-game-articles",
+            "label": {
+              "ru": "Игровые статьи",
+              "en": "Game Articles",
+              "ko": "게임 글"
+            }
+          },
+          {
+            "id": "cat-midnight-meadow",
+            "label": {
+              "ru": "Midnight Meadow",
+              "en": "Midnight Meadow",
+              "ko": "Midnight Meadow"
+            }
+          },
+          {
+            "id": "cat-float-to-dawn",
+            "label": {
+              "ru": "Float to Dawn: The Lake",
+              "en": "Float to Dawn: The Lake",
+              "ko": "Float to Dawn: The Lake"
+            }
+          },
+          {
+            "id": "cat-curiosity-shop",
+            "label": {
+              "ru": "The Curiosity Shop",
+              "en": "The Curiosity Shop",
+              "ko": "The Curiosity Shop"
+            }
+          }
         ]
       }
     ]

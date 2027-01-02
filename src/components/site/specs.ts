@@ -296,7 +296,23 @@ export const customSectionSettings = (path: Path): SettingsSpec => ({
 export const customItemSettings = (path: Path): SettingsSpec => ({
   title: "Карточка",
   path,
-  fields: (): FieldSpec[] => [
+  fields: (c: Content): FieldSpec[] => [
+    ...((getAt<CustomSection | undefined>(c, path.slice(0, -2))?.categories ?? []).length > 0
+      ? [
+          {
+            type: "select",
+            key: "category",
+            label: "Рубрика",
+            options: [
+              { value: "", label: "— нет (только во вкладке «Все») —" },
+              ...(getAt<CustomSection>(c, path.slice(0, -2)).categories ?? []).map((x) => ({
+                value: x.id,
+                label: t(x.label, "ru") || t(x.label, "en") || x.id,
+              })),
+            ],
+          } as FieldSpec,
+        ]
+      : []),
     { type: "month", key: "date", label: "Дата (необязательно)" },
     { type: "image", key: "cover", label: "Основная обложка", kind: "covers", hint: "Её видят на всех языках, у которых нет своей обложки." },
     { type: "versions", key: "versions", of: "cover", label: "Своя обложка для языка" },

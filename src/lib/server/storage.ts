@@ -6,7 +6,7 @@ import path from "node:path";
 import { collectUploads } from "@/lib/content";
 import { mergeContent } from "@/lib/merge";
 import type { Content } from "@/lib/types";
-import { commitChanges, createBlob, getBlob, getRawFile, githubConfig, type TreeChange } from "./github";
+import { commitChanges, createBlob, getBlob, getRawFile, githubConfig, listFiles, type TreeChange } from "./github";
 
 /**
  * github       — production: content and files are committed to the repo, Vercel redeploys.
@@ -306,6 +306,38 @@ async function removeUnusedLocal(dir: string, used: Set<string>) {
     if (!used.has(rel) && e.name !== ".gitkeep") await fs.unlink(abs);
   }
 }
+
+/**
+ * The uploaded files and the sha git gives their bytes ({"/uploads/covers/x.webp": "9f8f…"}): the
+ * editor tells by it that a file being uploaded is one the site already has.
+ */
+export async function uploadShas(): Promise<Record<string, string>> {
+  if (storageMode() === "github") {
+    const files = await listFiles(`${UPLOADS_DIR}/`);
+    return Object.fromEntries(Object.entries(files).map(([p, sha]) => [p.slice("public".length), sha]));
+  }
+  const out: Record<string, string> = {};
+  const walk = async (dir: string) => {
+    let entries: import("node:fs").Dirent[];
+    try {
+      entries = await fs.readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      const abs = path.join(/*turbopackIgnore: true*/ dir, e.name);
+      if (e.isDirectory()) await walk(abs);
+      else if (e.name !== ".gitkeep") {
+        const rel = path.relative(path.join(ROOT, "public"), abs).split(path.sep).join("/");
+        out[`/${rel}`] = gitBlobShaOf(await fs.readFile(abs));
+      }
+    }
+  };
+  await walk(path.join(/*turbopackIgnore: true*/ ROOT, UPLOADS_DIR));
+  return out;
+}
+
+const gitBlobShaOf = (bytes: Buffer) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 
 /** File bytes for previews inside the admin panel (works before the redeploy finishes). */
 export async function readStoredFile(opts: { sha?: string; path?: string }): Promise<Buffer> {

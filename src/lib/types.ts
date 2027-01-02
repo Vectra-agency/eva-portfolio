@@ -571,6 +571,8 @@ export type UiKey = (typeof UI_KEYS)[number];
 /** A card of a section the owner created. */
 export interface CustomItem extends Listed {
   id: string;
+  /** Its category (an id of the section's `categories`); none: only under "All". */
+  category?: string;
   title: L;
   /** The small line above the title: a kind of work, a client, a platform. */
   subtitle: L;
@@ -603,6 +605,8 @@ export interface CustomSection {
   /** The heading of its own page; empty: the title. */
   pageTitle: L;
   hidden?: boolean;
+  /** Filter tabs over the cards, like the categories of the publications; none: no tabs. */
+  categories?: Category[];
   items: CustomItem[];
 }
 

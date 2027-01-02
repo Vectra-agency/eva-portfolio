@@ -164,6 +164,20 @@ function groupsOf(content: Content): Group[] {
       add("Разделы главной", { path: [...info.base, "intro"], label: `«${name}»: описание` });
       add("Разделы главной", { path: [...info.base, "link"], label: `«${name}»: ссылка на все карточки` });
       add("Разделы главной", { path: [...info.base, "pageTitle"], label: `«${name}»: заголовок своей страницы` });
+      (info.custom.section.categories ?? []).forEach((cat, i) =>
+        add("Разделы главной", {
+          path: [...info.base, "categories", i, "label"],
+          label: `«${name}»: рубрика «${t(cat.label, "ru") || t(cat.label, "en") || i + 1}»`,
+        }),
+      );
+    }
+    if (key === "publications") {
+      content.publications.categories.forEach((cat, i) =>
+        add("Разделы главной", {
+          path: ["publications", "categories", i, "label"],
+          label: `«${name}»: рубрика «${t(cat.label, "ru") || t(cat.label, "en") || i + 1}»`,
+        }),
+      );
     }
     if (key === "education" && !game) {
       add("Разделы главной", { path: ["certificates", "title"], label: "Образование: заголовок избранных сертификатов" });
