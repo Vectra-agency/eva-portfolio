@@ -4672,13 +4672,13 @@
           },
           "date": "2026-12",
           "description": {
-            "ru": "Цифровая работа, созданная с помощью ИИ и представленная на онлайн-выставке Reflection: AI and Us платформы THIRDPLAT 28 декабря 2026 года. Выставка: https://thirdplat.com/open-call/2026-12-reflection-ai/ · Работа: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
-            "en": "An AI-assisted digital artwork presented at THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026. Exhibition: https://thirdplat.com/open-call/2026-12-reflection-ai/ · Artwork: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
-            "ko": "2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개된 AI 활용 디지털 작품. 전시: https://thirdplat.com/open-call/2026-12-reflection-ai/ · 작품: https://thirdplat.com/artwork/vasilisa-and-the-machine/."
+            "ru": "Цифровая работа, созданная с помощью ИИ и представленная на онлайн-выставке Reflection: AI and Us платформы THIRDPLAT 28 декабря 2026 года. Работа: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
+            "en": "An AI-assisted digital artwork presented at THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026. Artwork: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
+            "ko": "2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개된 AI 활용 디지털 작품. 작품: https://thirdplat.com/artwork/vasilisa-and-the-machine/."
           },
-          "cover": "/uploads/covers/08-thirdplat-vasilisa-en-mxo81u.webp",
+          "cover": "/uploads/covers/08-thirdplat-vasilisa-en-0vylv8.webp",
           "links": {
-            "en": "https://thirdplat.com/artwork/vasilisa-and-the-machine/"
+            "en": "https://thirdplat.com/open-call/2026-12-reflection-ai/"
           },
           "featured": false,
           "author": {
@@ -4692,10 +4692,10 @@
           },
           "versions": {
             "ru": {
-              "cover": "/uploads/covers/08-thirdplat-vasilisa-ru-4dkm42.webp"
+              "cover": "/uploads/covers/08-thirdplat-vasilisa-ru-9lzm7o.webp"
             },
             "ko": {
-              "cover": "/uploads/covers/08-thirdplat-vasilisa-ko-2pkxr7.webp"
+              "cover": "/uploads/covers/08-thirdplat-vasilisa-ko-wr41md.webp"
             }
           }
         },
@@ -4796,7 +4796,7 @@
             "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
             "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
           },
-          "cover": "/uploads/covers/03-duomika-editors-pick-en-qlwvdl.webp",
+          "cover": "/uploads/covers/03-duomika-editors-pick-en-smkgvq.webp",
           "links": {
             "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
           },
@@ -4809,10 +4809,10 @@
           "language": "EN",
           "versions": {
             "ru": {
-              "cover": "/uploads/covers/03-duomika-editors-pick-ru-c2285o.webp"
+              "cover": "/uploads/covers/03-duomika-editors-pick-ru-tqa2b1.webp"
             },
             "ko": {
-              "cover": "/uploads/covers/03-duomika-editors-pick-ko-3a9w6j.webp"
+              "cover": "/uploads/covers/03-duomika-editors-pick-ko-6xx1j9.webp"
             }
           }
         },
