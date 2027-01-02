@@ -6189,6 +6189,221 @@
                 "cover": "/uploads/covers/22-vibegame-tidying-ko-ihe261.webp"
               }
             }
+          },
+          {
+            "id": "work-833j3ym",
+            "title": {
+              "ru": "Две первые игры с ChatGPT: почему обновления пошли разными путями?",
+              "en": "Two first web games made with ChatGPT: why did their updates take different directions?",
+              "ko": "ChatGPT로 처음 만든 두 웹게임, 왜 업데이트 방향이 달랐을까"
+            },
+            "subtitle": {
+              "ru": "SomuSoft · 01.01.2027",
+              "en": "SomuSoft · 1/1/2027",
+              "ko": "SomuSoft · 2027. 1. 1."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Почему зимней головоломке понадобился более ясный интерфейс, а кораблику — отзывчивое управление и оптимизация.",
+              "en": "Why a winter puzzle needed a clearer interface while a paper-boat game needed more responsive controls and rendering.",
+              "ko": "겨울 퍼즐에서는 화면의 정보 정리, 종이배 게임에서는 조작 반응과 렌더링 개선이 중요했던 이유."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/23-somusoft-two-updates-en-c6jf7a.webp",
+            "materials": [
+              {
+                "id": "file-9exruv9",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://somusoft.com/posts/119463"
+              }
+            ],
+            "featured": false,
+            "category": "cat-game-articles",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/23-somusoft-two-updates-ru-dcnyed.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/23-somusoft-two-updates-ko-ffz01w.webp"
+              }
+            }
+          },
+          {
+            "id": "work-nle6va2",
+            "title": {
+              "ru": "Игра на один день: чему научило создание головоломок",
+              "en": "A one-puzzle-a-day tidying game: lessons from building puzzles",
+              "ko": "하루 한 판만 할 수 있는 정리 게임, 퍼즐을 만들며 배운 것"
+            },
+            "subtitle": {
+              "ru": "SomuSoft · 02.01.2027",
+              "en": "SomuSoft · 1/2/2027",
+              "ko": "SomuSoft · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Что автор узнала о создании сложных, но честных условий ежедневной головоломки с единственным решением и живой атмосферой.",
+              "en": "Lessons in constructing challenging but fair daily puzzles with unambiguous clues, unique solutions and a living shop atmosphere.",
+              "ko": "명확한 단서와 하나의 정답을 갖춘 공정하고 어려운 일일 퍼즐, 그리고 살아 있는 가게 분위기를 만들며 배운 것."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/24-somusoft-puzzle-lessons-en-c6jwtc.webp",
+            "materials": [
+              {
+                "id": "file-n4pitkq",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://somusoft.com/posts/119464"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/24-somusoft-puzzle-lessons-ru-ghglm5.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/24-somusoft-puzzle-lessons-ko-pzedyp.webp"
+              }
+            }
+          },
+          {
+            "id": "work-s8f22hu",
+            "title": {
+              "ru": "Знакомство с разработчицей: магазинчик, открывающийся раз в день",
+              "en": "Developer introduction: the little shop that opens once a day | The Curiosity Shop",
+              "ko": "[개발자 소개] 하루에 한 번만 문을 여는 작은 수집품 가게 | The Curiosity Shop"
+            },
+            "subtitle": {
+              "ru": "Live Game Picks · 02.01.2027",
+              "en": "Live Game Picks · 1/2/2027",
+              "ko": "Live Game Picks · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Знакомство с разработчицей, её любовью к порядку, ежедневным ритмом и просьбой оценить сложность и естественность писем.",
+              "en": "A developer introduction about the pleasure of tidying, a one-puzzle daily rhythm and a request for feedback on difficulty and the curator’s letters.",
+              "ko": "개발자가 정리를 좋아하는 이유와 하루 한 퍼즐의 리듬을 소개하고, 난이도와 편지 표현에 대한 의견을 구한 글."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/25-livegamepicks-shop-en-rpuzh6.webp",
+            "materials": [
+              {
+                "id": "file-b9dgyzi",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://livegamepicks.com/community/?post=27"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/25-livegamepicks-shop-ru-2f9lkw.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/25-livegamepicks-shop-ko-yotnva.webp"
+              }
+            }
+          },
+          {
+            "id": "work-r3b3vo3",
+            "title": {
+              "ru": "Хотите вместе создать маленькую ежедневную игру?",
+              "en": "Would you like to make a little daily game together?",
+              "ko": "매일 풀 수 있는 작은 게임을 함께 만들어 보실래요?"
+            },
+            "subtitle": {
+              "ru": "VibeGame · 02.01.2027",
+              "en": "VibeGame · 1/2/2027",
+              "ko": "VibeGame · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Приглашение другим создателям присоединиться к Fresh Batch Jam и сделать собственную ежедневную головоломку.",
+              "en": "An invitation for fellow creators to join the Fresh Batch Jam and make their own daily puzzles.",
+              "ko": "다른 제작자들이 Fresh Batch 잼에 참여해 각자의 일일 퍼즐을 만들도록 초대한 글."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/26-vibegame-daily-jam-en-rvvxf2.webp",
+            "materials": [
+              {
+                "id": "file-auazro8",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://vibegame.kr/community/9a31ea76-c0f4-4272-bf95-bafe837389b7"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/26-vibegame-daily-jam-ru-qcqes4.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/26-vibegame-daily-jam-ko-17kch0.webp"
+              }
+            }
+          },
+          {
+            "id": "work-nqpprpg",
+            "title": {
+              "ru": "Бесплатный онлайн-геймджем: кто хочет сделать ежедневную головоломку?",
+              "en": "Free online game jam: anyone interested in making a daily puzzle?",
+              "ko": "[무료 온라인 게임잼] 하루 한 번의 퍼즐을 만들어 볼 분 계신가요?"
+            },
+            "subtitle": {
+              "ru": "SomuSoft · 02.01.2027",
+              "en": "SomuSoft · 1/2/2027",
+              "ko": "SomuSoft · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Личный рассказ участницы Fresh Batch Puzzle Jam, описание своей логической игры с семью предметами и приглашение создавать и пробовать игры друг друга.",
+              "en": "A participant’s account of the Fresh Batch Puzzle Jam, her seven-item logic game and an invitation to make and try each other’s games.",
+              "ko": "Fresh Batch Puzzle Jam 참가자의 경험과 일곱 가지 희귀품 논리 퍼즐을 소개하고 서로의 게임을 만들어 보고 체험하자고 제안한 글."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/27-somusoft-daily-jam-en-njp1fh.webp",
+            "materials": [
+              {
+                "id": "file-j1hgswr",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://somusoft.com/posts/119465"
+              }
+            ],
+            "featured": false,
+            "category": "cat-curiosity-shop",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/27-somusoft-daily-jam-ru-iglin9.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/27-somusoft-daily-jam-ko-c7m7x7.webp"
+              }
+            }
           }
         ],
         "categories": [
