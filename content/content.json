@@ -6404,6 +6404,178 @@
                 "cover": "/uploads/covers/27-somusoft-daily-jam-ko-c7m7x7.webp"
               }
             }
+          },
+          {
+            "id": "work-ddt6uru",
+            "title": {
+              "ru": "Камера должна верить глазам игрока",
+              "en": "The camera should believe the player’s eyes",
+              "ko": "카메라는 플레이어의 눈을 믿어야 한다"
+            },
+            "subtitle": {
+              "ru": "DEV · 02.01.2027",
+              "en": "DEV · 1/2/2027",
+              "ko": "DEV · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О справедливой оценке снимков по видимым элементам сцены, понятных задачах и проверке результата 10/10.",
+              "en": "Designing fair photo scoring around visible scene elements, clear objectives and a 10/10 result the player can understand.",
+              "ko": "화면에 실제로 보이는 장면 요소를 기준으로 공정한 사진 평가, 명확한 목표와 납득할 수 있는 10점 만점을 설계한 과정."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/29-dev-camera-eyes-en-4b0nk4.webp",
+            "materials": [
+              {
+                "id": "file-e731xdq",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://dev.to/evarovenskaia/the-camera-should-believe-the-players-eyes-399c"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/29-dev-camera-eyes-ru-8ik17m.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/29-dev-camera-eyes-ko-r37c29.webp"
+              }
+            }
+          },
+          {
+            "id": "work-sdx03cq",
+            "title": {
+              "ru": "Фотография, которая продолжает жить после игры",
+              "en": "A photograph that continues to exist after the game",
+              "ko": "게임이 끝나도 남아 있는 사진"
+            },
+            "subtitle": {
+              "ru": "TellOver · 02.01.2027",
+              "en": "TellOver · 1/2/2027",
+              "ko": "TellOver · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О четырёх сезонах, альбоме и возможности сохранить фотографии как обои для компьютера и телефона.",
+              "en": "The four seasons, photo album and downloadable desktop and phone wallpapers.",
+              "ko": "사계절의 사진과 앨범, 컴퓨터 및 휴대전화 배경화면으로 사진을 간직하는 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/30-tellover-photo-after-game-en-c2m4xa.webp",
+            "materials": [
+              {
+                "id": "file-3brvsfo",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://tellover.me/post/678/eva7180"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/30-tellover-photo-after-game-ru-3qbt9c.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/30-tellover-photo-after-game-ko-yqxzjx.webp"
+              }
+            }
+          },
+          {
+            "id": "work-6sqwpm4",
+            "title": {
+              "ru": "Маленький городок за страницами газеты",
+              "en": "The little town behind the newspaper",
+              "ko": "신문 너머의 작은 마을"
+            },
+            "subtitle": {
+              "ru": "GameHavn · 02.01.2027",
+              "en": "GameHavn · 1/2/2027",
+              "ko": "GameHavn · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "О жизни жителей, сезонных событиях и маленьких газетных рассказах на примере первого школьного звонка.",
+              "en": "The town’s residents, seasonal events and small newspaper stories, illustrated by the first school bell.",
+              "ko": "마을 주민들과 계절 행사, 첫 등교일의 종소리를 예로 든 작은 신문 이야기."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/31-gamehavn-newspaper-town-en-3q885j.webp",
+            "materials": [
+              {
+                "id": "file-rihtdgj",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://gamehavn.com/games/the-morning-woofs#update-a97e0ad0-f235-4818-a7cb-32c95b211907"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/31-gamehavn-newspaper-town-ru-4hjgix.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/31-gamehavn-newspaper-town-ko-zladuo.webp"
+              }
+            }
+          },
+          {
+            "id": "work-a2t8l2p",
+            "title": {
+              "ru": "Понятно ли, что должно попасть в фотографию?",
+              "en": "Would you know what belongs in the photograph?",
+              "ko": "사진에 무엇을 담아야 할지 알 수 있나요?"
+            },
+            "subtitle": {
+              "ru": "Playtested · 02.01.2027",
+              "en": "Playtested · 1/2/2027",
+              "ko": "Playtested · 2027. 1. 2."
+            },
+            "date": "2027-01",
+            "description": {
+              "ru": "Вопрос к игрокам о кадрировании, понятности визуальных условий и справедливости результата.",
+              "en": "A developer discussion asking players whether framing, visible objectives and scoring feel fair.",
+              "ko": "사진 구도와 시각적 목표, 점수가 공정하고 이해하기 쉬운지 묻는 개발자 토론."
+            },
+            "tags": {},
+            "cover": "/uploads/covers/32-playtested-photo-feedback-en-oo0uad.webp",
+            "materials": [
+              {
+                "id": "file-hrmk2mp",
+                "title": {
+                  "ru": "Читать статью",
+                  "en": "Read article",
+                  "ko": "글 읽기"
+                },
+                "file": null,
+                "url": "https://playtested.co.uk/community/39"
+              }
+            ],
+            "featured": false,
+            "category": "cat-ichd6pm",
+            "versions": {
+              "ru": {
+                "cover": "/uploads/covers/32-playtested-photo-feedback-ru-2c6hb3.webp"
+              },
+              "ko": {
+                "cover": "/uploads/covers/32-playtested-photo-feedback-ko-d2rmi4.webp"
+              }
+            }
           }
         ],
         "categories": [
