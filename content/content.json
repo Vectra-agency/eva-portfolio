@@ -1211,14 +1211,6 @@
         }
       },
       {
-        "id": "theme-mkm0kby",
-        "label": {
-          "ru": "Бизнес и маркетинг",
-          "en": "Business & Marketing",
-          "ko": "비즈니스 및 마케팅"
-        }
-      },
-      {
         "id": "theme-xgi9nfn",
         "label": {
           "ru": "Образование и преподавание",
@@ -1491,24 +1483,6 @@
         "image": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-3qgw2u.jpg",
         "featured": false,
         "file": "/uploads/certificates/certificate-mediasafe-digital-security-6b1cd8d31-qdqv48.pdf"
-      },
-      {
-        "id": "cert-intercultural",
-        "title": {
-          "ru": "Глобальное предпринимательство и инновации: интенсив",
-          "en": "Global Entrepreneurship & Innovation Bootcamp",
-          "ko": "글로벌 기업가정신 및 혁신 부트캠프"
-        },
-        "issuer": {
-          "ru": "Arizona State University",
-          "en": "Arizona State University",
-          "ko": "Arizona State University"
-        },
-        "date": "2026-11",
-        "theme": "theme-mkm0kby",
-        "image": "/uploads/certificates/arizona-state-university-global-entrepreneurship-4thug8.jpg",
-        "featured": false,
-        "file": "/uploads/certificates/arizona-state-university-global-entrepreneurship-jozc3d.pdf"
       },
       {
         "id": "cert-luxury",
@@ -2187,30 +2161,6 @@
           }
         },
         "file": "/uploads/certificates/primary-66-houjc4.pdf"
-      },
-      {
-        "id": "cert-2f90kyr",
-        "title": {
-          "ru": "Рынок и потребитель",
-          "en": "Market and Consumer",
-          "ko": "소비자와 시장"
-        },
-        "issuer": {
-          "en": "Seoul National University",
-          "ko": "서울대학교",
-          "ru": "Сеульский национальный университет"
-        },
-        "date": "2026-12",
-        "theme": "theme-mkm0kby",
-        "image": "/uploads/certificates/primary-65-5sv200.jpg",
-        "featured": false,
-        "versions": {
-          "ko": {
-            "file": "/uploads/certificates/ko-jq124h.pdf",
-            "image": "/uploads/certificates/ko-fiaope.jpg"
-          }
-        },
-        "file": "/uploads/certificates/primary-65-zdi92v.pdf"
       },
       {
         "id": "cert-g9c5ytg",
