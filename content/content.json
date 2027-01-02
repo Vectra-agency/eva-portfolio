@@ -3587,12 +3587,12 @@
         "title": {
           "ru": "Публикации и упоминания",
           "en": "Publications & Mentions",
-          "ko": "출판물 및 언론 보도"
+          "ko": "게시물 및 언론 소개"
         },
         "nav": {
-          "ru": "Публикации",
-          "en": "Press",
-          "ko": "언론"
+          "ru": "Публикации и упоминания",
+          "en": "Publications & Mentions",
+          "ko": "게시물 및 언론 소개"
         },
         "hidden": false
       },
@@ -4420,6 +4420,115 @@
       ],
       "items": [
         {
+          "id": "pub-pvvjlo6",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "Mid-Jam War Room: Midnight Meadow",
+            "en": "Mid-Jam War Room: Midnight Meadow",
+            "ko": "Mid-Jam War Room: Midnight Meadow"
+          },
+          "outlet": {
+            "ru": "Duomika",
+            "en": "Duomika",
+            "ko": "Duomika"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "В официальной публикации Duomika о ходе конкурса 30 декабря отмечены история обучения Евы и 50 головоломок с письмами лесных жителей.",
+            "en": "The official Duomika mid-jam community post on 30 December highlighted Eva’s learning story and 50 puzzles with letters from woodland residents.",
+            "ko": "12월 30일 Duomika의 공식 커뮤니티 게시물이 에바의 학습 과정과 숲속 주민의 편지를 담은 50개의 퍼즐을 소개했다."
+          },
+          "cover": "/uploads/covers/duomika-community-93azxi.webp",
+          "links": {
+            "en": "https://duomika.com/community/p-1798603361020-y94c"
+          },
+          "featured": false,
+          "author": {
+            "ru": "Jack / Duomika",
+            "en": "Jack / Duomika",
+            "ko": "Jack / Duomika"
+          },
+          "language": "EN"
+        },
+        {
+          "id": "pub-w1z5wr4",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "The Curiosity Shop в каталоге GameSlash",
+            "en": "The Curiosity Shop on GameSlash",
+            "ko": "GameSlash의 The Curiosity Shop"
+          },
+          "outlet": {
+            "ru": "GameSlash",
+            "en": "GameSlash",
+            "ko": "GameSlash"
+          },
+          "date": "2027-01",
+          "description": {
+            "ru": "Карточка игры с ежедневными задачами по расстановке редких предметов в каталоге GameSlash.",
+            "en": "An entry for the daily logic game about arranging rare objects in the GameSlash directory.",
+            "ko": "희귀 물건을 정리하는 일일 논리 퍼즐 게임의 GameSlash 소개 페이지."
+          },
+          "cover": "/uploads/covers/gameslash-curiosity-kd25p5.webp",
+          "links": {
+            "en": "https://gameslash.app/en/item/2edae971-fae1-4860-87c2-c1b558dd6041"
+          },
+          "featured": false,
+          "language": "EN"
+        },
+        {
+          "id": "pub-185vcme",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "Float to Dawn: The Lake в каталоге GameSlash",
+            "en": "Float to Dawn: The Lake on GameSlash",
+            "ko": "GameSlash의 Float to Dawn: The Lake"
+          },
+          "outlet": {
+            "ru": "GameSlash",
+            "en": "GameSlash",
+            "ko": "GameSlash"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "Карточка атмосферной игры о бумажном кораблике в каталоге GameSlash.",
+            "en": "An entry for the atmospheric paper-boat adventure in the GameSlash directory.",
+            "ko": "종이배의 여정을 그린 분위기 있는 어드벤처 게임의 GameSlash 소개 페이지."
+          },
+          "cover": "/uploads/covers/gameslash-float-tozmqe.webp",
+          "links": {
+            "en": "https://gameslash.app/en/item/558c4b4b-cf43-4d88-af8f-75af21880b06"
+          },
+          "featured": false,
+          "language": "EN"
+        },
+        {
+          "id": "pub-xv6dy34",
+          "category": "cat-reviews",
+          "title": {
+            "ru": "Midnight Meadow в каталоге GameSlash",
+            "en": "Midnight Meadow on GameSlash",
+            "ko": "GameSlash의 Midnight Meadow"
+          },
+          "outlet": {
+            "ru": "GameSlash",
+            "en": "GameSlash",
+            "ko": "GameSlash"
+          },
+          "date": "2026-12",
+          "description": {
+            "ru": "Карточка зимней головоломки в международном каталоге браузерных игр GameSlash.",
+            "en": "An entry for the winter puzzle game in the international browser game directory GameSlash.",
+            "ko": "국제 브라우저 게임 디렉터리 GameSlash에 소개된 겨울 퍼즐 게임."
+          },
+          "cover": "/uploads/covers/gameslash-midnight-x6ukbz.webp",
+          "links": {
+            "en": "https://gameslash.app/en/item/6e9b7a6f-6274-4046-833b-9cba0f651e4f"
+          },
+          "featured": false,
+          "language": "EN"
+        },
+        {
           "id": "pub-ytqvjy0",
           "category": "cat-4hverli",
           "title": {
@@ -4434,21 +4543,24 @@
           },
           "date": "2026-12",
           "description": {
-            "ru": "Цифровая работа, созданная с помощью ИИ и представленная на онлайн-выставке Reflection: AI and Us платформы THIRDPLAT 28 декабря 2026 года.",
-            "en": "An AI-assisted digital artwork presented in THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026.",
-            "ko": "AI를 활용해 제작한 디지털 작품으로, 2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개되었습니다."
+            "ru": "Цифровая работа, созданная с помощью ИИ и представленная на онлайн-выставке Reflection: AI and Us платформы THIRDPLAT 28 декабря 2026 года. Выставка: https://thirdplat.com/open-call/2026-12-reflection-ai/ · Работа: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
+            "en": "An AI-assisted digital artwork presented at THIRDPLAT’s online exhibition Reflection: AI and Us on 28 December 2026. Exhibition: https://thirdplat.com/open-call/2026-12-reflection-ai/ · Artwork: https://thirdplat.com/artwork/vasilisa-and-the-machine/.",
+            "ko": "2026년 12월 28일 THIRDPLAT 온라인 전시 Reflection: AI and Us에 소개된 AI 활용 디지털 작품. 전시: https://thirdplat.com/open-call/2026-12-reflection-ai/ · 작품: https://thirdplat.com/artwork/vasilisa-and-the-machine/."
           },
-          "cover": null,
+          "cover": "/uploads/covers/thirdplat-vasilisa-original-dxgz2q.webp",
           "links": {
             "en": "https://thirdplat.com/artwork/vasilisa-and-the-machine/"
           },
-          "featured": false,
+          "featured": true,
           "author": {
             "ru": "Ева Ровенская",
             "en": "Eva Rovenskaia",
             "ko": "에바 로벤스카야"
           },
-          "language": "EN"
+          "language": "EN",
+          "files": {
+            "en": "/uploads/files/thirdplat-vasilisa-8qs60c.jpg"
+          }
         },
         {
           "id": "pub-3yi733p",
@@ -4531,11 +4643,11 @@
             "en": "The Korean gaming outlet covered the paper boat game. The editor shared the link and confirmation on 31 December 2026.",
             "ko": "한국 게임 매체에서 종이배 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
           },
-          "cover": null,
+          "cover": "/uploads/covers/gigle-float-phw3ud.webp",
           "links": {
             "ko": "https://gigle.kr/news/float-to-dawn-intro"
           },
-          "featured": false,
+          "featured": true,
           "author": {
             "ru": "Gigle",
             "en": "Gigle",
@@ -4562,11 +4674,11 @@
             "en": "The Korean gaming outlet covered the game. The editor shared the link and confirmation on 31 December 2026.",
             "ko": "한국 게임 매체에서 이 게임을 소개했습니다. 2026년 12월 31일 편집부로부터 링크와 확인을 받았습니다."
           },
-          "cover": null,
+          "cover": "/uploads/covers/gigle-midnight-7d01dz.webp",
           "links": {
             "ko": "https://gigle.kr/news/midnight-meadow-intro"
           },
-          "featured": false,
+          "featured": true,
           "author": {
             "ru": "Gigle",
             "en": "Gigle",
@@ -4593,11 +4705,11 @@
             "en": "The editorial selection features Midnight Meadow for its 50 woodland puzzles and storybook atmosphere, explaining why it earned Editor’s Pick.",
             "ko": "편집진은 Midnight Meadow의 50개 숲속 퍼즐과 동화 같은 분위기를 선정 이유로 소개했습니다."
           },
-          "cover": null,
+          "cover": "/uploads/covers/duomika-editorial-jmefyn.webp",
           "links": {
             "en": "https://duomika.com/guides/best-community-ai-jam-games-2026"
           },
-          "featured": false,
+          "featured": true,
           "author": {
             "ru": "Duomika",
             "en": "Duomika",
@@ -4695,6 +4807,16 @@
         "ru": "Портфолио PDF",
         "en": "Portfolio PDF",
         "ko": "포트폴리오 PDF"
+      },
+      "publicationsTitle": {
+        "ru": "Публикации и упоминания",
+        "en": "Publications & Mentions",
+        "ko": "게시물 및 언론 소개"
+      },
+      "publicationsIntro": {
+        "ru": "Авторские статьи, публикации об играх и цифровом искусстве.",
+        "en": "Articles by the creator, game coverage and digital art publications.",
+        "ko": "직접 작성한 글, 게임 관련 소개 및 디지털 아트 전시 소식."
       }
     },
     "sectionOrder": [
